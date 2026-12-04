@@ -1,0 +1,51 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: tejas_nirman_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${TN_DB_NAME:-tejas_nirman}
+      POSTGRES_USER: ${TN_DB_USERNAME:-tejas_admin}
+      POSTGRES_PASSWORD: ${TN_DB_PASSWORD:?Set TN_DB_PASSWORD in infra/docker/.env}
+    ports:
+      - "${TN_DB_PORT:-5432}:5432"
+    volumes:
+      - tn_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${TN_DB_USERNAME:-tejas_admin} -d ${TN_DB_NAME:-tejas_nirman}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: tejas_nirman_redis
+    restart: unless-stopped
+    ports:
+      - "${TN_REDIS_PORT:-6379}:6379"
+    volumes:
+      - tn_redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: tejas_nirman_minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${TN_STORAGE_ACCESS_KEY:?Set TN_STORAGE_ACCESS_KEY in infra/docker/.env}
+      MINIO_ROOT_PASSWORD: ${TN_STORAGE_SECRET_KEY:?Set TN_STORAGE_SECRET_KEY in infra/docker/.env}
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - tn_miniodata:/data
+
+volumes:
+  tn_pgdata:
+  tn_redisdata:
+  tn_miniodata:

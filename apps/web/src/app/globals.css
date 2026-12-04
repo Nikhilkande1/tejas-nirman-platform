@@ -1,0 +1,53 @@
+@import "tailwindcss";
+@source "../../../packages/ui/src";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  :root {
+    --tn-bg: #F8FAFC;
+    --tn-surface: #FFFFFF;
+    --tn-sky-mist: #F0F5FF;
+    --tn-lavender: #F2EDFF;
+    --tn-sage-mint: #EAF6EE;
+    --tn-peach-cream: #FFF2E6;
+    --tn-rose-cloud: #FCEEF2;
+    --tn-warm-ivory: #F5F2E9;
+    --tn-primary: #5278D8;
+    --tn-secondary: #8668D5;
+    --tn-text: #172033;
+    --tn-text-muted: #64748B;
+  }
+
+  html {
+    background-color: var(--tn-bg);
+    color: var(--tn-text);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--tn-bg);
+    color: var(--tn-text);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

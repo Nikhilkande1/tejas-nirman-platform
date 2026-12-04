@@ -1,0 +1,16 @@
+{
+  "name": "tejas-nirman",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/web",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm --workspace=@tejas-nirman/web run dev",
+    "lint": "npm --workspace=@tejas-nirman/web run lint",
+    "typecheck": "npm --workspace=@tejas-nirman/contracts run typecheck && npm --workspace=@tejas-nirman/ui run typecheck && npm --workspace=@tejas-nirman/web run typecheck",
+    "test:web": "npm --workspace=@tejas-nirman/contracts run test && npm --workspace=@tejas-nirman/ui run test && npm --workspace=@tejas-nirman/web run test",
+    "build:web": "npm --workspace=@tejas-nirman/web run build"
+  }
+}

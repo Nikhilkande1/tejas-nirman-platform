@@ -1,0 +1,17 @@
+spring:
+  jpa:
+    hibernate:
+      ddl-auto: validate
+  flyway:
+    enabled: true
+
+tn:
+  security:
+    jwt:
+      secret: "tejas-nirman-integration-test-signing-key-minimum-64-bytes-length-2026"
+      access-token-ttl-seconds: 900
+      refresh-token-ttl-seconds: 604800
+    cookie-secure: false
+    expose-dev-tokens: true
+  rate-limit:
+    auth-requests-per-minute: 500

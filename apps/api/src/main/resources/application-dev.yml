@@ -1,0 +1,9 @@
+tn:
+  security:
+    cookie-secure: false
+    expose-dev-tokens: true
+
+logging:
+  level:
+    com.tejasnirman: INFO
+    org.springframework.security: INFO
