@@ -24,6 +24,10 @@ export const ErrorCodes = {
   CONFLICT_OPTIMISTIC_LOCK: "CONFLICT_OPTIMISTIC_LOCK",
   RATE_LIMIT_EXCEEDED: "RATE_LIMIT_EXCEEDED",
   TOKEN_INVALID_OR_EXPIRED: "TOKEN_INVALID_OR_EXPIRED",
+  SUPPLIER_NOT_APPROVED: "SUPPLIER_NOT_APPROVED",
+  PO_APPROVAL_REQUIRED: "PO_APPROVAL_REQUIRED",
+  INVALID_WORKFLOW_STATE: "INVALID_WORKFLOW_STATE",
+  INVALID_FILE_UPLOAD: "INVALID_FILE_UPLOAD",
   INTERNAL_ERROR: "INTERNAL_ERROR"
 } as const;
 
@@ -83,6 +87,7 @@ export interface AuthUserSummary {
   activeOrganizationId: string | null;
   activeOrganization: OrganizationMembershipSummary | null;
   organizations: OrganizationMembershipSummary[];
+  platformRoles?: string[];
 }
 
 export interface SessionSummary {
@@ -315,6 +320,8 @@ export const inviteMemberSchema = z.object({
   email: z.string().trim().email("Enter a valid invitee email"),
   roleId: z.string().uuid("Select a role")
 });
+
+export * from "./procurement";
 
 export const createRoleSchema = z.object({
   code: z

@@ -6,11 +6,20 @@ import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
   Building2,
+  ClipboardCheck,
+  FileSpreadsheet,
+  FolderKanban,
   LayoutDashboard,
   LogOut,
+  Package,
   PlusCircle,
+  Receipt,
+  Scale,
   Settings,
+  ShieldAlert,
   ShieldCheck,
+  ShoppingBag,
+  Truck,
   UserCircle2,
   Users,
   UsersRound
@@ -66,14 +75,27 @@ export function PublicHeader() {
   );
 }
 
-const NAV_ITEMS = [
+const BUYER_NAV_ITEMS = [
   { href: "/app/dashboard", label: "Dashboard", icon: LayoutDashboard, perm: "org:read" },
+  { href: "/app/projects", label: "Projects", icon: FolderKanban, perm: "project:read" },
+  { href: "/app/procurement/boqs", label: "BOQs", icon: FileSpreadsheet, perm: "procurement:read" },
+  { href: "/app/procurement/rfqs", label: "RFQs & Quotes", icon: Scale, perm: "procurement:read" },
+  { href: "/app/procurement/approvals", label: "Approvals", icon: ClipboardCheck, perm: "procurement:read" },
+  { href: "/app/procurement/purchase-orders", label: "Orders & Deliveries", icon: Truck, perm: "procurement:read" },
+  { href: "/app/procurement/invoices", label: "Invoices", icon: Receipt, perm: "procurement:read" },
   { href: "/app/teams", label: "Teams", icon: UsersRound, perm: "team:read" },
   { href: "/app/members", label: "Members & Invites", icon: Users, perm: "member:read" },
   { href: "/app/roles", label: "Roles & Permissions", icon: ShieldCheck, perm: "role:read" },
   { href: "/app/settings", label: "Organization Settings", icon: Settings, perm: "org:read" },
   { href: "/app/activity", label: "Audit Activity", icon: Activity, perm: "audit:read" },
   { href: "/app/profile", label: "My Profile & Sessions", icon: UserCircle2, perm: null }
+] as const;
+
+const SUPPLIER_NAV_ITEMS = [
+  { href: "/supplier/onboarding", label: "Supplier Onboarding", icon: ClipboardCheck },
+  { href: "/supplier/catalog", label: "Catalog & Inventory", icon: Package },
+  { href: "/supplier/rfqs", label: "RFQs & Quotations", icon: Scale },
+  { href: "/supplier/orders", label: "Orders & Invoices", icon: ShoppingBag }
 ] as const;
 
 export function EnterpriseShell({
@@ -171,14 +193,14 @@ export function EnterpriseShell({
           )}
 
           <nav aria-label="Workspace navigation" className="space-y-1">
-            {NAV_ITEMS.filter((item) => !item.perm || (user.activeOrganization && hasPermission(item.perm))).map((item) => {
+            {BUYER_NAV_ITEMS.filter((item) => !item.perm || (user.activeOrganization && hasPermission(item.perm))).map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
               return (
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5278D8]/30 ${
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5278D8]/30 ${
                     active
                       ? "bg-[#F0F5FF] text-[#5278D8]"
                       : "text-[#64748B] hover:bg-slate-50 hover:text-[#172033]"
@@ -189,6 +211,52 @@ export function EnterpriseShell({
                 </Link>
               );
             })}
+
+            {user.activeOrganization?.orgType === "SUPPLIER" && (
+              <div className="pt-3 mt-3 border-t border-slate-100 space-y-1">
+                <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#6646B8]">
+                  Supplier Portal
+                </div>
+                {SUPPLIER_NAV_ITEMS.map((item) => {
+                  const Icon = item.icon;
+                  const active = pathname === item.href;
+                  return (
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#8668D5]/30 ${
+                        active
+                          ? "bg-[#F2EDFF] text-[#6646B8]"
+                          : "text-[#64748B] hover:bg-slate-50 hover:text-[#172033]"
+                      }`}
+                    >
+                      <Icon className="h-4 w-4 shrink-0" />
+                      <span>{item.label}</span>
+                    </Link>
+                  );
+                })}
+              </div>
+            )}
+
+            {user.platformRoles?.some((r) => r === "SUPPLIER_REVIEWER" || r === "PLATFORM_SUPER_ADMIN") && (
+              <div className="pt-3 mt-3 border-t border-slate-100 space-y-1">
+                <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-amber-700">
+                  Platform Admin
+                </div>
+                <Link
+                  href="/admin/suppliers"
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
+                    pathname === "/admin/suppliers"
+                      ? "bg-[#FFF2E6] text-amber-800"
+                      : "text-[#64748B] hover:bg-slate-50 hover:text-[#172033]"
+                  }`}
+                >
+                  <ShieldAlert className="h-4 w-4 shrink-0" />
+                  <span>Supplier Review Queue</span>
+                </Link>
+              </div>
+            )}
+
             {!user.activeOrganization && (
               <Link
                 href="/app/onboarding"

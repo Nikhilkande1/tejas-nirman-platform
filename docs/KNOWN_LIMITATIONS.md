@@ -1,9 +1,9 @@
 # Known Limitations — Tejas Nirman
 
-**Last Updated:** 2026-12-04 (Phase 1)
+**Last Updated:** 2026-12-04 (Phases 2 & 3)
 
-1. **Docker Daemon Not Running Locally:** Docker Desktop Linux Engine was stopped on the host during Phase 1 verification, so `PostgresTestBase` executed backend integration tests against real PostgreSQL `14.15` via EmbeddedPostgres rather than Docker Testcontainers `postgres:16-alpine` (which activates automatically in CI or when Docker Desktop is running).
-2. **Playwright E2E Browser Tests:** Not yet executed against live running Next.js + Spring Boot servers; scheduled alongside E2E suite setup.
-3. **Security Advisory Notice on Next.js `15.3.3`:** `npm install` flagged `next@15.3.3` (CVE-2025-66478); upgrading to the latest patched Next.js 15.x release is recommended before staging deployment.
-4. **Password Reset & Invitation Delivery:** In `dev`/`test` (`tn.security.expose-dev-tokens=true`), reset and invitation tokens are logged and returned as dev preview fields for verification; production SMTP/SMS dispatch adapters are pending notification worker wiring (`tn.security.expose-dev-tokens=false` by default in `application.yml`).
-5. **Remaining Business Modules:** Supplier onboarding, catalog/procurement, construction management, parametric 3D studio, and B2C modules are not yet implemented.
+1. **Docker Daemon Not Running Locally:** Backend integration tests ran against real PostgreSQL `14.15` via EmbeddedPostgres because Docker Desktop Linux Engine is not running locally; Testcontainers `postgres:16-alpine` activates automatically in CI and whenever Docker Desktop is running.
+2. **Document Storage Backend:** Phase 2 uses local filesystem storage (`tn.storage.local-dir`) behind authenticated `DocumentController` download checks; an S3/MinIO adapter can be plugged into `DocumentService` for multi-instance production deployments.
+3. **Platform Admin Role Bootstrapping:** `user_platform_roles` stores platform reviewer/super-admin assignments in PostgreSQL; production deployments should seed the initial platform admin via a secure migration/CLI rather than self-registration.
+4. **Playwright E2E & Next.js CVE Patch:** Playwright browser tests against live servers and upgrading `next@15.3.3` (CVE-2025-66478) remain open prior to staging release.
+5. **Upcoming Phases:** Full Construction Execution (phases, milestones, tasks, daily site logs), Parametric 3D Studio, 3D-to-BOQ integration, and B2C property/leasing/payment workflows remain pending.

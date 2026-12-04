@@ -80,3 +80,25 @@ export async function apiRequest<T>(
     meta: envelope.meta
   };
 }
+
+export async function uploadMultipart<T>(path: string, formData: FormData): Promise<ApiResult<T>> {
+  const res = await fetch(`/api/v1${path}`, {
+    method: "POST",
+    credentials: "include",
+    body: formData
+  });
+  const envelope = (await res.json().catch(() => null)) as ApiEnvelope<T> | null;
+  if (!res.ok || !envelope || !envelope.success) {
+    const err = envelope?.error;
+    throw new ApiClientError(
+      res.status,
+      err?.code ?? "INTERNAL_ERROR",
+      err?.message ?? `Upload failed (${res.status})`,
+      err?.fieldErrors ?? []
+    );
+  }
+  return {
+    data: envelope.data as T,
+    meta: envelope.meta
+  };
+}

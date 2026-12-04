@@ -29,6 +29,7 @@ public class AuthService {
     private final JwtTokenService jwtTokenService;
     private final AuthCookieService authCookieService;
     private final MembershipSummaryPort membershipSummaryPort;
+    private final PlatformRolePort platformRolePort;
     private final TenantAuthorizationService tenantAuth;
     private final PasswordResetNotifier passwordResetNotifier;
     private final AuditService auditService;
@@ -44,6 +45,7 @@ public class AuthService {
             JwtTokenService jwtTokenService,
             AuthCookieService authCookieService,
             MembershipSummaryPort membershipSummaryPort,
+            PlatformRolePort platformRolePort,
             TenantAuthorizationService tenantAuth,
             PasswordResetNotifier passwordResetNotifier,
             AuditService auditService,
@@ -58,6 +60,7 @@ public class AuthService {
         this.jwtTokenService = jwtTokenService;
         this.authCookieService = authCookieService;
         this.membershipSummaryPort = membershipSummaryPort;
+        this.platformRolePort = platformRolePort;
         this.tenantAuth = tenantAuth;
         this.passwordResetNotifier = passwordResetNotifier;
         this.auditService = auditService;
@@ -488,7 +491,8 @@ public class AuthService {
                 profile.getPreferredLocale(),
                 finalOrgId,
                 activeOrg,
-                orgs
+                orgs,
+                platformRolePort.listPlatformRoles(user.getId())
         );
     }
 }

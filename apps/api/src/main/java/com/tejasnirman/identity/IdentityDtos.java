@@ -62,7 +62,8 @@ public final class IdentityDtos {
             String preferredLocale,
             UUID activeOrganizationId,
             MembershipSummaryPort.OrgMembershipView activeOrganization,
-            List<MembershipSummaryPort.OrgMembershipView> organizations
+            List<MembershipSummaryPort.OrgMembershipView> organizations,
+            List<String> platformRoles
     ) {}
 
     public record SessionResponse(

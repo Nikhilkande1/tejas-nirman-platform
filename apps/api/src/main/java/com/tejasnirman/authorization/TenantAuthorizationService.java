@@ -16,6 +16,11 @@ public class TenantAuthorizationService {
     }
 
     @Transactional(readOnly = true)
+    public boolean hasMembership(UUID userId, UUID organizationId) {
+        return tenantAccessPort.findActiveMembership(userId, organizationId).isPresent();
+    }
+
+    @Transactional(readOnly = true)
     public TenantAccessPort.MembershipGrant requireMembership(UUID userId, UUID organizationId) {
         return tenantAccessPort.findActiveMembership(userId, organizationId)
                 .orElseThrow(() -> new DomainException(
