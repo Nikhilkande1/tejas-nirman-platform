@@ -35,6 +35,9 @@ public class RfqEntity {
     @Column(name = "created_by_user_id", nullable = false)
     private UUID createdByUserId;
 
+    @Column(name = "source_design_id")
+    private UUID sourceDesignId;
+
     @Version
     @Column(nullable = false)
     private long version;
@@ -60,6 +63,8 @@ public class RfqEntity {
     public void setStatus(String status) { this.status = status; }
     public UUID getCreatedByUserId() { return createdByUserId; }
     public void setCreatedByUserId(UUID createdByUserId) { this.createdByUserId = createdByUserId; }
+    public UUID getSourceDesignId() { return sourceDesignId; }
+    public void setSourceDesignId(UUID sourceDesignId) { this.sourceDesignId = sourceDesignId; }
     public long getVersion() { return version; }
     public void setVersion(long version) { this.version = version; }
     public OffsetDateTime getCreatedAt() { return createdAt; }

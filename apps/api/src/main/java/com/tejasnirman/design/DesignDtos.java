@@ -26,6 +26,10 @@ public final class DesignDtos {
     public record QuantityMetadataDto(
             double wastagePercent,
             String mappedCatalogCategorySlug,
+            String mappedCatalogProductId,
+            String mappedCatalogProductName,
+            String mappedBoqItemId,
+            String mappedBoqItemCode,
             String unitOverride
     ) {}
 
@@ -124,6 +128,41 @@ public final class DesignDtos {
             int currentVersionNumber,
             long version,
             OffsetDateTime updatedAt
+    ) {}
+
+    public record DesignBoqTakeoffLineRequest(
+            @NotBlank @Size(max = 120) String sourceKey,
+            @NotBlank @Size(max = 32) String sectionCode,
+            @NotBlank @Size(max = 160) String sectionTitle,
+            @NotBlank @Size(max = 40) String itemCode,
+            @NotBlank @Size(min = 2, max = 300) String description,
+            @NotBlank @Size(max = 80) String categorySlug,
+            @NotBlank @Size(max = 16) String uomCode,
+            @NotNull @DecimalMin("0.0001") BigDecimal estimatedQty,
+            @NotNull @DecimalMin("0.00") @DecimalMax("50.00") BigDecimal wastagePercent,
+            @NotNull @DecimalMin("0.01") BigDecimal targetUnitRate,
+            UUID mappedProductId,
+            @NotNull List<String> sourceComponentIds
+    ) {}
+
+    public record SyncDesignToBoqRequest(
+            @NotNull UUID projectId,
+            @Size(max = 180) String boqTitle,
+            @NotBlank @Size(max = 40) String triggerReason,
+            Boolean createNewBoqVersion,
+            @NotEmpty List<@Valid DesignBoqTakeoffLineRequest> lines
+    ) {}
+
+    public record DesignBoqSyncLogView(
+            UUID id,
+            UUID designProjectId,
+            int designVersionNumber,
+            UUID boqId,
+            int boqVersionNumber,
+            String triggerReason,
+            boolean isEstimate,
+            OffsetDateTime createdAt,
+            String linesSummaryJson
     ) {}
 
     public record DesignDetailView(

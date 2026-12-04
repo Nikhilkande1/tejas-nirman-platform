@@ -90,4 +90,50 @@ describe("@tejas-nirman/design-engine parametric core", () => {
     expect(boq.concreteVolumeCuM).toBeGreaterThan(0);
     expect(boq.totalEstimatedCostInr).toBeGreaterThan(0);
   });
+
+  it("computes configured fixtures, custom SQFT/wastage options, and catalog/BOQ mappings", () => {
+    const model = createStarterDesignModel("design-1", "Fixture & Mapping BOQ Test");
+    model.components.push({
+      id: "fix-wc-1",
+      name: "Jaquar Concealed Cistern WC",
+      componentType: "FIXTURE",
+      layerKey: "plumbing",
+      floorId: model.floors[0]!.id,
+      positionMm: { x: 1000, y: 0, z: -2000 },
+      rotationDeg: { x: 0, y: 0, z: 0 },
+      dimensionsMm: { width: 650, height: 800, depth: 550 },
+      materialId: "mat_sanitary_ceramic",
+      visible: true,
+      locked: false,
+      constraints: { attachedToFloorElevation: true },
+      schemaVersion: 1,
+      quantityMetadata: {
+        wastagePercent: 4,
+        mappedCatalogCategorySlug: "plumbing-sanitary",
+        mappedCatalogProductId: "prod-jaquar-wc",
+        mappedCatalogProductName: "Jaquar Solo WC",
+        mappedBoqItemId: "boq-item-wc",
+        mappedBoqItemCode: "SAN-001",
+        unitOverride: "UNIT"
+      }
+    });
+
+    const sqftBoq = computeIndicativeBoq(model, {
+      areaUnit: "SQFT",
+      paintingUnit: "SQFT",
+      wastageOverrides: { masonry: 10, flooring: 12 }
+    });
+    const masonryLine = sqftBoq.lines.find((l) => l.key === "masonry")!;
+    expect(masonryLine.uom).toBe("SQFT");
+    expect(masonryLine.wastagePercent).toBe(10);
+    expect(masonryLine.grossQuantity).toBeCloseTo(masonryLine.netQuantity * 1.1, 2);
+
+    const fixtureLine = sqftBoq.lines.find((l) => l.key.startsWith("fixture-"))!;
+    expect(fixtureLine).toBeDefined();
+    expect(fixtureLine.uom).toBe("UNIT");
+    expect(fixtureLine.netQuantity).toBe(1);
+    expect(fixtureLine.mappedCatalogProductId).toBe("prod-jaquar-wc");
+    expect(fixtureLine.mappedBoqItemId).toBe("boq-item-wc");
+    expect(fixtureLine.sourceComponentIds).toEqual(["fix-wc-1"]);
+  });
 });

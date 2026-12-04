@@ -2,6 +2,7 @@
 
 import React from "react";
 import { AlertTriangle, Lock, Trash2, Unlock } from "lucide-react";
+import type { BoqItemView, ProductView } from "@tejas-nirman/contracts";
 import {
   DEFAULT_MATERIALS,
   convertFromMm,
@@ -12,7 +13,17 @@ import {
 } from "@tejas-nirman/design-engine";
 import { useStudioStore } from "@/lib/studio-store";
 
-export function InspectorPanel({ canEdit }: { canEdit: boolean }) {
+interface InspectorPanelProps {
+  canEdit: boolean;
+  catalogProducts?: ProductView[];
+  projectBoqItems?: BoqItemView[];
+}
+
+export function InspectorPanel({
+  canEdit,
+  catalogProducts = [],
+  projectBoqItems = []
+}: InspectorPanelProps) {
   const model = useStudioStore((s) => s.history.present);
   const displayUnit = useStudioStore((s) => s.displayUnit);
   const selectedComponentId = useStudioStore((s) => s.selectedComponentId);
@@ -333,6 +344,88 @@ export function InspectorPanel({ canEdit }: { canEdit: boolean }) {
                   className="h-8 w-full rounded-md border border-[#E2E8F0] px-2 font-mono text-xs"
                 />
               </label>
+
+              <div className="space-y-2 border-t border-[#F1F5F9] pt-2">
+                <div className="font-semibold text-[#172033]">Catalog & BOQ Mapping</div>
+                <label className="block">
+                  <span className="mb-1 block text-[11px] text-[#64748B]">Output Unit Override</span>
+                  <select
+                    aria-label="Output Unit Override"
+                    disabled={!canEdit}
+                    value={selectedComp.quantityMetadata.unitOverride ?? ""}
+                    onChange={(e) =>
+                      updateComponent(selectedComp.id, {
+                        quantityMetadata: {
+                          ...selectedComp.quantityMetadata,
+                          unitOverride: e.target.value || null
+                        }
+                      })
+                    }
+                    className="h-8 w-full rounded-md border border-[#E2E8F0] bg-white px-2 text-xs"
+                  >
+                    <option value="">Default Category UOM</option>
+                    <option value="UNIT">UNIT</option>
+                    <option value="SQM">SQM</option>
+                    <option value="SQFT">SQFT</option>
+                    <option value="CUM">CUM</option>
+                    <option value="RFT">RFT</option>
+                  </select>
+                </label>
+
+                <label className="block">
+                  <span className="mb-1 block text-[11px] text-[#64748B]">Mapped Catalog Product</span>
+                  <select
+                    aria-label="Mapped Catalog Product"
+                    disabled={!canEdit}
+                    value={selectedComp.quantityMetadata.mappedCatalogProductId ?? ""}
+                    onChange={(e) => {
+                      const prod = catalogProducts.find((p) => p.id === e.target.value);
+                      updateComponent(selectedComp.id, {
+                        quantityMetadata: {
+                          ...selectedComp.quantityMetadata,
+                          mappedCatalogProductId: prod ? prod.id : null,
+                          mappedCatalogProductName: prod ? prod.name : null
+                        }
+                      });
+                    }}
+                    className="h-8 w-full rounded-md border border-[#E2E8F0] bg-white px-2 text-xs"
+                  >
+                    <option value="">-- None mapped --</option>
+                    {catalogProducts.map((p) => (
+                      <option key={p.id} value={p.id}>
+                        {p.name} ({p.uomCode})
+                      </option>
+                    ))}
+                  </select>
+                </label>
+
+                <label className="block">
+                  <span className="mb-1 block text-[11px] text-[#64748B]">Mapped BOQ Line Item</span>
+                  <select
+                    aria-label="Mapped BOQ Line Item"
+                    disabled={!canEdit}
+                    value={selectedComp.quantityMetadata.mappedBoqItemId ?? ""}
+                    onChange={(e) => {
+                      const item = projectBoqItems.find((b) => b.id === e.target.value);
+                      updateComponent(selectedComp.id, {
+                        quantityMetadata: {
+                          ...selectedComp.quantityMetadata,
+                          mappedBoqItemId: item ? item.id : null,
+                          mappedBoqItemCode: item ? item.itemCode : null
+                        }
+                      });
+                    }}
+                    className="h-8 w-full rounded-md border border-[#E2E8F0] bg-white px-2 text-xs"
+                  >
+                    <option value="">-- Unlinked (Auto Takeoff) --</option>
+                    {projectBoqItems.map((b) => (
+                      <option key={b.id} value={b.id}>
+                        {b.itemCode} — {b.description.slice(0, 32)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              </div>
             </div>
           </>
         ) : selectedRoom ? (

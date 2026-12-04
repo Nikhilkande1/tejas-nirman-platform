@@ -1,8 +1,17 @@
 "use client";
 
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import type { DesignDetailView, DesignVersionSummary } from "@tejas-nirman/contracts";
+import type {
+  BoqView,
+  DesignBoqSyncLogView,
+  DesignBoqTakeoffLineRequest,
+  DesignDetailView,
+  ProductView,
+  ProjectView,
+  RfqView,
+  SupplierSummary
+} from "@tejas-nirman/contracts";
 import { apiRequest, ApiClientError } from "@/lib/api-client";
 import { useStudioStore } from "@/lib/studio-store";
 import { StudioToolbar } from "./StudioToolbar";
@@ -52,22 +61,65 @@ export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspacePro
   const [loadError, setLoadError] = useState<string | null>(null);
   const [versionBusy, setVersionBusy] = useState(false);
 
+  const [projects, setProjects] = useState<ProjectView[]>([]);
+  const [selectedProjectId, setSelectedProjectId] = useState("");
+  const [catalogProducts, setCatalogProducts] = useState<ProductView[]>([]);
+  const [approvedSuppliers, setApprovedSuppliers] = useState<SupplierSummary[]>([]);
+  const [projectBoqs, setProjectBoqs] = useState<BoqView[]>([]);
+  const [syncHistory, setSyncHistory] = useState<DesignBoqSyncLogView[]>([]);
+  const [syncBusy, setSyncBusy] = useState(false);
+
+  const loadProcurementContext = useCallback(
+    async (linkedProjectId?: string | null) => {
+      try {
+        const [projRes, prodRes, supRes, histRes] = await Promise.all([
+          apiRequest<ProjectView[]>(`/orgs/${orgId}/projects`),
+          apiRequest<ProductView[]>("/catalog/products"),
+          apiRequest<SupplierSummary[]>("/suppliers/approved"),
+          apiRequest<DesignBoqSyncLogView[]>(`/orgs/${orgId}/designs/${designId}/boq-sync-history`)
+        ]);
+        setProjects(projRes.data);
+        setCatalogProducts(prodRes.data);
+        setApprovedSuppliers(supRes.data);
+        setSyncHistory(histRes.data);
+
+        const activeProjId = linkedProjectId || projRes.data[0]?.id || "";
+        setSelectedProjectId((prev) => prev || activeProjId);
+        if (activeProjId) {
+          const boqRes = await apiRequest<BoqView[]>(`/orgs/${orgId}/boqs?projectId=${activeProjId}`);
+          setProjectBoqs(boqRes.data);
+        }
+      } catch {
+        // Supplementary procurement metadata failures shouldn't block 3D geometry editing
+      }
+    },
+    [orgId, designId]
+  );
+
   const loadDesign = useCallback(async () => {
     setLoading(true);
     setLoadError(null);
     try {
       const res = await apiRequest<DesignDetailView>(`/orgs/${orgId}/designs/${designId}`);
       hydrateFromBackend(res.data);
+      await loadProcurementContext(res.data.projectId);
     } catch (err) {
       setLoadError(err instanceof ApiClientError ? err.message : "Failed to load design studio model.");
     } finally {
       setLoading(false);
     }
-  }, [orgId, designId, hydrateFromBackend]);
+  }, [orgId, designId, hydrateFromBackend, loadProcurementContext]);
 
   useEffect(() => {
     void loadDesign();
   }, [loadDesign]);
+
+  useEffect(() => {
+    if (!selectedProjectId) return;
+    void apiRequest<BoqView[]>(`/orgs/${orgId}/boqs?projectId=${selectedProjectId}`)
+      .then((res) => setProjectBoqs(res.data))
+      .catch(() => setProjectBoqs([]));
+  }, [orgId, selectedProjectId]);
 
   const handleSaveNow = useCallback(async () => {
     if (!canEdit || isSaving) return;
@@ -129,13 +181,12 @@ export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspacePro
       if (dirty) {
         await handleSaveNow();
       }
-      const res = await apiRequest<DesignVersionSummary>(`/orgs/${orgId}/designs/${designId}/versions`, {
+      await apiRequest(`/orgs/${orgId}/designs/${designId}/versions`, {
         method: "POST",
         body: JSON.stringify({ label })
       });
       const updated = await apiRequest<DesignDetailView>(`/orgs/${orgId}/designs/${designId}`);
       hydrateFromBackend(updated.data);
-      void res;
     } catch (err) {
       setLastError(err instanceof ApiClientError ? err.message : "Failed to save version snapshot.");
     } finally {
@@ -159,6 +210,73 @@ export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspacePro
       setVersionBusy(false);
     }
   };
+
+  const handleSyncToBoq = async (params: {
+    projectId: string;
+    triggerReason: "INITIAL_TAKEOFF" | "RECALCULATION" | "MATERIAL_CHANGE" | "MAPPING_CHANGE";
+    createNewBoqVersion: boolean;
+    lines: DesignBoqTakeoffLineRequest[];
+  }) => {
+    if (!canEdit) return;
+    setSyncBusy(true);
+    setLastError(null);
+    try {
+      if (dirty) {
+        await handleSaveNow();
+      }
+      await apiRequest<BoqView>(`/orgs/${orgId}/designs/${designId}/boq-sync`, {
+        method: "POST",
+        body: JSON.stringify(params)
+      });
+      const [boqRes, histRes] = await Promise.all([
+        apiRequest<BoqView[]>(`/orgs/${orgId}/boqs?projectId=${params.projectId}`),
+        apiRequest<DesignBoqSyncLogView[]>(`/orgs/${orgId}/designs/${designId}/boq-sync-history`)
+      ]);
+      setProjectBoqs(boqRes.data);
+      setSyncHistory(histRes.data);
+    } catch (err) {
+      setLastError(err instanceof ApiClientError ? err.message : "Failed to sync 3D takeoff to BOQ.");
+    } finally {
+      setSyncBusy(false);
+    }
+  };
+
+  const handleCreateRfqFromLines = async (params: {
+    boqId: string;
+    projectId: string;
+    title: string;
+    boqItemIds: string[];
+    supplierProfileIds: string[];
+  }) => {
+    setLastError(null);
+    try {
+      const deadline = new Date(Date.now() + 7 * 86400_000).toISOString();
+      const res = await apiRequest<RfqView>(`/orgs/${orgId}/rfqs`, {
+        method: "POST",
+        body: JSON.stringify({
+          projectId: params.projectId,
+          boqId: params.boqId,
+          title: params.title,
+          submissionDeadline: deadline,
+          boqItemIds: params.boqItemIds,
+          supplierProfileIds: params.supplierProfileIds
+        })
+      });
+      return res.data;
+    } catch (err) {
+      setLastError(err instanceof ApiClientError ? err.message : "Failed to create RFQ from selected BOQ lines.");
+      return undefined;
+    }
+  };
+
+  const latestSyncedBoq = useMemo(() => {
+    return projectBoqs.find((b) => b.sourceDesignId === designId) ?? projectBoqs[0] ?? null;
+  }, [projectBoqs, designId]);
+
+  const projectBoqItems = useMemo(
+    () => latestSyncedBoq?.sections.flatMap((s) => s.items) ?? [],
+    [latestSyncedBoq]
+  );
 
   if (loading) {
     return (
@@ -213,7 +331,11 @@ export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspacePro
             <FloorPlan2DView canEdit={canEdit} />
           )}
         </main>
-        <InspectorPanel canEdit={canEdit} />
+        <InspectorPanel
+          canEdit={canEdit}
+          catalogProducts={catalogProducts}
+          projectBoqItems={projectBoqItems}
+        />
       </div>
 
       <BottomStudioPanel
@@ -221,6 +343,15 @@ export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspacePro
         onCreateVersion={handleCreateVersion}
         onRestoreVersion={handleRestoreVersion}
         versionBusy={versionBusy}
+        projects={projects}
+        selectedProjectId={selectedProjectId}
+        onSelectProjectId={setSelectedProjectId}
+        syncedBoq={latestSyncedBoq}
+        syncHistory={syncHistory}
+        approvedSuppliers={approvedSuppliers}
+        onSyncToBoq={handleSyncToBoq}
+        onCreateRfqFromLines={handleCreateRfqFromLines}
+        syncBusy={syncBusy}
       />
     </div>
   );

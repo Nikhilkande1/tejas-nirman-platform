@@ -1,6 +1,7 @@
 package com.tejasnirman.design;
 
 import com.tejasnirman.authorization.AuthenticatedUser;
+import com.tejasnirman.procurement.ProcurementDtos;
 import com.tejasnirman.shared.ApiResponse;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
@@ -16,9 +17,11 @@ import java.util.UUID;
 @RequestMapping("/api/v1/orgs/{orgId}/designs")
 public class DesignController {
     private final DesignService designService;
+    private final DesignBoqSyncService syncService;
 
-    public DesignController(DesignService designService) {
+    public DesignController(DesignService designService, DesignBoqSyncService syncService) {
         this.designService = designService;
+        this.syncService = syncService;
     }
 
     @GetMapping
@@ -88,6 +91,28 @@ public class DesignController {
     ) {
         return ApiResponse.ok(designService.restoreVersion(
                 user.userId(), user.email(), orgId, designId, versionId, httpReq.getRemoteAddr()
+        ));
+    }
+
+    @GetMapping("/{designId}/boq-sync-history")
+    public ApiResponse<List<DesignDtos.DesignBoqSyncLogView>> listBoqSyncHistory(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @PathVariable UUID orgId,
+            @PathVariable UUID designId
+    ) {
+        return ApiResponse.ok(syncService.listSyncHistory(user.userId(), orgId, designId));
+    }
+
+    @PostMapping("/{designId}/boq-sync")
+    public ApiResponse<ProcurementDtos.BoqView> syncToBoq(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @PathVariable UUID orgId,
+            @PathVariable UUID designId,
+            @Valid @RequestBody DesignDtos.SyncDesignToBoqRequest req,
+            HttpServletRequest httpReq
+    ) {
+        return ApiResponse.ok(syncService.syncDesignToBoq(
+                user.userId(), user.email(), orgId, designId, req, httpReq.getRemoteAddr()
         ));
     }
 }

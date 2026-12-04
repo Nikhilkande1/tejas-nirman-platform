@@ -9,4 +9,5 @@ import java.util.UUID;
 public interface RfqRepository extends JpaRepository<RfqEntity, UUID> {
     List<RfqEntity> findByOrganizationIdOrderByCreatedAtDesc(UUID organizationId);
     Optional<RfqEntity> findByIdAndOrganizationId(UUID id, UUID organizationId);
+    boolean existsByBoqId(UUID boqId);
 }

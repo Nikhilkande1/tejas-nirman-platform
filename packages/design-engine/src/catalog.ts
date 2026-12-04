@@ -18,7 +18,9 @@ export const DEFAULT_MATERIALS: DesignMaterialPreset[] = [
   { id: "mat_tempered_glass", name: "UPVC + Toughened Glazing", category: "Openings", colorHex: "#93C5FD", roughness: 0.1, metalness: 0.25, unitRateEstimateInr: 18500, unitLabel: "UNIT" },
   { id: "mat_exterior_stucco", name: "Pastel Ivory Weathercoat", category: "Facade", colorHex: "#FAF8F2", roughness: 0.72, metalness: 0.02, unitRateEstimateInr: 320, unitLabel: "SQM" },
   { id: "mat_terracotta_roof", name: "Cool-Roof Terracotta Tile", category: "Roof", colorHex: "#D99B82", roughness: 0.65, metalness: 0.05, unitRateEstimateInr: 1400, unitLabel: "SQM" },
-  { id: "mat_solar_pv", name: "Monocrystalline Solar PV", category: "Solar", colorHex: "#334155", roughness: 0.2, metalness: 0.6, unitRateEstimateInr: 45000, unitLabel: "UNIT" }
+  { id: "mat_solar_pv", name: "Monocrystalline Solar PV", category: "Solar", colorHex: "#334155", roughness: 0.2, metalness: 0.6, unitRateEstimateInr: 45000, unitLabel: "UNIT" },
+  { id: "mat_sanitary_ceramic", name: "Vitreous Sanitaryware Fixture", category: "Fixtures", colorHex: "#F8FAFC", roughness: 0.2, metalness: 0.04, unitRateEstimateInr: 12500, unitLabel: "UNIT" },
+  { id: "mat_electrical_kit", name: "Modular Switchgear & DB Fixture", category: "Electrical", colorHex: "#CBD5E1", roughness: 0.35, metalness: 0.3, unitRateEstimateInr: 6200, unitLabel: "UNIT" }
 ];
 
 const LAYER_LABELS: Array<{ key: LayerKey; name: string; parent: LayerKey | null }> = [
@@ -140,6 +142,22 @@ export const COMPONENT_LIBRARY: ComponentTemplate[] = [
     dimensionsMm: { width: 2000, height: 80, depth: 1000 },
     materialId: "mat_solar_pv",
     wastagePercent: 0
+  },
+  {
+    type: "FIXTURE",
+    label: "Plumbing & Sanitary Fixture",
+    layerKey: "plumbing",
+    dimensionsMm: { width: 650, height: 800, depth: 550 },
+    materialId: "mat_sanitary_ceramic",
+    wastagePercent: 2
+  },
+  {
+    type: "FIXTURE",
+    label: "Electrical DB & Switchgear Fixture",
+    layerKey: "electrical",
+    dimensionsMm: { width: 500, height: 650, depth: 180 },
+    materialId: "mat_electrical_kit",
+    wastagePercent: 2
   }
 ];
 

@@ -85,6 +85,10 @@ export interface ComponentConstraints {
 export interface ComponentQuantityMetadata {
   wastagePercent: number;
   mappedCatalogCategorySlug?: string | null;
+  mappedCatalogProductId?: string | null;
+  mappedCatalogProductName?: string | null;
+  mappedBoqItemId?: string | null;
+  mappedBoqItemCode?: string | null;
   unitOverride?: string | null;
 }
 
@@ -170,9 +174,24 @@ export interface ValidationIssue {
   message: string;
 }
 
+export interface BoqCalculationOptions {
+  areaUnit?: "SQM" | "SQFT";
+  paintingUnit?: "SQM" | "SQFT";
+  wastageOverrides?: {
+    masonry?: number;
+    concrete?: number;
+    flooring?: number;
+    painting?: number;
+    doors?: number;
+    windows?: number;
+    fixtures?: number;
+  };
+}
+
 export interface IndicativeBoqLine {
   key: string;
   category: string;
+  categorySlug?: string;
   description: string;
   uom: string;
   netQuantity: number;
@@ -180,6 +199,11 @@ export interface IndicativeBoqLine {
   grossQuantity: number;
   estimatedUnitRateInr: number;
   estimatedCostInr: number;
+  sourceComponentIds?: string[];
+  mappedCatalogProductId?: string | null;
+  mappedCatalogProductName?: string | null;
+  mappedBoqItemId?: string | null;
+  mappedBoqItemCode?: string | null;
 }
 
 export interface IndicativeBoqSummary {

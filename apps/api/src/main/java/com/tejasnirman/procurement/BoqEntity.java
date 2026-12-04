@@ -32,6 +32,12 @@ public class BoqEntity {
     @Column(name = "created_by_user_id", nullable = false)
     private UUID createdByUserId;
 
+    @Column(name = "source_design_id")
+    private UUID sourceDesignId;
+
+    @Column(name = "source_design_version_number")
+    private Integer sourceDesignVersionNumber;
+
     @Version
     @Column(nullable = false)
     private long version;
@@ -58,6 +64,10 @@ public class BoqEntity {
     public void setNotes(String notes) { this.notes = notes; }
     public UUID getCreatedByUserId() { return createdByUserId; }
     public void setCreatedByUserId(UUID createdByUserId) { this.createdByUserId = createdByUserId; }
+    public UUID getSourceDesignId() { return sourceDesignId; }
+    public void setSourceDesignId(UUID sourceDesignId) { this.sourceDesignId = sourceDesignId; }
+    public Integer getSourceDesignVersionNumber() { return sourceDesignVersionNumber; }
+    public void setSourceDesignVersionNumber(Integer sourceDesignVersionNumber) { this.sourceDesignVersionNumber = sourceDesignVersionNumber; }
     public long getVersion() { return version; }
     public void setVersion(long version) { this.version = version; }
     public OffsetDateTime getCreatedAt() { return createdAt; }

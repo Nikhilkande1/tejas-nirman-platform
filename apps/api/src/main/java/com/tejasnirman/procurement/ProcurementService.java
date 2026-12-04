@@ -194,7 +194,8 @@ public class ProcurementService {
         String catName = categoryRepository.findById(item.getCategoryId()).map(CategoryEntity::getName).orElse("Material");
         return new ProcurementDtos.BoqItemView(
                 item.getId(), item.getItemCode(), item.getDescription(), item.getCategoryId(), catName,
-                item.getUomCode(), item.getEstimatedQty(), item.getWastagePercent(), item.getTargetUnitRate(), item.isEstimate()
+                item.getUomCode(), item.getEstimatedQty(), item.getWastagePercent(), item.getTargetUnitRate(),
+                item.isEstimate(), item.getSourceComponentKey(), item.getMappedProductId()
         );
     }
 
@@ -286,6 +287,7 @@ public class ProcurementService {
         rfq.setProjectId(project.getId());
         rfq.setOrganizationId(orgId);
         rfq.setBoqId(boq.getId());
+        rfq.setSourceDesignId(boq.getSourceDesignId());
         rfq.setRfqNumber("RFQ-" + UUID.randomUUID().toString().substring(0, 8).toUpperCase());
         rfq.setTitle(req.title().trim());
         rfq.setSubmissionDeadline(req.submissionDeadline());
@@ -362,7 +364,7 @@ public class ProcurementService {
         );
     }
 
-    private ProcurementDtos.BoqView toBoqView(BoqEntity boq) {
+    public ProcurementDtos.BoqView toBoqView(BoqEntity boq) {
         String projectName = projectRepository.findById(boq.getProjectId()).map(ProjectEntity::getName).orElse("Project");
         List<BoqSectionEntity> sections = sectionRepository.findByBoqIdOrderBySortOrderAsc(boq.getId());
         List<BoqItemEntity> allItems = sections.isEmpty()
@@ -377,7 +379,8 @@ public class ProcurementService {
                             i.getId(), i.getItemCode(), i.getDescription(), i.getCategoryId(),
                             catNames.getOrDefault(i.getCategoryId(), "Material"),
                             i.getUomCode(), i.getEstimatedQty(), i.getWastagePercent(),
-                            i.getTargetUnitRate(), i.isEstimate()
+                            i.getTargetUnitRate(), i.isEstimate(),
+                            i.getSourceComponentKey(), i.getMappedProductId()
                     ));
         }
         List<ProcurementDtos.BoqSectionView> secViews = sections.stream()
@@ -389,7 +392,7 @@ public class ProcurementService {
         return new ProcurementDtos.BoqView(
                 boq.getId(), boq.getProjectId(), projectName, boq.getTitle(),
                 boq.getVersionNumber(), boq.getStatus(), boq.getNotes(), boq.getVersion(),
-                boq.getCreatedAt(), secViews
+                boq.getCreatedAt(), boq.getSourceDesignId(), boq.getSourceDesignVersionNumber(), secViews
         );
     }
 }

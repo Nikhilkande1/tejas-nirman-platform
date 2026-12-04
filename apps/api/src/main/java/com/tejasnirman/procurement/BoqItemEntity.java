@@ -4,6 +4,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.hibernate.annotations.JdbcTypeCode;
+import org.hibernate.type.SqlTypes;
 
 import java.math.BigDecimal;
 import java.util.UUID;
@@ -44,6 +46,16 @@ public class BoqItemEntity {
     @Column(name = "is_estimate", nullable = false)
     private boolean estimate;
 
+    @Column(name = "source_component_key", length = 120)
+    private String sourceComponentKey;
+
+    @Column(name = "mapped_product_id")
+    private UUID mappedProductId;
+
+    @JdbcTypeCode(SqlTypes.JSON)
+    @Column(name = "mapped_component_ids_json", columnDefinition = "jsonb")
+    private String mappedComponentIdsJson;
+
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
     public UUID getBoqSectionId() { return boqSectionId; }
@@ -66,4 +78,10 @@ public class BoqItemEntity {
     public void setTargetUnitRate(BigDecimal targetUnitRate) { this.targetUnitRate = targetUnitRate; }
     public boolean isEstimate() { return estimate; }
     public void setEstimate(boolean estimate) { this.estimate = estimate; }
+    public String getSourceComponentKey() { return sourceComponentKey; }
+    public void setSourceComponentKey(String sourceComponentKey) { this.sourceComponentKey = sourceComponentKey; }
+    public UUID getMappedProductId() { return mappedProductId; }
+    public void setMappedProductId(UUID mappedProductId) { this.mappedProductId = mappedProductId; }
+    public String getMappedComponentIdsJson() { return mappedComponentIdsJson; }
+    public void setMappedComponentIdsJson(String mappedComponentIdsJson) { this.mappedComponentIdsJson = mappedComponentIdsJson; }
 }

@@ -60,6 +60,10 @@ export interface DesignComponentDto {
   quantityMetadata: {
     wastagePercent: number;
     mappedCatalogCategorySlug?: string | null;
+    mappedCatalogProductId?: string | null;
+    mappedCatalogProductName?: string | null;
+    mappedBoqItemId?: string | null;
+    mappedBoqItemCode?: string | null;
     unitOverride?: string | null;
   } | null;
 }

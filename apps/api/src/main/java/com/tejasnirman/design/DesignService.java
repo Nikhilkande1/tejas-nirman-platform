@@ -131,6 +131,9 @@ public class DesignService {
             );
         }
 
+        List<DesignComponentEntity> existingComps = componentRepository.findByDesignProjectId(design.getId());
+        recordMaterialAndMappingChanges(orgId, actorUserId, actorEmail, design, existingComps, payload.components(), ipAddress);
+
         design.setTitle(payload.title().trim());
         design.setPlotWidthMm(payload.plotWidthMm());
         design.setPlotDepthMm(payload.plotDepthMm());
@@ -317,6 +320,55 @@ public class DesignService {
             re.setFloorMaterialId(r.floorMaterialId());
             re.setWallFinishMaterialId(r.wallFinishMaterialId());
             roomRepository.save(re);
+        }
+    }
+
+    private void recordMaterialAndMappingChanges(
+            UUID orgId,
+            UUID actorUserId,
+            String actorEmail,
+            DesignProjectEntity design,
+            List<DesignComponentEntity> existingComps,
+            List<DesignDtos.ComponentDto> incomingComps,
+            String ipAddress
+    ) {
+        Map<String, DesignComponentEntity> byKey = new java.util.HashMap<>();
+        for (DesignComponentEntity c : existingComps) {
+            byKey.put(c.getClientKey(), c);
+        }
+        List<String> materialChanged = new java.util.ArrayList<>();
+        List<String> mappingChanged = new java.util.ArrayList<>();
+
+        for (DesignDtos.ComponentDto next : incomingComps) {
+            DesignComponentEntity prev = byKey.get(next.id());
+            if (prev == null) continue;
+            if (!java.util.Objects.equals(prev.getMaterialId(), next.materialId())) {
+                materialChanged.add(next.id());
+            }
+            DesignDtos.QuantityMetadataDto prevMeta = readJson(prev.getQuantityMetadataJson(), DesignDtos.QuantityMetadataDto.class);
+            DesignDtos.QuantityMetadataDto nextMeta = next.quantityMetadata();
+            String prevProd = prevMeta != null ? prevMeta.mappedCatalogProductId() : null;
+            String nextProd = nextMeta != null ? nextMeta.mappedCatalogProductId() : null;
+            String prevBoq = prevMeta != null ? prevMeta.mappedBoqItemId() : null;
+            String nextBoq = nextMeta != null ? nextMeta.mappedBoqItemId() : null;
+            if (!java.util.Objects.equals(prevProd, nextProd) || !java.util.Objects.equals(prevBoq, nextBoq)) {
+                mappingChanged.add(next.id());
+            }
+        }
+
+        if (!materialChanged.isEmpty()) {
+            auditService.record(
+                    orgId, actorUserId, actorEmail, "DESIGN_COMPONENT_MATERIAL_CHANGED",
+                    "DESIGN_PROJECT", design.getId().toString(), ipAddress,
+                    Map.of("designVersionNumber", design.getCurrentVersionNumber(), "componentIds", materialChanged)
+            );
+        }
+        if (!mappingChanged.isEmpty()) {
+            auditService.record(
+                    orgId, actorUserId, actorEmail, "DESIGN_COMPONENT_MAPPING_CHANGED",
+                    "DESIGN_PROJECT", design.getId().toString(), ipAddress,
+                    Map.of("designVersionNumber", design.getCurrentVersionNumber(), "componentIds", mappingChanged)
+            );
         }
     }
 

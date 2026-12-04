@@ -168,6 +168,8 @@ export interface BoqItemView {
   wastagePercent: number;
   targetUnitRate: number;
   isEstimate: boolean;
+  sourceComponentKey?: string | null;
+  mappedProductId?: string | null;
 }
 
 export interface BoqSectionView {
@@ -188,7 +190,44 @@ export interface BoqView {
   notes: string | null;
   version: number;
   createdAt: string;
+  sourceDesignId?: string | null;
+  sourceDesignVersionNumber?: number | null;
   sections: BoqSectionView[];
+}
+
+export interface DesignBoqTakeoffLineRequest {
+  sourceKey: string;
+  sectionCode: string;
+  sectionTitle: string;
+  itemCode: string;
+  description: string;
+  categorySlug: string;
+  uomCode: string;
+  estimatedQty: number;
+  wastagePercent: number;
+  targetUnitRate: number;
+  mappedProductId?: string | null;
+  sourceComponentIds: string[];
+}
+
+export interface SyncDesignToBoqRequest {
+  projectId: string;
+  boqTitle?: string | null;
+  triggerReason: "INITIAL_TAKEOFF" | "RECALCULATION" | "MATERIAL_CHANGE" | "MAPPING_CHANGE";
+  createNewBoqVersion?: boolean;
+  lines: DesignBoqTakeoffLineRequest[];
+}
+
+export interface DesignBoqSyncLogView {
+  id: string;
+  designProjectId: string;
+  designVersionNumber: number;
+  boqId: string;
+  boqVersionNumber: number;
+  triggerReason: string;
+  isEstimate: boolean;
+  createdAt: string;
+  linesSummaryJson: string;
 }
 
 export interface RfqItemView {

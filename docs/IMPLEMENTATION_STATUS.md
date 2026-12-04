@@ -1,7 +1,7 @@
 # Implementation Status — Tejas Nirman
 
 **Branch:** `rebuild/tejas-nirman-v1`  
-**Current Milestone:** Tejas Nirman Design Studio MVP & Parametric Geometry Core  
+**Current Milestone:** Phase 6 — 3D-to-BOQ Takeoff, Mapping & RFQ Integration  
 **Last Updated:** 2026-12-04
 
 | Scope | Status | Notes |
@@ -11,5 +11,6 @@
 | Phase 2: Manual Supplier Onboarding, Catalog & Inventory | **Complete** | Supplier draft/submit, secure document upload/download (`files`), Admin checklist review (`APPROVE`/`REQUEST_CORRECTIONS`/`REJECT`), categories, UOMs, products, variants, price lists, warehouses, inventory; unapproved supplier block enforced |
 | Phase 3: End-to-End B2B Procurement | **Complete** | Projects → Versioned BOQ → RFQ → Supplier Invitations → Quotations → Quote Comparison → PO Approval (with delegation) → PO Issuance Gate & Revisions → Partial/Full Deliveries → Site Inspections → Supplier Invoices & 3-Way Reconciliation |
 | Phase 4: Extended Construction Management | **Pending** | Sites, phases, milestones, tasks, daily site logs with photos |
-| Phase 5: Parametric 3D Studio MVP & Geometry Core | **Complete** | `@tejas-nirman/design-engine` canonical mm model, constraints, undo/redo & indicative BOQ; Flyway `V7` (`design_projects`, `design_floors`, `design_layers`, `design_components`, `design_rooms`, `design_versions`); server-side geometry validator; R3F 5-zone studio (`/studio`, `/studio/[designId]`), 31 layers, 2D floor-plan SVG mode, autosave & version restore |
-| Phase 6+: 3D-to-BOQ Sync & B2C Expansion | **Pending** | Parametric BOQ import into procurement BOQs, property stages, leasing, bank referrals, idempotent webhooks, Playwright E2E |
+| Phase 5: Parametric 3D Studio MVP & Geometry Core | **Complete** | `@tejas-nirman/design-engine` canonical mm model, constraints, undo/redo; Flyway `V7`; R3F 5-zone studio (`/studio`, `/studio/[designId]`), 31 layers, 2D floor-plan SVG mode, autosave & version restore |
+| Phase 6: 3D-to-BOQ Workflow & Integration | **Complete** | Walls, slabs, flooring, painting, doors, windows & configured fixtures with configurable UOM/wastage; component-to-product & component-to-BOQ mapping; Flyway `V8` sync log & provenance; locked/approved BOQ preservation; BOQ preview/CSV export & RFQ creation from selected BOQ lines |
+| Phase 7+: B2C Property, Leasing, Finance & Pilot Hardening | **Pending** | Property stages, leasing, bank referrals, idempotent webhooks, Playwright E2E |

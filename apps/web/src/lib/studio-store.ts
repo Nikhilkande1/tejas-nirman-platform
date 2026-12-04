@@ -165,6 +165,10 @@ function toDesignModel(detail: DesignDetailView): DesignModel {
       quantityMetadata: {
         wastagePercent: c.quantityMetadata?.wastagePercent ?? 5,
         mappedCatalogCategorySlug: c.quantityMetadata?.mappedCatalogCategorySlug ?? null,
+        mappedCatalogProductId: c.quantityMetadata?.mappedCatalogProductId ?? null,
+        mappedCatalogProductName: c.quantityMetadata?.mappedCatalogProductName ?? null,
+        mappedBoqItemId: c.quantityMetadata?.mappedBoqItemId ?? null,
+        mappedBoqItemCode: c.quantityMetadata?.mappedBoqItemCode ?? null,
         unitOverride: c.quantityMetadata?.unitOverride ?? null
       }
     })),

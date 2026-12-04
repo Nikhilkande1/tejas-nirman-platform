@@ -49,7 +49,9 @@ public final class ProcurementDtos {
             BigDecimal estimatedQty,
             BigDecimal wastagePercent,
             BigDecimal targetUnitRate,
-            boolean isEstimate
+            boolean isEstimate,
+            String sourceComponentKey,
+            UUID mappedProductId
     ) {}
 
     public record BoqSectionView(
@@ -70,6 +72,8 @@ public final class ProcurementDtos {
             String notes,
             long version,
             OffsetDateTime createdAt,
+            UUID sourceDesignId,
+            Integer sourceDesignVersionNumber,
             List<BoqSectionView> sections
     ) {}
 

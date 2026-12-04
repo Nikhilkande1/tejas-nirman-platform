@@ -119,12 +119,18 @@ export default function BoqsPage() {
                 <Card key={boq.id} className="p-5 space-y-3">
                   <div className="flex items-start justify-between gap-3">
                     <div>
-                      <div className="flex items-center gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
                         <h2 className="font-display text-lg font-bold text-[#172033]">{boq.title}</h2>
                         <Badge tone="lavender">v{boq.versionNumber}</Badge>
                         <Badge tone={boq.status === "LOCKED" ? "sage" : "peach"}>{boq.status}</Badge>
+                        {boq.sourceDesignId && (
+                          <Badge tone="peach">
+                            3D Design v{boq.sourceDesignVersionNumber ?? 1} · Estimate Only
+                          </Badge>
+                        )}
                       </div>
                       <p className="text-xs text-[#64748B]">Project: {boq.projectName}</p>
+                      {boq.notes && <p className="mt-1 text-[11px] text-amber-800">{boq.notes}</p>}
                     </div>
                     {canManage && boq.status === "DRAFT" && (
                       <Button size="sm" variant="outline" onClick={() => lockMutation.mutate(boq.id)}>
