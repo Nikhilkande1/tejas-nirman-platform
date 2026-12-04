@@ -1,0 +1,227 @@
+"use client";
+
+import React, { useCallback, useEffect, useState } from "react";
+import dynamic from "next/dynamic";
+import type { DesignDetailView, DesignVersionSummary } from "@tejas-nirman/contracts";
+import { apiRequest, ApiClientError } from "@/lib/api-client";
+import { useStudioStore } from "@/lib/studio-store";
+import { StudioToolbar } from "./StudioToolbar";
+import { LayerTreePanel } from "./LayerTreePanel";
+import { FloorPlan2DView } from "./FloorPlan2DView";
+import { InspectorPanel } from "./InspectorPanel";
+import { BottomStudioPanel } from "./BottomStudioPanel";
+
+const StudioViewport3D = dynamic(
+  () => import("./StudioViewport3D").then((m) => m.StudioViewport3D),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="flex h-full w-full items-center justify-center bg-[#F3F7FD] text-xs text-[#64748B]">
+        Initializing parametric 3D viewport...
+      </div>
+    )
+  }
+);
+
+interface StudioWorkspaceProps {
+  orgId: string;
+  designId: string;
+  canEdit: boolean;
+}
+
+export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspaceProps) {
+  const viewMode = useStudioStore((s) => s.viewMode);
+  const dirty = useStudioStore((s) => s.dirty);
+  const isSaving = useStudioStore((s) => s.isSaving);
+  const lastError = useStudioStore((s) => s.lastError);
+  const validationIssues = useStudioStore((s) => s.validationIssues);
+  const meta = useStudioStore((s) => s.meta);
+  const history = useStudioStore((s) => s.history);
+  const selectedComponentId = useStudioStore((s) => s.selectedComponentId);
+
+  const hydrateFromBackend = useStudioStore((s) => s.hydrateFromBackend);
+  const markSaving = useStudioStore((s) => s.markSaving);
+  const markSavedFromBackend = useStudioStore((s) => s.markSavedFromBackend);
+  const setLastError = useStudioStore((s) => s.setLastError);
+  const toSavePayload = useStudioStore((s) => s.toSavePayload);
+  const undo = useStudioStore((s) => s.undo);
+  const redo = useStudioStore((s) => s.redo);
+  const deleteComponent = useStudioStore((s) => s.deleteComponent);
+
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState<string | null>(null);
+  const [versionBusy, setVersionBusy] = useState(false);
+
+  const loadDesign = useCallback(async () => {
+    setLoading(true);
+    setLoadError(null);
+    try {
+      const res = await apiRequest<DesignDetailView>(`/orgs/${orgId}/designs/${designId}`);
+      hydrateFromBackend(res.data);
+    } catch (err) {
+      setLoadError(err instanceof ApiClientError ? err.message : "Failed to load design studio model.");
+    } finally {
+      setLoading(false);
+    }
+  }, [orgId, designId, hydrateFromBackend]);
+
+  useEffect(() => {
+    void loadDesign();
+  }, [loadDesign]);
+
+  const handleSaveNow = useCallback(async () => {
+    if (!canEdit || isSaving) return;
+    if (validationIssues.length > 0) {
+      setLastError(`Fix ${validationIssues.length} geometry validation issue(s) before saving.`);
+      return;
+    }
+    markSaving(true);
+    try {
+      const payload = toSavePayload();
+      const res = await apiRequest<DesignDetailView>(`/orgs/${orgId}/designs/${designId}`, {
+        method: "PUT",
+        body: JSON.stringify(payload)
+      });
+      markSavedFromBackend(res.data);
+    } catch (err) {
+      setLastError(err instanceof ApiClientError ? err.message : "Failed to save design.");
+    }
+  }, [canEdit, isSaving, validationIssues.length, setLastError, markSaving, toSavePayload, orgId, designId, markSavedFromBackend]);
+
+  // Debounced autosave (3 seconds after edits stop)
+  useEffect(() => {
+    if (!dirty || !canEdit || isSaving || validationIssues.length > 0 || !meta) return;
+    const timer = setTimeout(() => {
+      void handleSaveNow();
+    }, 3000);
+    return () => clearTimeout(timer);
+  }, [dirty, canEdit, isSaving, validationIssues.length, meta, history.present, handleSaveNow]);
+
+  // Keyboard shortcuts for Undo / Redo / Save / Delete
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      const tag = (e.target as HTMLElement | null)?.tagName;
+      if (tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT") return;
+
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z") {
+        e.preventDefault();
+        if (e.shiftKey) redo();
+        else undo();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "y") {
+        e.preventDefault();
+        redo();
+      } else if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "s") {
+        e.preventDefault();
+        void handleSaveNow();
+      } else if (e.key === "Delete" && selectedComponentId && canEdit) {
+        deleteComponent(selectedComponentId);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [undo, redo, handleSaveNow, selectedComponentId, canEdit, deleteComponent]);
+
+  const handleCreateVersion = async (label: string) => {
+    if (!canEdit) return;
+    setVersionBusy(true);
+    setLastError(null);
+    try {
+      if (dirty) {
+        await handleSaveNow();
+      }
+      const res = await apiRequest<DesignVersionSummary>(`/orgs/${orgId}/designs/${designId}/versions`, {
+        method: "POST",
+        body: JSON.stringify({ label })
+      });
+      const updated = await apiRequest<DesignDetailView>(`/orgs/${orgId}/designs/${designId}`);
+      hydrateFromBackend(updated.data);
+      void res;
+    } catch (err) {
+      setLastError(err instanceof ApiClientError ? err.message : "Failed to save version snapshot.");
+    } finally {
+      setVersionBusy(false);
+    }
+  };
+
+  const handleRestoreVersion = async (versionId: string) => {
+    if (!canEdit) return;
+    setVersionBusy(true);
+    setLastError(null);
+    try {
+      const res = await apiRequest<DesignDetailView>(
+        `/orgs/${orgId}/designs/${designId}/versions/${versionId}/restore`,
+        { method: "POST" }
+      );
+      hydrateFromBackend(res.data);
+    } catch (err) {
+      setLastError(err instanceof ApiClientError ? err.message : "Failed to restore snapshot.");
+    } finally {
+      setVersionBusy(false);
+    }
+  };
+
+  if (loading) {
+    return (
+      <div className="flex h-screen flex-col items-center justify-center bg-[#F8FAFC] p-6">
+        <div className="rounded-xl border border-[#E2E8F0] bg-white px-6 py-4 text-sm text-[#475569] shadow-sm">
+          Loading Tejas Nirman Parametric Design Studio...
+        </div>
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="flex h-screen flex-col items-center justify-center bg-[#F8FAFC] p-6">
+        <div className="max-w-md space-y-3 rounded-xl border border-red-200 bg-white p-5 text-center shadow-sm">
+          <p className="text-sm font-semibold text-red-700">{loadError}</p>
+          <button
+            type="button"
+            onClick={() => void loadDesign()}
+            className="rounded-lg bg-[#5278D8] px-4 py-2 text-xs font-medium text-white"
+          >
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex h-screen flex-col overflow-hidden bg-[#F8FAFC] text-[#172033]">
+      <StudioToolbar onSaveNow={() => void handleSaveNow()} canEdit={canEdit} />
+
+      {lastError && (
+        <div
+          role="alert"
+          className="flex items-center justify-between border-b border-red-200 bg-red-50 px-4 py-1.5 text-xs text-red-800"
+        >
+          <span>{lastError}</span>
+          <button type="button" onClick={() => setLastError(null)} className="underline">
+            Dismiss
+          </button>
+        </div>
+      )}
+
+      {/* Main 3-Column Studio Area */}
+      <div className="flex min-h-0 flex-1 overflow-hidden">
+        <LayerTreePanel />
+        <main className="relative min-w-0 flex-1 overflow-hidden">
+          {viewMode === "3D" ? (
+            <StudioViewport3D canEdit={canEdit} />
+          ) : (
+            <FloorPlan2DView canEdit={canEdit} />
+          )}
+        </main>
+        <InspectorPanel canEdit={canEdit} />
+      </div>
+
+      <BottomStudioPanel
+        canEdit={canEdit}
+        onCreateVersion={handleCreateVersion}
+        onRestoreVersion={handleRestoreVersion}
+        versionBusy={versionBusy}
+      />
+    </div>
+  );
+}

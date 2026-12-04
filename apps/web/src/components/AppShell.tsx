@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   Activity,
+  Box,
   Building2,
   ClipboardCheck,
   FileSpreadsheet,
@@ -77,6 +78,7 @@ export function PublicHeader() {
 
 const BUYER_NAV_ITEMS = [
   { href: "/app/dashboard", label: "Dashboard", icon: LayoutDashboard, perm: "org:read" },
+  { href: "/studio", label: "3D Design Studio", icon: Box, perm: "design:read" },
   { href: "/app/projects", label: "Projects", icon: FolderKanban, perm: "project:read" },
   { href: "/app/procurement/boqs", label: "BOQs", icon: FileSpreadsheet, perm: "procurement:read" },
   { href: "/app/procurement/rfqs", label: "RFQs & Quotes", icon: Scale, perm: "procurement:read" },
