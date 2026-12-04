@@ -1,26 +1,34 @@
-# IDEs and editors
+# IDEs and OS
 .vscode/
 .idea/
-*.suo
-*.ntvs*
-*.njsproj
-*.sln
-*.sw?
+.DS_Store
+Thumbs.db
 
-# Build outputs and targets
-**/target/
-**/.next/
-**/build/
-**/dist/
-**/out/
-
-# Dependencies
+# Node / Next.js
 **/node_modules/
-/lombok.jar
-/maven.zip
-/maven/
+**/.next/
+**/out/
+**/dist/
+**/build/
+**/coverage/
+**/.turbo/
+**/playwright-report/
+**/test-results/
+npm-debug.log*
 
-# Temp and logs
+# Java / Maven
+**/target/
+!.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Logs & Temp
 *.log
 .temp/
 tmp/
