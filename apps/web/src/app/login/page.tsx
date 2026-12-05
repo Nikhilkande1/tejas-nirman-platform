@@ -23,10 +23,16 @@ function LoginContent() {
   const {
     register,
     handleSubmit,
+    setValue,
     formState: { errors, isSubmitting }
   } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema)
   });
+
+  const fillDemoAccount = (demoEmail: string) => {
+    setValue("email", demoEmail, { shouldValidate: true });
+    setValue("password", "TejasDemo@123!", { shouldValidate: true });
+  };
 
   const onSubmit = async (values: LoginForm) => {
     setServerError(null);
@@ -99,6 +105,35 @@ function LoginContent() {
               Create an account
             </Link>
           </p>
+
+          <div className="border-t border-slate-200/80 pt-4 space-y-2">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+              Seeded SQL Pilot Accounts (Password: TejasDemo@123!)
+            </div>
+            <div className="grid grid-cols-1 gap-1.5 text-xs">
+              <button
+                type="button"
+                onClick={() => fillDemoAccount("builder@deccanhomes.in")}
+                className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-1.5 text-left hover:border-[#5278D8] hover:bg-[#EFF4FF]"
+              >
+                <strong>Buyer / 3D Architect:</strong> builder@deccanhomes.in
+              </button>
+              <button
+                type="button"
+                onClick={() => fillDemoAccount("sales@telanganacements.in")}
+                className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-1.5 text-left hover:border-[#5278D8] hover:bg-[#EFF4FF]"
+              >
+                <strong>Approved Supplier:</strong> sales@telanganacements.in
+              </button>
+              <button
+                type="button"
+                onClick={() => fillDemoAccount("reviewer@tejasnirman.in")}
+                className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-1.5 text-left hover:border-[#5278D8] hover:bg-[#EFF4FF]"
+              >
+                <strong>Admin Reviewer:</strong> reviewer@tejasnirman.in
+              </button>
+            </div>
+          </div>
         </Card>
       </main>
     </div>

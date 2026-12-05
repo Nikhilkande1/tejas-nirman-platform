@@ -10,6 +10,7 @@ import {
   ClipboardCheck,
   FileSpreadsheet,
   FolderKanban,
+  Inbox,
   LayoutDashboard,
   LogOut,
   Package,
@@ -53,6 +54,9 @@ export function PublicHeader() {
           <Link href="/#security" className="hover:text-[#172033] transition-colors">
             Enterprise Security
           </Link>
+          <Link href="/contact" className="hover:text-[#172033] transition-colors">
+            Requirements & Contact
+          </Link>
         </nav>
 
         <div className="flex items-center gap-3">
@@ -85,6 +89,7 @@ const BUYER_NAV_ITEMS = [
   { href: "/app/procurement/approvals", label: "Approvals", icon: ClipboardCheck, perm: "procurement:read" },
   { href: "/app/procurement/purchase-orders", label: "Orders & Deliveries", icon: Truck, perm: "procurement:read" },
   { href: "/app/procurement/invoices", label: "Invoices", icon: Receipt, perm: "procurement:read" },
+  { href: "/app/enquiries", label: "Enquiries & Leads", icon: Inbox, perm: "org:read" },
   { href: "/app/teams", label: "Teams", icon: UsersRound, perm: "team:read" },
   { href: "/app/members", label: "Members & Invites", icon: Users, perm: "member:read" },
   { href: "/app/roles", label: "Roles & Permissions", icon: ShieldCheck, perm: "role:read" },

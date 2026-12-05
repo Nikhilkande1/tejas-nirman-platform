@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { ArrowRight, Building2, CheckCircle2, Compass, Layers3, LockKeyhole, MapPin, ShieldCheck } from "lucide-react";
 import { Badge, Button, Card } from "@tejas-nirman/ui";
 import { PublicHeader } from "@/components/AppShell";
+import { EnquiryAndContactSection } from "@/components/EnquiryAndContactSection";
 
 export default function HomePage() {
   return (
@@ -163,6 +164,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <EnquiryAndContactSection />
       </main>
     </div>
   );

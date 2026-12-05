@@ -323,6 +323,7 @@ export const inviteMemberSchema = z.object({
 
 export * from "./procurement";
 export * from "./design";
+export * from "./enquiry";
 
 export const createRoleSchema = z.object({
   code: z
