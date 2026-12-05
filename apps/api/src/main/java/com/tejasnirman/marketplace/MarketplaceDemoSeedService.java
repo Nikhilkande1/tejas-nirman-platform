@@ -14,6 +14,7 @@ import org.slf4j.LoggerFactory;
 import org.springframework.boot.context.event.ApplicationReadyEvent;
 import org.springframework.context.annotation.Profile;
 import org.springframework.context.event.EventListener;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -59,6 +60,7 @@ public class MarketplaceDemoSeedService {
     private final OrganizationRepository orgRepo;
     private final OrganizationMembershipRepository membershipRepo;
     private final PasswordEncoder passwordEncoder;
+    private final JdbcTemplate jdbc;
 
     public MarketplaceDemoSeedService(
             HomeDesignStyleRepository styleRepo,
@@ -78,7 +80,8 @@ public class MarketplaceDemoSeedService {
             UserProfileRepository userProfileRepo,
             OrganizationRepository orgRepo,
             OrganizationMembershipRepository membershipRepo,
-            PasswordEncoder passwordEncoder
+            PasswordEncoder passwordEncoder,
+            JdbcTemplate jdbc
     ) {
         this.styleRepo = styleRepo;
         this.designRepo = designRepo;
@@ -98,6 +101,7 @@ public class MarketplaceDemoSeedService {
         this.orgRepo = orgRepo;
         this.membershipRepo = membershipRepo;
         this.passwordEncoder = passwordEncoder;
+        this.jdbc = jdbc;
     }
 
     @EventListener(ApplicationReadyEvent.class)
@@ -114,6 +118,7 @@ public class MarketplaceDemoSeedService {
         }
         seedMaterialsCatalog();
         seedFinanceDemoEcosystem();
+        seedProcurementAndProjectSamples();
         log.info("Tejas Nirman development demo marketplace catalog verified ({} styles, {} designs, {} properties, {} businesses)",
                 styleRepo.count(), designRepo.count(), propertyRepo.count(), businessRepo.count());
     }
@@ -141,7 +146,7 @@ public class MarketplaceDemoSeedService {
                 new StyleSeed("mediterranean", "Mediterranean Homes", "Graceful terracotta arches, cream lime-washed walls, wrought-iron balconies, and sunlit tiled terraces.", "[\"Curved loggia archways\",\"Terracotta pergola terraces\",\"Cream mineral plaster finish\"]", "50x70 ft", 3550, 9800000, 17200000, "/images/properties/gated-community-villas.jpg", 2, 4, 5, 389, "Kokapet Terracotta Arch Villa", false, null),
                 new StyleSeed("colonial-style", "Colonial-Style Homes", "Symmetrical facades, tall louvered wooden shutters, high ceilings, and classical front porticos.", "[\"Symmetrical columned porch\",\"Tall French louver windows\",\"Wrap-around upper balcony\"]", "45x70 ft", 3200, 8600000, 14800000, "/images/properties/gated-community-villas.jpg", 2, 4, 4, 350, "Secunderabad Verandah Manor", false, null),
                 new StyleSeed("scandinavian", "Scandinavian Homes", "Warm pale birch palettes, steep snow-inspired pitched gables adapted for sun shading, and cozy minimalism.", "[\"Warm timber soffits & rafters\",\"High-daylight clerestory glass\",\"Neutral lime & oak interiors\"]", "35x55 ft", 2200, 5900000, 9500000, "/images/homes/minimalist-glass-duplex.jpg", 2, 3, 3, 214, "Nordic Light Duplex Concept", false, null),
-                new StyleSeed("industrial-style", "Industrial-Style Homes", "Exposed fair-faced concrete beams, blackened mild-steel staircases, and lofty double-height studios.", "[\"Board-formed exposed RCC\",\"MS structural feature stair\",\"Loft-grade acoustics & glazing\"]", "35x55 ft", 2450, 6400000, 11000000, "/images/construction/rcc-steel-site.jpg", 2, 3, 3, 214, "Hitec Loft Industrial Home", false, null),
+                new StyleSeed("industrial-style", "Industrial-Style Homes", "Exposed fair-faced concrete beams, blackened mild-steel staircases, and lofty double-height studios.", "[\"Board-formed exposed RCC\",\"MS structural feature stair\",\"Loft-grade acoustics & glazing\"]", "35x55 ft", 2450, 6400000, 11000000, "/images/homes/industrial-loft-house.jpg", 2, 3, 3, 214, "Hitec Loft Industrial Home", false, null),
                 new StyleSeed("tropical", "Tropical Homes", "Lush monsoon foliage integration, perforated breeze blocks, deep shaded overhangs, and bamboo screens.", "[\"Terracotta breeze-block jaali\",\"1200mm monsoon roof overhangs\",\"Semi-outdoor bath gardens\"]", "45x65 ft", 2800, 7400000, 12900000, "/images/homes/eco-tropical-bungalow.jpg", 2, 4, 4, 325, "Jubilee Tropical Monsoon Villa", false, null),
                 new StyleSeed("eco-friendly", "Eco-Friendly Homes", "AAC thermal masonry, 5 kW rooftop solar arrays, solar water heaters, and net-zero water harvesting.", "[\"AAC low-embodied-carbon walls\",\"Grid-tied 5 kW solar pergola\",\"10,000L rainwater recharge sump\"]", "40x60 ft", 2500, 6600000, 10800000, "/images/landscaping/courtyard-pool-solar.jpg", 2, 4, 4, 267, "Deccan Solar Net-Zero Home", false, null),
                 new StyleSeed("smart-homes", "Smart Homes", "Automated climate scenes, EV fast-charging bays, smart video locks, and fiber-ready utility shafts.", "[\"EV charger 7.4kW porch conduit\",\"KNX/Matter lighting busway\",\"Biometric video door station\"]", "40x60 ft", 3000, 8200000, 14500000, "/images/hero/hero-luxury-residence.jpg", 2, 4, 4, 267, "Cyberabad Connected Smart Villa", false, null),
@@ -188,7 +193,7 @@ public class MarketplaceDemoSeedService {
             d.setMaterialsOverview("Fe 550D TMT Steel, 200mm AAC Thermal Blocks, OPC 53 Concrete, uPVC Double Glazing & Vitrified Slab Flooring");
             d.setCustomizationOptionsJson("[\"Exterior cladding palette\",\"Kitchen island & utility orientation\",\"Rooftop solar pergola add-on\",\"Vastu entrance alignment\"]");
             d.setExteriorImageUrl(s.img());
-            d.setInteriorImagesJson("[\"/images/interiors/luxury-living-kitchen.jpg\",\"/images/landscaping/courtyard-pool-solar.jpg\"]");
+            d.setInteriorImagesJson("[\"/images/interiors/luxury-living-kitchen.jpg\",\"/images/interiors/staircase-home-office.jpg\",\"/images/landscaping/courtyard-pool-solar.jpg\"]");
             d.setCityId(HYD_CITY_ID);
             d.setHasParametric3dTemplate(s.has3d());
             d.setParametricTemplateCode(s.templateCode());
@@ -547,5 +552,58 @@ public class MarketplaceDemoSeedService {
         h1.setNote("Routed to sample finance partner with customer consent record.");
         h1.setCreatedAt(now.minusHours(4));
         loanHistoryRepo.save(h1);
+    }
+
+    private void seedProcurementAndProjectSamples() {
+        // Ensure at least 5 sample construction projects exist alongside BOQs, RFQs, quotations, and POs
+        jdbc.update("""
+            INSERT INTO projects (id, organization_id, code, name, city_id, site_address, status, total_budget, actual_spend) VALUES
+                ('97000000-0000-4000-8000-000000000003', '91000000-0000-4000-8000-000000000001', 'HYD-KOK-303', 'Kokapet Atrium Villa (Framing Stage - DEMO)', '11111111-1111-4111-8111-111111111001', 'Plot 18, Neopolis, Kokapet, Hyderabad', 'ACTIVE', 18500000.0000, 4200000.0000),
+                ('97000000-0000-4000-8000-000000000004', '91000000-0000-4000-8000-000000000001', 'HYD-NAR-404', 'Narsingi Solar Duplex (Foundation Stage - DEMO)', '11111111-1111-4111-8111-111111111001', 'Plot 7, Golden Mile, Narsingi, Hyderabad', 'ACTIVE', 13200000.0000, 2150000.0000),
+                ('97000000-0000-4000-8000-000000000005', '91000000-0000-4000-8000-000000000001', 'HYD-KOM-505', 'Kompally Courtyard Bungalow (Finishing Stage - DEMO)', '11111111-1111-4111-8111-111111111001', 'Villa 12, Pine Grove, Kompally, Hyderabad', 'COMPLETED', 15800000.0000, 15100000.0000)
+            ON CONFLICT (id) DO NOTHING
+            """);
+
+        jdbc.update("""
+            INSERT INTO boqs (id, project_id, organization_id, title, version_number, status, notes, created_by_user_id)
+            VALUES ('99000000-0000-4000-8000-000000000002', '97000000-0000-4000-8000-000000000003', '91000000-0000-4000-8000-000000000001', 'Kokapet Villa RCC & Framing BOQ (DEMO)', 1, 'APPROVED', 'Sample DEMO approved BOQ baseline', '90000000-0000-4000-8000-000000000001')
+            ON CONFLICT (id) DO NOTHING
+            """);
+
+        jdbc.update("""
+            INSERT INTO boq_sections (id, boq_id, organization_id, code, title, sort_order)
+            VALUES ('99100000-0000-4000-8000-000000000003', '99000000-0000-4000-8000-000000000002', '91000000-0000-4000-8000-000000000001', 'SEC-RCC', 'Structural Steel & Concrete', 1)
+            ON CONFLICT (id) DO NOTHING
+            """);
+
+        jdbc.update("""
+            INSERT INTO boq_items (id, boq_section_id, organization_id, item_code, description, category_id, uom_code, estimated_qty, wastage_percent, target_unit_rate, is_estimate, mapped_product_id)
+            VALUES ('99200000-0000-4000-8000-000000000003', '99100000-0000-4000-8000-000000000003', '91000000-0000-4000-8000-000000000001', 'RCC-STL-01', 'Fe-550D Seismic TMT Steel (DEMO)', '44444444-4444-4444-8444-444444440002', 'TON', 18.0000, 3.00, 58500.0000, FALSE, '96000000-0000-4000-8000-000000000003')
+            ON CONFLICT (id) DO NOTHING
+            """);
+
+        jdbc.update("""
+            INSERT INTO quotations (id, rfq_id, supplier_profile_id, organization_id, quote_number, valid_until, lead_time_days, subtotal_amount, tax_amount, shipping_amount, total_amount, status)
+            VALUES ('99700000-0000-4000-8000-000000000001', '99300000-0000-4000-8000-000000000001', '95000000-0000-4000-8000-000000000001', '91000000-0000-4000-8000-000000000001', 'QUO-HYD-1001', CURRENT_DATE + 15, 2, 178033.8000, 32046.0800, 4500.0000, 214579.8800, 'SUBMITTED')
+            ON CONFLICT (id) DO NOTHING
+            """);
+
+        jdbc.update("""
+            INSERT INTO quotation_items (id, quotation_id, rfq_item_id, product_variant_id, unit_price, tax_rate, quoted_qty, line_total, remarks)
+            VALUES ('99710000-0000-4000-8000-000000000001', '99700000-0000-4000-8000-000000000001', '99400000-0000-4000-8000-000000000001', '96100000-0000-4000-8000-000000000002', 1380.0000, 18.00, 129.0100, 210079.8800, 'Patancheru depot immediate dispatch (DEMO)')
+            ON CONFLICT (id) DO NOTHING
+            """);
+
+        jdbc.update("""
+            INSERT INTO purchase_orders (id, organization_id, project_id, quotation_id, supplier_profile_id, po_number, revision_number, status, subtotal_amount, tax_amount, shipping_amount, total_amount, issued_at)
+            VALUES ('99800000-0000-4000-8000-000000000001', '91000000-0000-4000-8000-000000000001', '97000000-0000-4000-8000-000000000003', '99700000-0000-4000-8000-000000000001', '95000000-0000-4000-8000-000000000001', 'PO-HYD-1001', 1, 'ISSUED', 178033.8000, 32046.0800, 4500.0000, 214579.8800, NOW() - INTERVAL '2 days')
+            ON CONFLICT (id) DO NOTHING
+            """);
+
+        jdbc.update("""
+            INSERT INTO purchase_order_items (id, purchase_order_id, boq_item_id, product_variant_id, description, uom_code, ordered_qty, received_qty, rejected_qty, unit_price, tax_rate, line_total)
+            VALUES ('99810000-0000-4000-8000-000000000001', '99800000-0000-4000-8000-000000000001', '99200000-0000-4000-8000-000000000003', '96100000-0000-4000-8000-000000000003', 'Fe-550D Seismic TMT Steel Batch 1 (DEMO)', 'TON', 3.0000, 3.0000, 0.0000, 58500.0000, 18.00, 207090.0000)
+            ON CONFLICT (id) DO NOTHING
+            """);
     }
 }

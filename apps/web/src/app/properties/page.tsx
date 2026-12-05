@@ -1,6 +1,7 @@
 "use client";
 
 import React, { Suspense, useMemo, useState } from "react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
@@ -270,17 +271,25 @@ function PropertiesContent() {
                       {formatPrice(prop)}
                     </div>
                   </div>
-                  <Button
-                    size="sm"
-                    onClick={() => {
-                      setActiveProperty(prop);
-                      setEnquirySuccess(null);
-                      setEnquiryError(null);
-                    }}
-                    className="bg-[#174C3C] hover:bg-[#10372D] text-white"
-                  >
-                    Enquire Now
-                  </Button>
+                  <div className="flex items-center gap-2">
+                    <Link
+                      href={`/properties/${prop.slug}`}
+                      className="rounded-xl border border-[#174C3C] px-3 py-2 text-xs font-semibold text-[#174C3C] hover:bg-[#F8F7F2]"
+                    >
+                      Details
+                    </Link>
+                    <Button
+                      size="sm"
+                      onClick={() => {
+                        setActiveProperty(prop);
+                        setEnquirySuccess(null);
+                        setEnquiryError(null);
+                      }}
+                      className="bg-[#174C3C] hover:bg-[#10372D] text-white"
+                    >
+                      Enquire Now
+                    </Button>
+                  </div>
                 </div>
               </div>
             ))}

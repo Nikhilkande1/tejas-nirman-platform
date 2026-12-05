@@ -35,6 +35,7 @@ public class FinanceService {
     private final TenantAuthorizationService tenantAuth;
     private final PlatformAuthorizationService platformAuth;
     private final AuditService auditService;
+    private final SensitiveDataCipher sensitiveCipher;
 
     public FinanceService(
             FinancePartnerRepository partnerRepo,
@@ -48,7 +49,8 @@ public class FinanceService {
             OrganizationRepository orgRepo,
             TenantAuthorizationService tenantAuth,
             PlatformAuthorizationService platformAuth,
-            AuditService auditService
+            AuditService auditService,
+            SensitiveDataCipher sensitiveCipher
     ) {
         this.partnerRepo = partnerRepo;
         this.productRepo = productRepo;
@@ -62,6 +64,7 @@ public class FinanceService {
         this.tenantAuth = tenantAuth;
         this.platformAuth = platformAuth;
         this.auditService = auditService;
+        this.sensitiveCipher = sensitiveCipher;
     }
 
     /**
@@ -221,6 +224,11 @@ public class FinanceService {
         enq.setAssignedFinancePartnerId(assignedPartner != null ? assignedPartner.getId() : null);
         enq.setAssignedProductId(req.preferredProductId());
         enq.setStatus("SUBMITTED");
+        enq.setEncryptedSensitivePayload(sensitiveCipher.encrypt(
+                "phone=" + req.applicantPhone().trim()
+                        + "|income=" + req.monthlyIncomeRange().trim()
+                        + "|credit=" + String.valueOf(req.creditScoreRange())
+        ));
         enq.setDemo(assignedPartner != null && assignedPartner.isDemo());
         enq.setCreatedAt(now);
         enq.setUpdatedAt(now);

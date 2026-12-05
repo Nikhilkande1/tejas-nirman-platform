@@ -58,6 +58,8 @@ public class LoanEnquiryEntity {
     private String requestedDocumentsNote;
     @Column(name = "partner_follow_up_notes", columnDefinition = "TEXT")
     private String partnerFollowUpNotes;
+    @Column(name = "encrypted_sensitive_payload", columnDefinition = "TEXT")
+    private String encryptedSensitivePayload;
     @Column(name = "is_demo", nullable = false)
     private boolean demo;
     @Column(name = "created_at", nullable = false)
@@ -115,6 +117,8 @@ public class LoanEnquiryEntity {
     public void setRequestedDocumentsNote(String requestedDocumentsNote) { this.requestedDocumentsNote = requestedDocumentsNote; }
     public String getPartnerFollowUpNotes() { return partnerFollowUpNotes; }
     public void setPartnerFollowUpNotes(String partnerFollowUpNotes) { this.partnerFollowUpNotes = partnerFollowUpNotes; }
+    public String getEncryptedSensitivePayload() { return encryptedSensitivePayload; }
+    public void setEncryptedSensitivePayload(String encryptedSensitivePayload) { this.encryptedSensitivePayload = encryptedSensitivePayload; }
     public boolean isDemo() { return demo; }
     public void setDemo(boolean demo) { this.demo = demo; }
     public OffsetDateTime getCreatedAt() { return createdAt; }

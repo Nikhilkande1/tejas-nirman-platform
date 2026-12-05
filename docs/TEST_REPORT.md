@@ -5,7 +5,7 @@
 ## 1. Backend Test & Build Results (`apps/api`)
 - **Command:** `.\mvnw.cmd -B verify` (`JAVA_HOME=C:\Program Files\Java\jdk-23`, compiler `--release 21`)
 - **Database Engine:** PostgreSQL `14.15` (EmbeddedPostgres fallback while Docker Desktop Linux Engine is stopped; Testcontainers `postgres:16-alpine` activates automatically when Docker is available).
-- **Flyway Migrations Applied & Validated (`ddl-auto=validate`):** `V1` through `V11`.
+- **Flyway Migrations Applied & Validated (`ddl-auto=validate`):** `V1` through `V12` (including AES-256-GCM encryption on sensitive finance enquiry fields).
 - **Tests Passed:** **11 / 11** (0 failures, 0 errors, 0 skipped):
   - `JwtTokenServiceTest` (2/2)
   - `TenantIsolationAndEnterpriseWorkflowIntegrationTest` (3/3): Auth lifecycle, password reset, strict two-org tenant isolation, RBAC permission gates, optimistic locking, branch creation, sole-owner protection, profile updates.
@@ -25,7 +25,7 @@
   - `@tejas-nirman/design-engine`: 8/8 passed
   - `@tejas-nirman/ui`: 3/3 passed
   - `@tejas-nirman/web`: 17/17 passed across 7 test files (`auth-and-workspace.test.tsx` 3/3, `supplier-and-procurement.test.tsx` 2/2, `studio.test.tsx` 4/4, `enquiries.test.tsx` 1/1, `project-control.test.tsx` 2/2, `marketplace-phase1.test.tsx` 2/2, `marketplace-b2c-finance.test.tsx` 3/3)
-- **Production Build (`npm run build:web`):** `next build` succeeded cleanly across all 44 App Router routes (`/` through `/explore-homes`, `/build-your-home`, `/properties`, `/construction-services`, `/materials`, `/home-loans`, `/business-network`, `/portal/finance`, `/admin/businesses`, `/app/project-control`, `/sitemap.xml`, `/robots.txt`).
+- **Production Build (`npm run build:web`):** `next build` succeeded cleanly across all 45 App Router routes (`/` through `/explore-homes`, `/explore-homes/[slug]`, `/build-your-home`, `/properties`, `/properties/[slug]`, `/construction-services`, `/materials`, `/home-loans`, `/business-network`, `/portal/finance`, `/admin/businesses`, `/app/project-control`, `/sitemap.xml`, `/robots.txt`).
 
 ## 3. Critical Acceptance Tests Status
 1. Organization A cannot read Organization B data — **VERIFIED PASSING** (including Design Studio & BOQ sync endpoints)

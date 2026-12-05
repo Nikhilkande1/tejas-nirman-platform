@@ -87,6 +87,30 @@ export const MEDIA_MANIFEST = {
     category: "LANDSCAPING",
     aspectRatio: "16:9",
     attribution: "Tejas Nirman Landscape Archive (Local Asset)"
+  },
+  industrialLoftHouse: {
+    id: "industrial-loft-house",
+    src: "/images/homes/industrial-loft-house.jpg",
+    alt: "Modern industrial loft concrete and blackened mild-steel residential house with floor-to-ceiling windows",
+    category: "EXTERIOR",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Architectural Visual Archive (Local Asset)"
+  },
+  foundationBrickworkSite: {
+    id: "foundation-brickwork-site",
+    src: "/images/construction/foundation-brickwork-site.jpg",
+    alt: "Excavation and poured RCC footing foundation stage with red brickwork perimeter wall and engineering crew",
+    category: "CONSTRUCTION",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Engineering Field Archive (Local Asset)"
+  },
+  staircaseHomeOffice: {
+    id: "staircase-home-office",
+    src: "/images/interiors/staircase-home-office.jpg",
+    alt: "Floating timber staircase with vertical oak slats beside warm library shelving and garden-facing home office",
+    category: "INTERIOR",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Interior Studio Archive (Local Asset)"
   }
 } as const satisfies Record<string, MediaAsset>;
 
