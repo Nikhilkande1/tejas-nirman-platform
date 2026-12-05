@@ -89,6 +89,7 @@ const BUYER_NAV_ITEMS = [
   { href: "/app/procurement/approvals", label: "Approvals", icon: ClipboardCheck, perm: "procurement:read" },
   { href: "/app/procurement/purchase-orders", label: "Orders & Deliveries", icon: Truck, perm: "procurement:read" },
   { href: "/app/procurement/invoices", label: "Invoices", icon: Receipt, perm: "procurement:read" },
+  { href: "/app/payments", label: "Payments Ledger", icon: Landmark, perm: "procurement:read" },
   { href: "/app/enquiries", label: "Enquiries & Leads", icon: Inbox, perm: "org:read" },
   { href: "/app/teams", label: "Teams", icon: UsersRound, perm: "team:read" },
   { href: "/app/members", label: "Members & Invites", icon: Users, perm: "member:read" },
@@ -300,13 +301,33 @@ export function EnterpriseShell({
             )}
 
             {!user.activeOrganization && (
-              <Link
-                href="/app/onboarding"
-                className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium bg-[#EDF2FD] text-[#4967D6]"
-              >
-                <Building2 className="h-4 w-4" />
-                <span>Organization Onboarding</span>
-              </Link>
+              <div className="space-y-1">
+                <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#4967D6]">
+                  Homeowner Portal
+                </div>
+                <Link
+                  href="/app/customer"
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
+                    pathname === "/app/customer"
+                      ? "bg-gradient-to-r from-[#7896F6] to-[#5D7CE6] text-white"
+                      : "text-[#636E85] hover:bg-white/75 hover:text-[#1E2433]"
+                  }`}
+                >
+                  <FolderKanban className="h-4 w-4" />
+                  <span>My Requirements & Projects</span>
+                </Link>
+                <Link
+                  href="/app/onboarding"
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
+                    pathname === "/app/onboarding"
+                      ? "bg-gradient-to-r from-[#7896F6] to-[#5D7CE6] text-white"
+                      : "text-[#636E85] hover:bg-white/75 hover:text-[#1E2433]"
+                  }`}
+                >
+                  <Building2 className="h-4 w-4" />
+                  <span>Create Business Org</span>
+                </Link>
+              </div>
             )}
           </nav>
         </div>

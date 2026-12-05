@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { SupplierInvoiceView } from "@tejas-nirman/contracts";
 import { Alert, Badge, Button, Card, EmptyState, Skeleton } from "@tejas-nirman/ui";
@@ -67,6 +68,13 @@ export default function BuyerInvoicesPage() {
                   <Button size="sm" onClick={() => reconcileMutation.mutate(inv.id)}>
                     Run 3-Way Reconciliation
                   </Button>
+                )}
+                {inv.reconciliationStatus === "APPROVED_FOR_PAYMENT" && (
+                  <Link href="/app/payments">
+                    <Button size="sm" variant="outline">
+                      Open Payments Ledger
+                    </Button>
+                  </Link>
                 )}
               </Card>
             ))}

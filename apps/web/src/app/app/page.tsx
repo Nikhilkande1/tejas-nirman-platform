@@ -16,7 +16,7 @@ export default function AppRedirectPage() {
       return;
     }
     if (user.organizations.length === 0) {
-      router.replace("/app/onboarding");
+      router.replace("/app/customer");
     } else {
       router.replace("/app/dashboard");
     }

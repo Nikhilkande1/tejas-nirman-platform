@@ -2,6 +2,13 @@ tn:
   security:
     cookie-secure: false
     expose-dev-tokens: true
+    swagger-enabled: true
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
 
 logging:
   level:

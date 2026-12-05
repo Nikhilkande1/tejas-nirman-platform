@@ -20,7 +20,12 @@ public class SensitiveDataCipher {
     private final SecretKeySpec secretKeySpec;
     private final SecureRandom secureRandom = new SecureRandom();
 
-    public SensitiveDataCipher(@Value("${tn.security.jwt.secret:tejas-nirman-dev-local-fallback-key}") String rawSecret) {
+    public SensitiveDataCipher(@Value("${tn.security.data-encryption.key}") String rawSecret) {
+        if (rawSecret == null || rawSecret.getBytes(StandardCharsets.UTF_8).length < 32) {
+            throw new IllegalStateException(
+                    "TN_DATA_ENCRYPTION_KEY (tn.security.data-encryption.key) must be configured with at least 32 bytes."
+            );
+        }
         try {
             MessageDigest sha256 = MessageDigest.getInstance("SHA-256");
             byte[] keyBytes = sha256.digest((rawSecret + "|finance-pii-v1").getBytes(StandardCharsets.UTF_8));

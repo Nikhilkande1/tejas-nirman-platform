@@ -8,6 +8,8 @@ import java.util.UUID;
 
 public interface ProjectRepository extends JpaRepository<ProjectEntity, UUID> {
     List<ProjectEntity> findByOrganizationIdOrderByCreatedAtDesc(UUID organizationId);
+    List<ProjectEntity> findByCustomerUserIdOrderByCreatedAtDesc(UUID customerUserId);
     Optional<ProjectEntity> findByIdAndOrganizationId(UUID id, UUID organizationId);
+    Optional<ProjectEntity> findByIdAndCustomerUserId(UUID id, UUID customerUserId);
     boolean existsByOrganizationIdAndCodeIgnoreCase(UUID organizationId, String code);
 }

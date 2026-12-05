@@ -9,6 +9,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.http.HttpMethod;
 import org.springframework.http.MediaType;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -16,6 +17,7 @@ import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter;
+import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -37,12 +39,19 @@ public class SecurityConfig {
             HttpSecurity http,
             CookieJwtAuthenticationFilter jwtFilter,
             AuthRateLimitFilter rateLimitFilter,
-            ObjectMapper objectMapper
+            ObjectMapper objectMapper,
+            @Value("${tn.security.swagger-enabled:false}") boolean swaggerEnabled
     ) throws Exception {
         http
                 .cors(cors -> {})
                 .csrf(csrf -> csrf.disable())
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                .headers(headers -> headers
+                        .contentTypeOptions(Customizer.withDefaults())
+                        .frameOptions(frame -> frame.deny())
+                        .referrerPolicy(ref -> ref.policy(ReferrerPolicyHeaderWriter.ReferrerPolicy.STRICT_ORIGIN_WHEN_CROSS_ORIGIN))
+                        .permissionsPolicyHeader(perm -> perm.policy("camera=(), microphone=(), geolocation=()"))
+                )
                 .exceptionHandling(ex -> ex
                         .authenticationEntryPoint((req, res, authEx) -> {
                             res.setStatus(ErrorCode.AUTHENTICATION_REQUIRED.getStatus().value());
@@ -61,8 +70,8 @@ public class SecurityConfig {
                             );
                         })
                 )
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers(HttpMethod.POST,
+                .authorizeHttpRequests(auth -> {
+                        auth.requestMatchers(HttpMethod.POST,
                                 "/api/v1/auth/register",
                                 "/api/v1/auth/login",
                                 "/api/v1/auth/refresh",
@@ -72,20 +81,27 @@ public class SecurityConfig {
                                 "/api/v1/public/enquiries",
                                 "/api/v1/marketplace/properties/*/enquiries",
                                 "/api/v1/marketplace/emi-calculate",
-                                "/api/v1/marketplace/loan-enquiries"
-                        ).permitAll()
-                        .requestMatchers(HttpMethod.GET,
+                                "/api/v1/marketplace/loan-enquiries",
+                                "/api/v1/payments/webhook/**"
+                        ).permitAll();
+                        auth.requestMatchers(HttpMethod.GET,
                                 "/api/v1/reference/cities",
                                 "/api/v1/catalog/**",
                                 "/api/v1/suppliers/approved",
                                 "/api/v1/marketplace/**",
-                                "/actuator/health",
-                                "/v3/api-docs/**",
-                                "/swagger-ui/**",
-                                "/swagger-ui.html"
-                        ).permitAll()
-                        .anyRequest().authenticated()
-                )
+                                "/actuator/health"
+                        ).permitAll();
+                        if (swaggerEnabled) {
+                            auth.requestMatchers(HttpMethod.GET,
+                                    "/v3/api-docs/**",
+                                    "/swagger-ui/**",
+                                    "/swagger-ui.html"
+                            ).permitAll();
+                        } else {
+                            auth.requestMatchers("/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").denyAll();
+                        }
+                        auth.anyRequest().authenticated();
+                })
                 .addFilterBefore(rateLimitFilter, UsernamePasswordAuthenticationFilter.class)
                 .addFilterBefore(jwtFilter, UsernamePasswordAuthenticationFilter.class);
 

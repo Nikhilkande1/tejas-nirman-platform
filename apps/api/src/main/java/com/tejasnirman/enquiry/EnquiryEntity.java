@@ -53,6 +53,15 @@ public class EnquiryEntity {
     @Column(name = "follow_up_notes", columnDefinition = "TEXT")
     private String followUpNotes;
 
+    @Column(name = "requester_user_id")
+    private UUID requesterUserId;
+
+    @Column(name = "assigned_organization_id")
+    private UUID assignedOrganizationId;
+
+    @Column(name = "linked_project_id")
+    private UUID linkedProjectId;
+
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
 
@@ -87,6 +96,12 @@ public class EnquiryEntity {
     public void setStatus(String status) { this.status = status; }
     public String getFollowUpNotes() { return followUpNotes; }
     public void setFollowUpNotes(String followUpNotes) { this.followUpNotes = followUpNotes; }
+    public UUID getRequesterUserId() { return requesterUserId; }
+    public void setRequesterUserId(UUID requesterUserId) { this.requesterUserId = requesterUserId; }
+    public UUID getAssignedOrganizationId() { return assignedOrganizationId; }
+    public void setAssignedOrganizationId(UUID assignedOrganizationId) { this.assignedOrganizationId = assignedOrganizationId; }
+    public UUID getLinkedProjectId() { return linkedProjectId; }
+    public void setLinkedProjectId(UUID linkedProjectId) { this.linkedProjectId = linkedProjectId; }
     public OffsetDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(OffsetDateTime createdAt) { this.createdAt = createdAt; }
     public OffsetDateTime getUpdatedAt() { return updatedAt; }

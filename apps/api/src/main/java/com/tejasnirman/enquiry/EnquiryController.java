@@ -23,10 +23,28 @@ public class EnquiryController {
 
     @PostMapping("/public/enquiries")
     public ResponseEntity<ApiResponse<EnquiryDtos.EnquiryView>> submitPublicEnquiry(
+            @AuthenticationPrincipal AuthenticatedUser user,
             @Valid @RequestBody EnquiryDtos.CreateEnquiryRequest req
     ) {
-        var created = enquiryService.submitPublicEnquiry(req);
+        UUID userId = user != null ? user.userId() : null;
+        var created = enquiryService.submitPublicEnquiry(userId, req);
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(created));
+    }
+
+    @PostMapping("/my/enquiries")
+    public ResponseEntity<ApiResponse<EnquiryDtos.EnquiryView>> submitMyEnquiry(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @Valid @RequestBody EnquiryDtos.CreateEnquiryRequest req
+    ) {
+        var created = enquiryService.submitPublicEnquiry(user.userId(), req);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(created));
+    }
+
+    @GetMapping("/my/enquiries")
+    public ApiResponse<List<EnquiryDtos.EnquiryView>> listMyEnquiries(
+            @AuthenticationPrincipal AuthenticatedUser user
+    ) {
+        return ApiResponse.ok(enquiryService.listMyEnquiries(user.userId()));
     }
 
     @GetMapping("/orgs/{orgId}/enquiries")
@@ -48,5 +66,19 @@ public class EnquiryController {
         return ApiResponse.ok(enquiryService.updateEnquiryStatus(
                 user.userId(), user.email(), orgId, enquiryId, req, httpReq.getRemoteAddr()
         ));
+    }
+
+    @PostMapping("/orgs/{orgId}/enquiries/{enquiryId}/accept-project")
+    public ResponseEntity<ApiResponse<EnquiryDtos.AcceptEnquiryAsProjectResponse>> acceptEnquiryAsProject(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @PathVariable UUID orgId,
+            @PathVariable UUID enquiryId,
+            @Valid @RequestBody EnquiryDtos.AcceptEnquiryAsProjectRequest req,
+            HttpServletRequest httpReq
+    ) {
+        var accepted = enquiryService.acceptEnquiryAsProject(
+                user.userId(), user.email(), orgId, enquiryId, req, httpReq.getRemoteAddr()
+        );
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(accepted));
     }
 }

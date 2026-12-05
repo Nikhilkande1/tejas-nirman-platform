@@ -13,6 +13,8 @@ export interface EnquiryView {
   preferredContactWindow: string | null;
   status: string;
   followUpNotes: string | null;
+  assignedOrganizationId: string | null;
+  linkedProjectId: string | null;
   createdAt: string;
   updatedAt: string;
 }
@@ -28,9 +30,18 @@ export interface CreateEnquiryRequest {
   budgetRange?: string;
   requirementsText: string;
   preferredContactWindow?: string;
+  targetOrganizationId?: string;
 }
 
 export interface UpdateEnquiryStatusRequest {
   status: "NEW" | "IN_PROGRESS" | "CONTACTED" | "CLOSED";
   followUpNotes?: string;
+}
+
+export interface AcceptEnquiryAsProjectRequest {
+  cityId: string;
+  projectCode: string;
+  projectName: string;
+  siteAddress: string;
+  totalBudget: number;
 }

@@ -29,16 +29,26 @@ tn:
       secret: ${TN_JWT_SECRET:}
       access-token-ttl-seconds: 900
       refresh-token-ttl-seconds: 604800
+    data-encryption:
+      key: ${TN_DATA_ENCRYPTION_KEY:}
     cookie-secure: ${TN_COOKIE_SECURE:true}
     cors-allowed-origins: ${TN_CORS_ALLOWED_ORIGINS:http://localhost:3000}
     expose-dev-tokens: false
+    swagger-enabled: ${TN_SWAGGER_ENABLED:false}
+    trust-proxy-headers: ${TN_TRUST_PROXY_HEADERS:false}
+  payments:
+    gateway-mode: ${TN_PAYMENT_GATEWAY_MODE:UNCONFIGURED}
+    webhook-secret: ${TN_PAYMENT_WEBHOOK_SECRET:}
   rate-limit:
     auth-requests-per-minute: 30
+    public-intake-per-minute: 20
 
 springdoc:
   api-docs:
+    enabled: ${TN_SWAGGER_ENABLED:false}
     path: /v3/api-docs
   swagger-ui:
+    enabled: ${TN_SWAGGER_ENABLED:false}
     path: /swagger-ui.html
 
 management:

@@ -11,7 +11,14 @@ tn:
       secret: "tejas-nirman-integration-test-signing-key-minimum-64-bytes-length-2026"
       access-token-ttl-seconds: 900
       refresh-token-ttl-seconds: 604800
+    data-encryption:
+      key: "tejas-nirman-integration-test-encryption-key-min-64-bytes-length-2026"
     cookie-secure: false
     expose-dev-tokens: true
+    swagger-enabled: false
+  payments:
+    gateway-mode: HMAC_SANDBOX
+    webhook-secret: "tejas-nirman-integration-test-webhook-hmac-secret-minimum-32-bytes"
   rate-limit:
     auth-requests-per-minute: 500
+    public-intake-per-minute: 500

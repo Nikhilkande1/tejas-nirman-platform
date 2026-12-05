@@ -9,6 +9,7 @@ import java.util.UUID;
 
 public interface PurchaseOrderRepository extends JpaRepository<PurchaseOrderEntity, UUID> {
     List<PurchaseOrderEntity> findByOrganizationIdOrderByCreatedAtDesc(UUID organizationId);
+    List<PurchaseOrderEntity> findByOrganizationIdAndProjectIdOrderByCreatedAtDesc(UUID organizationId, UUID projectId);
     Optional<PurchaseOrderEntity> findByIdAndOrganizationId(UUID id, UUID organizationId);
     List<PurchaseOrderEntity> findBySupplierProfileIdAndStatusInOrderByCreatedAtDesc(
             UUID supplierProfileId, Collection<String> statuses);

@@ -4,6 +4,10 @@ import com.tejasnirman.audit.AuditService;
 import com.tejasnirman.authorization.TenantAuthorizationService;
 import com.tejasnirman.organization.CityEntity;
 import com.tejasnirman.organization.CityRepository;
+import com.tejasnirman.organization.OrganizationEntity;
+import com.tejasnirman.organization.OrganizationRepository;
+import com.tejasnirman.purchaseorder.PurchaseOrderEntity;
+import com.tejasnirman.purchaseorder.PurchaseOrderRepository;
 import com.tejasnirman.shared.DomainException;
 import com.tejasnirman.shared.ErrorCode;
 import jakarta.validation.constraints.DecimalMin;
@@ -24,17 +28,23 @@ import java.util.stream.Collectors;
 public class ProjectService {
     private final ProjectRepository projectRepository;
     private final CityRepository cityRepository;
+    private final OrganizationRepository organizationRepository;
+    private final PurchaseOrderRepository purchaseOrderRepository;
     private final TenantAuthorizationService tenantAuth;
     private final AuditService auditService;
 
     public ProjectService(
             ProjectRepository projectRepository,
             CityRepository cityRepository,
+            OrganizationRepository organizationRepository,
+            PurchaseOrderRepository purchaseOrderRepository,
             TenantAuthorizationService tenantAuth,
             AuditService auditService
     ) {
         this.projectRepository = projectRepository;
         this.cityRepository = cityRepository;
+        this.organizationRepository = organizationRepository;
+        this.purchaseOrderRepository = purchaseOrderRepository;
         this.tenantAuth = tenantAuth;
         this.auditService = auditService;
     }
@@ -46,6 +56,53 @@ public class ProjectService {
                 .collect(Collectors.toMap(CityEntity::getId, CityEntity::getName));
         return projectRepository.findByOrganizationIdOrderByCreatedAtDesc(orgId).stream()
                 .map(p -> toView(p, cities.getOrDefault(p.getCityId(), "City")))
+                .toList();
+    }
+
+    @Transactional(readOnly = true)
+    public List<CustomerProjectProgressView> listCustomerProjects(UUID customerUserId) {
+        List<ProjectEntity> projects = projectRepository.findByCustomerUserIdOrderByCreatedAtDesc(customerUserId);
+        if (projects.isEmpty()) {
+            return List.of();
+        }
+        Map<UUID, String> cities = cityRepository.findAll().stream()
+                .collect(Collectors.toMap(CityEntity::getId, CityEntity::getName));
+        Map<UUID, String> orgNames = organizationRepository.findAllById(
+                        projects.stream().map(ProjectEntity::getOrganizationId).collect(Collectors.toSet()))
+                .stream()
+                .collect(Collectors.toMap(OrganizationEntity::getId, OrganizationEntity::getName));
+
+        return projects.stream()
+                .map(p -> {
+                    List<PurchaseOrderEntity> pos = purchaseOrderRepository.findByOrganizationIdAndProjectIdOrderByCreatedAtDesc(
+                            p.getOrganizationId(), p.getId());
+                    int poCount = pos.size();
+                    int deliveredCount = (int) pos.stream()
+                            .filter(po -> "COMPLETED".equals(po.getStatus()) || "PARTIALLY_DELIVERED".equals(po.getStatus()))
+                            .count();
+                    BigDecimal committedSpend = pos.stream()
+                            .map(PurchaseOrderEntity::getTotalAmount)
+                            .reduce(BigDecimal.ZERO, BigDecimal::add);
+                    return new CustomerProjectProgressView(
+                            p.getId(),
+                            p.getOrganizationId(),
+                            orgNames.getOrDefault(p.getOrganizationId(), "Builder Organization"),
+                            p.getCode(),
+                            p.getName(),
+                            p.getCityId(),
+                            cities.getOrDefault(p.getCityId(), "City"),
+                            p.getSiteAddress(),
+                            p.getStatus(),
+                            p.getTotalBudget(),
+                            p.getActualSpend(),
+                            committedSpend,
+                            poCount,
+                            deliveredCount,
+                            p.getSourceEnquiryId(),
+                            p.getCreatedAt(),
+                            p.getUpdatedAt()
+                    );
+                })
                 .toList();
     }
 
@@ -76,6 +133,8 @@ public class ProjectService {
         project.setStatus("ACTIVE");
         project.setTotalBudget(req.totalBudget());
         project.setActualSpend(BigDecimal.ZERO);
+        project.setCustomerUserId(req.customerUserId());
+        project.setSourceEnquiryId(req.sourceEnquiryId());
         project.setCreatedAt(now);
         project.setUpdatedAt(now);
         projectRepository.save(project);
@@ -99,6 +158,8 @@ public class ProjectService {
                 p.getStatus(),
                 p.getTotalBudget(),
                 p.getActualSpend(),
+                p.getCustomerUserId(),
+                p.getSourceEnquiryId(),
                 p.getCreatedAt()
         );
     }
@@ -108,7 +169,9 @@ public class ProjectService {
             @NotBlank @Size(min = 2, max = 180) String name,
             @NotNull UUID cityId,
             @NotBlank @Size(min = 4, max = 250) String siteAddress,
-            @NotNull @DecimalMin("0.00") BigDecimal totalBudget
+            @NotNull @DecimalMin("0.00") BigDecimal totalBudget,
+            UUID customerUserId,
+            UUID sourceEnquiryId
     ) {}
 
     public record ProjectView(
@@ -122,6 +185,28 @@ public class ProjectService {
             String status,
             BigDecimal totalBudget,
             BigDecimal actualSpend,
+            UUID customerUserId,
+            UUID sourceEnquiryId,
             OffsetDateTime createdAt
+    ) {}
+
+    public record CustomerProjectProgressView(
+            UUID id,
+            UUID organizationId,
+            String builderOrganizationName,
+            String code,
+            String name,
+            UUID cityId,
+            String cityName,
+            String siteAddress,
+            String status,
+            BigDecimal totalBudget,
+            BigDecimal actualSpend,
+            BigDecimal committedPoSpend,
+            int purchaseOrderCount,
+            int deliveredOrderCount,
+            UUID sourceEnquiryId,
+            OffsetDateTime createdAt,
+            OffsetDateTime updatedAt
     ) {}
 }

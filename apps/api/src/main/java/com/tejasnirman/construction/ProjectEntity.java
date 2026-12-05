@@ -36,6 +36,12 @@ public class ProjectEntity {
     @Column(name = "actual_spend", nullable = false, precision = 19, scale = 4)
     private BigDecimal actualSpend;
 
+    @Column(name = "customer_user_id")
+    private UUID customerUserId;
+
+    @Column(name = "source_enquiry_id")
+    private UUID sourceEnquiryId;
+
     @Version
     @Column(nullable = false)
     private long version;
@@ -64,6 +70,10 @@ public class ProjectEntity {
     public void setTotalBudget(BigDecimal totalBudget) { this.totalBudget = totalBudget; }
     public BigDecimal getActualSpend() { return actualSpend; }
     public void setActualSpend(BigDecimal actualSpend) { this.actualSpend = actualSpend; }
+    public UUID getCustomerUserId() { return customerUserId; }
+    public void setCustomerUserId(UUID customerUserId) { this.customerUserId = customerUserId; }
+    public UUID getSourceEnquiryId() { return sourceEnquiryId; }
+    public void setSourceEnquiryId(UUID sourceEnquiryId) { this.sourceEnquiryId = sourceEnquiryId; }
     public long getVersion() { return version; }
     public void setVersion(long version) { this.version = version; }
     public OffsetDateTime getCreatedAt() { return createdAt; }

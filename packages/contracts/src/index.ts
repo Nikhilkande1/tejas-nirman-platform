@@ -334,6 +334,7 @@ export * from "./design";
 export * from "./enquiry";
 export * from "./project-control";
 export * from "./marketplace";
+export * from "./payment";
 
 export const createRoleSchema = z.object({
   code: z
