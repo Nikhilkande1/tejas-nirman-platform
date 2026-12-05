@@ -287,7 +287,7 @@ export default function SupplierCatalogInventoryPage() {
             <div className="grid gap-6 lg:grid-cols-12">
               <Card className="lg:col-span-6 p-6 space-y-4">
                 <h2 className="font-display text-lg font-bold text-[#172033] flex items-center gap-2">
-                  <Warehouse className="h-5 w-5 text-[#5278D8]" />
+                  <Warehouse className="h-5 w-5 text-[#6685F0]" />
                   Warehouses & Stock Levels
                 </h2>
                 <div className="grid grid-cols-2 gap-3">

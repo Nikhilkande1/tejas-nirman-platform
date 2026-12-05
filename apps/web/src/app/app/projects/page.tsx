@@ -77,7 +77,7 @@ export default function ProjectsPage() {
                 <Card key={p.id} className="p-5 space-y-2">
                   <div className="flex items-center justify-between">
                     <div>
-                      <span className="font-mono text-xs font-semibold text-[#5278D8]">{p.code}</span>
+                      <span className="font-mono text-xs font-semibold text-[#6685F0]">{p.code}</span>
                       <h2 className="font-display text-lg font-bold text-[#172033]">{p.name}</h2>
                     </div>
                     <Badge tone="sage">{p.status}</Badge>

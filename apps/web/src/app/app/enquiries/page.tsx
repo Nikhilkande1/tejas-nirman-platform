@@ -81,8 +81,8 @@ export default function EnquiriesInboxPage() {
             <strong className="text-[#172033]">{CONTACT_DETAILS.companyLegalName}</strong> — {CONTACT_DETAILS.hqAddress}
           </div>
           <div className="flex flex-wrap items-center gap-4">
-            <span className="inline-flex items-center gap-1"><Phone className="h-3.5 w-3.5 text-[#5278D8]" /> {CONTACT_DETAILS.phone}</span>
-            <span className="inline-flex items-center gap-1"><Mail className="h-3.5 w-3.5 text-[#5278D8]" /> {CONTACT_DETAILS.salesEmail}</span>
+            <span className="inline-flex items-center gap-1"><Phone className="h-3.5 w-3.5 text-[#6685F0]" /> {CONTACT_DETAILS.phone}</span>
+            <span className="inline-flex items-center gap-1"><Mail className="h-3.5 w-3.5 text-[#6685F0]" /> {CONTACT_DETAILS.salesEmail}</span>
           </div>
         </Card>
 
@@ -96,7 +96,7 @@ export default function EnquiriesInboxPage() {
           </div>
         ) : filtered.length === 0 ? (
           <EmptyState
-            icon={<Inbox className="h-6 w-6 text-[#5278D8]" />}
+            icon={<Inbox className="h-6 w-6 text-[#6685F0]" />}
             title="No enquiries match this filter"
             description="Submit a test requirement on the public Requirements & Contact page to see live tracking here."
           />
@@ -107,7 +107,7 @@ export default function EnquiriesInboxPage() {
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-xs font-semibold text-[#5278D8]">
+                      <span className="font-mono text-xs font-semibold text-[#6685F0]">
                         {enq.referenceCode}
                       </span>
                       <h2 className="font-display text-base font-bold text-[#172033]">

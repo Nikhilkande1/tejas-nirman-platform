@@ -263,7 +263,7 @@ export default function SupplierOnboardingPage() {
                           <span className="truncate">{doc.originalFilename}</span>
                           <a
                             href={`/api/v1/documents/${doc.fileId}/download`}
-                            className="text-[#5278D8] font-medium hover:underline shrink-0 ml-2"
+                            className="text-[#6685F0] font-medium hover:underline shrink-0 ml-2"
                           >
                             Download
                           </a>

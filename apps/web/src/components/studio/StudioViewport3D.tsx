@@ -220,7 +220,7 @@ function StudioComponentMesh({
         metalness={materialPreset?.metalness ?? 0.05}
         transparent={isTransparent}
         opacity={isTransparent ? 0.6 : 1}
-        emissive={isSelected ? "#5278D8" : "#000000"}
+        emissive={isSelected ? "#6685F0" : "#000000"}
         emissiveIntensity={isSelected ? 0.16 : 0}
         clippingPlanes={clippingPlane ? [clippingPlane] : []}
       />
@@ -284,14 +284,14 @@ export function StudioViewport3D({ canEdit }: { canEdit: boolean }) {
   const activeExplodeMm = explodedEnabled ? explodedOffsetMm : 0;
 
   return (
-    <div className="relative h-full w-full bg-gradient-to-br from-[#F7F3E6] via-[#EFF4E8] to-[#EAE5D7]">
+    <div className="relative h-full w-full bg-gradient-to-br from-[#F4F7FE] via-[#EEF3FC] to-[#E5ECFA]">
       <Canvas
         shadows={!lowPerfMode}
         dpr={lowPerfMode ? [1, 1] : [1, 2]}
         gl={{ localClippingEnabled: true, antialias: !lowPerfMode }}
         onPointerMissed={() => selectComponent(null)}
       >
-        <color attach="background" args={["#F2EFE4"]} />
+        <color attach="background" args={["#EEF3FC"]} />
 
         {cameraProjection === "perspective" ? (
           <PerspectiveCamera makeDefault position={[14, 11, 15]} fov={45} near={0.1} far={250} />
@@ -327,7 +327,7 @@ export function StudioViewport3D({ canEdit }: { canEdit: boolean }) {
           }}
         >
           <planeGeometry args={[plotWM, plotDM]} />
-          <meshStandardMaterial color="#E2EAD5" roughness={0.95} />
+          <meshStandardMaterial color="#E4ECFA" roughness={0.95} />
         </mesh>
 
         {/* Plot perimeter border */}
@@ -354,7 +354,7 @@ export function StudioViewport3D({ canEdit }: { canEdit: boolean }) {
               ]}
             />
           </bufferGeometry>
-          <lineBasicMaterial color="#3F5928" />
+          <lineBasicMaterial color="#5D7CE6" />
         </lineLoop>
 
         {model.gridVisible && (
@@ -406,14 +406,14 @@ export function StudioViewport3D({ canEdit }: { canEdit: boolean }) {
       </Canvas>
 
       {/* Viewport Frosted Glass HUD Pill */}
-      <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 rounded-full tn-glass-dock px-3.5 py-1.5 text-[11px] font-medium text-[#253719]">
+      <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 rounded-full tn-glass-dock px-3.5 py-1.5 text-[11px] font-medium text-[#1E2433]">
         <span>Orbit: Left-drag</span>
         <span>·</span>
         <span>Pan: Right-drag</span>
         <span>·</span>
         <span>Zoom: Scroll</span>
         <span>·</span>
-        <span className="text-[#B8542D] font-semibold">
+        <span className="text-[#6685F0] font-semibold">
           Plot: {(model.plotWidthMm / 1000).toFixed(1)}m × {(model.plotDepthMm / 1000).toFixed(1)}m
         </span>
       </div>

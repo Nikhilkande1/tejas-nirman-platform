@@ -226,7 +226,7 @@ export default function ProjectControlCenterPage() {
           {/* Top Header Strip */}
           <Card tone="sky" className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-start gap-3">
-              <div className="rounded-2xl bg-white/90 p-2.5 text-[#5278D8] shadow-xs">
+              <div className="rounded-2xl bg-white/90 p-2.5 text-[#6685F0] shadow-xs">
                 <GanttChartSquare className="h-6 w-6" />
               </div>
               <div>

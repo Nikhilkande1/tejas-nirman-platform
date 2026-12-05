@@ -139,7 +139,7 @@ export default function BusinessNetworkPage() {
   const myApplications = useMemo(() => myBusinessesQuery.data ?? [], [myBusinessesQuery.data]);
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0]/40 text-[#21281D]">
+    <div className="min-h-screen bg-[#EEF2FA]/40 text-[#1E2433]">
       <MarketplaceHeader />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-12">
@@ -147,13 +147,13 @@ export default function BusinessNetworkPage() {
         <div className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#D4A13E]">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#7896F6]">
                 Verified B2B Ecosystem · Manual Approval Gate
               </span>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#253719]">
+              <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E2433]">
                 Tejas Nirman Business Network
               </h1>
-              <p className="text-sm text-[#5C6556]">
+              <p className="text-sm text-[#636E85]">
                 Discover approved builders, contractors, architects, material manufacturers,
                 construction service providers, and finance partners. New applicants remain private
                 until manually reviewed and approved by Platform Administration.
@@ -161,9 +161,9 @@ export default function BusinessNetworkPage() {
             </div>
             <a
               href="#register-business"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#3F5928] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#253719]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#5D7CE6] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1E2433]"
             >
-              <HardHat className="h-4 w-4 text-[#D4A13E]" />
+              <HardHat className="h-4 w-4 text-[#7896F6]" />
               Register Your Business
             </a>
           </div>
@@ -200,11 +200,11 @@ export default function BusinessNetworkPage() {
                 <Link
                   key={portal.title}
                   href={portal.href}
-                  className="rounded-2xl border tn-glass p-4 space-y-2 hover:border-[#D4A13E] transition"
+                  className="rounded-2xl border tn-glass p-4 space-y-2 hover:border-[#7896F6] transition"
                 >
-                  <Icon className="h-5 w-5 text-[#3F5928]" />
-                  <div className="font-display text-sm font-bold text-[#253719]">{portal.title}</div>
-                  <p className="text-xs text-[#5C6556]">{portal.desc}</p>
+                  <Icon className="h-5 w-5 text-[#5D7CE6]" />
+                  <div className="font-display text-sm font-bold text-[#1E2433]">{portal.title}</div>
+                  <p className="text-xs text-[#636E85]">{portal.desc}</p>
                 </Link>
               );
             })}
@@ -219,8 +219,8 @@ export default function BusinessNetworkPage() {
               onClick={() => setSelectedCategory("")}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${
                 selectedCategory === ""
-                  ? "bg-[#3F5928] text-white border-[#3F5928]"
-                  : "bg-white text-[#21281D] border-[#EDE6D6] hover:border-[#D4A13E]"
+                  ? "bg-[#5D7CE6] text-white border-[#5D7CE6]"
+                  : "bg-white text-[#1E2433] border-[#E3EAF8] hover:border-[#7896F6]"
               }`}
             >
               All 11 Categories
@@ -232,8 +232,8 @@ export default function BusinessNetworkPage() {
                 onClick={() => setSelectedCategory(selectedCategory === cat.code ? "" : cat.code)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${
                   selectedCategory === cat.code
-                    ? "bg-[#3F5928] text-white border-[#3F5928]"
-                    : "bg-white text-[#21281D] border-[#EDE6D6] hover:border-[#D4A13E]"
+                    ? "bg-[#5D7CE6] text-white border-[#5D7CE6]"
+                    : "bg-white text-[#1E2433] border-[#E3EAF8] hover:border-[#7896F6]"
                 }`}
               >
                 {cat.name}
@@ -256,12 +256,12 @@ export default function BusinessNetworkPage() {
           {businessesQuery.isLoading ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3].map((n) => (
-                <div key={n} className="h-72 rounded-2xl bg-[#EDE6D6]/60 animate-pulse" />
+                <div key={n} className="h-72 rounded-2xl bg-[#E3EAF8]/60 animate-pulse" />
               ))}
             </div>
           ) : businesses.length === 0 ? (
-            <Card className="p-8 text-center border-[#EDE6D6]">
-              <p className="text-sm text-[#5C6556]">
+            <Card className="p-8 text-center border-[#E3EAF8]">
+              <p className="text-sm text-[#636E85]">
                 No approved businesses match this filter yet.
               </p>
             </Card>
@@ -277,28 +277,28 @@ export default function BusinessNetworkPage() {
                     />
                     <div className="p-5 space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <Badge className="bg-[#FAF7F0] text-[#3F5928] border border-[#EDE6D6]">
+                        <Badge className="bg-[#EEF2FA] text-[#5D7CE6] border border-[#E3EAF8]">
                           {biz.categoryName}
                         </Badge>
                         {biz.demo ? (
-                          <Badge className="bg-[#EDE6D6] text-[#21281D]">DEMO PROFILE</Badge>
+                          <Badge className="bg-[#E3EAF8] text-[#1E2433]">DEMO PROFILE</Badge>
                         ) : (
                           <Badge className="bg-[#EAF6EE] text-emerald-800">APPROVED</Badge>
                         )}
                       </div>
-                      <h2 className="font-display text-lg font-bold text-[#253719]">
+                      <h2 className="font-display text-lg font-bold text-[#1E2433]">
                         {biz.businessName}
                       </h2>
-                      <p className="text-xs text-[#5C6556]">{biz.specialties}</p>
-                      <div className="text-xs text-[#5C6556] flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-[#D4A13E]" />
+                      <p className="text-xs text-[#636E85]">{biz.specialties}</p>
+                      <div className="text-xs text-[#636E85] flex items-center gap-1">
+                        <MapPin className="h-3.5 w-3.5 text-[#7896F6]" />
                         {biz.serviceAreasText}
                       </div>
                     </div>
                   </div>
-                  <div className="px-5 pb-4 pt-2 border-t border-[#EDE6D6] flex items-center justify-between text-xs">
-                    <span className="text-[#5C6556]">Ref: {biz.registrationNumber ?? "On File"}</span>
-                    <Link href="/contact" className="font-semibold text-[#3F5928] hover:underline">
+                  <div className="px-5 pb-4 pt-2 border-t border-[#E3EAF8] flex items-center justify-between text-xs">
+                    <span className="text-[#636E85]">Ref: {biz.registrationNumber ?? "On File"}</span>
+                    <Link href="/contact" className="font-semibold text-[#5D7CE6] hover:underline">
                       Connect →
                     </Link>
                   </div>
@@ -311,12 +311,12 @@ export default function BusinessNetworkPage() {
         {/* Multi-Step Business Registration Onboarding */}
         <section id="register-business" className="scroll-mt-24">
           <Card className="p-7 tn-glass space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EDE6D6] pb-4">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E3EAF8] pb-4">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#D4A13E]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#7896F6]">
                   Manual Verification Workflow · Starts in PENDING Queue
                 </span>
-                <h2 className="font-display text-2xl font-bold text-[#253719]">
+                <h2 className="font-display text-2xl font-bold text-[#1E2433]">
                   Register Your Business on Tejas Nirman
                 </h2>
               </div>
@@ -328,8 +328,8 @@ export default function BusinessNetworkPage() {
                     onClick={() => setStep(s as 1 | 2 | 3)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                       step === s
-                        ? "bg-[#3F5928] text-white"
-                        : "bg-[#FAF7F0] text-[#5C6556]"
+                        ? "bg-[#5D7CE6] text-white"
+                        : "bg-[#EEF2FA] text-[#636E85]"
                     }`}
                   >
                     Step {s}
@@ -517,7 +517,7 @@ export default function BusinessNetworkPage() {
                       className="mt-1"
                     />
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2 rounded-xl bg-[#FAF7F0] p-4 border border-[#EDE6D6]">
+                  <div className="grid gap-4 sm:grid-cols-2 rounded-xl bg-[#EEF2FA] p-4 border border-[#E3EAF8]">
                     <div>
                       <Label htmlFor="bn-doctype">Supporting Document Type (Optional)</Label>
                       <Select
@@ -534,7 +534,7 @@ export default function BusinessNetworkPage() {
                     <div>
                       <Label htmlFor="bn-docfile">Upload PDF / Image</Label>
                       <div className="mt-1 flex items-center gap-2">
-                        <FileUp className="h-4 w-4 text-[#3F5928]" />
+                        <FileUp className="h-4 w-4 text-[#5D7CE6]" />
                         <input
                           id="bn-docfile"
                           type="file"
@@ -552,9 +552,9 @@ export default function BusinessNetworkPage() {
                     <Button
                       type="submit"
                       disabled={!isAuthenticated || registerMutation.isPending}
-                      className="bg-[#3F5928] hover:bg-[#253719] text-white"
+                      className="bg-[#5D7CE6] hover:bg-[#1E2433] text-white"
                     >
-                      <CheckCircle2 className="h-4 w-4 mr-1.5 text-[#D4A13E]" />
+                      <CheckCircle2 className="h-4 w-4 mr-1.5 text-[#7896F6]" />
                       {registerMutation.isPending ? "Submitting Application..." : "Submit for Manual Verification"}
                     </Button>
                   </div>
@@ -563,8 +563,8 @@ export default function BusinessNetworkPage() {
             </form>
 
             {isAuthenticated && myApplications.length > 0 && (
-              <div className="border-t border-[#EDE6D6] pt-5 space-y-2.5">
-                <h3 className="font-display text-sm font-bold text-[#253719]">
+              <div className="border-t border-[#E3EAF8] pt-5 space-y-2.5">
+                <h3 className="font-display text-sm font-bold text-[#1E2433]">
                   My Submitted Business Verification Status
                 </h3>
                 {myApplications.map((app) => (
@@ -574,9 +574,9 @@ export default function BusinessNetworkPage() {
                   >
                     <div>
                       <strong>{app.businessName}</strong> · {app.categoryName} · {app.documents.length} doc(s)
-                      {app.reviewerNotes && <span className="ml-2 text-[#5C6556]">({app.reviewerNotes})</span>}
+                      {app.reviewerNotes && <span className="ml-2 text-[#636E85]">({app.reviewerNotes})</span>}
                     </div>
-                    <Badge className="bg-white text-[#253719]">{app.verificationStatus}</Badge>
+                    <Badge className="bg-white text-[#1E2433]">{app.verificationStatus}</Badge>
                   </div>
                 ))}
               </div>

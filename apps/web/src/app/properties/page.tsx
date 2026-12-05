@@ -99,18 +99,18 @@ function PropertiesContent() {
   const properties = useMemo(() => propsQuery.data ?? [], [propsQuery.data]);
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0]/40 text-[#21281D]">
+    <div className="min-h-screen bg-[#EEF2FA]/40 text-[#1E2433]">
       <MarketplaceHeader />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
         <div className="space-y-2 max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#D4A13E]">
+          <span className="text-xs font-semibold uppercase tracking-widest text-[#7896F6]">
             Hyderabad Properties Marketplace · Buy · Rent · Plots
           </span>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#253719]">
+          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E2433]">
             Properties Across Greater Hyderabad
           </h1>
-          <p className="text-sm text-[#5C6556]">
+          <p className="text-sm text-[#636E85]">
             Compare residential villas, apartments, HMDA-style demonstration plots, independent houses,
             and commercial bays. All seeded marketplace properties carry an explicit DEMO verification badge.
           </p>
@@ -129,8 +129,8 @@ function PropertiesContent() {
               onClick={() => setListingMode(m.id)}
               className={`rounded-xl px-4 py-2 text-xs font-semibold border transition ${
                 listingMode === m.id
-                  ? "bg-[#3F5928] text-white border-[#3F5928]"
-                  : "bg-white text-[#21281D] border-[#EDE6D6] hover:border-[#D4A13E]"
+                  ? "bg-[#5D7CE6] text-white border-[#5D7CE6]"
+                  : "bg-white text-[#1E2433] border-[#E3EAF8] hover:border-[#7896F6]"
               }`}
             >
               {m.label}
@@ -142,7 +142,7 @@ function PropertiesContent() {
         <Card className="p-5 tn-glass">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
             <div className="lg:col-span-2">
-              <Label htmlFor="prop-search" className="text-xs text-[#5C6556]">Search Title or Features</Label>
+              <Label htmlFor="prop-search" className="text-xs text-[#636E85]">Search Title or Features</Label>
               <div className="relative mt-1">
                 <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
                 <Input
@@ -155,7 +155,7 @@ function PropertiesContent() {
               </div>
             </div>
             <div>
-              <Label htmlFor="prop-type" className="text-xs text-[#5C6556]">Property Type</Label>
+              <Label htmlFor="prop-type" className="text-xs text-[#636E85]">Property Type</Label>
               <Select id="prop-type" value={propertyType} onChange={(e) => setPropertyType(e.target.value)} className="mt-1">
                 <option value="">All Types</option>
                 <option value="VILLA">Villas</option>
@@ -166,7 +166,7 @@ function PropertiesContent() {
               </Select>
             </div>
             <div>
-              <Label htmlFor="prop-locality" className="text-xs text-[#5C6556]">Hyderabad Corridor</Label>
+              <Label htmlFor="prop-locality" className="text-xs text-[#636E85]">Hyderabad Corridor</Label>
               <Select id="prop-locality" value={locality} onChange={(e) => setLocality(e.target.value)} className="mt-1">
                 <option value="">All Localities</option>
                 <option value="Gachibowli">Gachibowli</option>
@@ -181,7 +181,7 @@ function PropertiesContent() {
               </Select>
             </div>
             <div>
-              <Label htmlFor="prop-beds" className="text-xs text-[#5C6556]">Bedrooms</Label>
+              <Label htmlFor="prop-beds" className="text-xs text-[#636E85]">Bedrooms</Label>
               <Select id="prop-beds" value={minBedrooms} onChange={(e) => setMinBedrooms(e.target.value)} className="mt-1">
                 <option value="">Any BHK / Plot</option>
                 <option value="2">2+ BHK</option>
@@ -197,12 +197,12 @@ function PropertiesContent() {
         {propsQuery.isLoading ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="h-96 rounded-2xl bg-[#EDE6D6]/60 animate-pulse" />
+              <div key={n} className="h-96 rounded-2xl bg-[#E3EAF8]/60 animate-pulse" />
             ))}
           </div>
         ) : properties.length === 0 ? (
-          <Card className="p-10 text-center border-[#EDE6D6]">
-            <p className="font-display font-semibold text-[#253719]">
+          <Card className="p-10 text-center border-[#E3EAF8]">
+            <p className="font-display font-semibold text-[#1E2433]">
               No matching properties found for these filters.
             </p>
           </Card>
@@ -222,39 +222,39 @@ function PropertiesContent() {
                   />
                   <div className="p-5 space-y-3">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#5C6556]">
-                        <MapPin className="h-3.5 w-3.5 text-[#D4A13E]" />
+                      <span className="inline-flex items-center gap-1 text-xs font-medium text-[#636E85]">
+                        <MapPin className="h-3.5 w-3.5 text-[#7896F6]" />
                         {prop.locality}, {prop.cityName}
                       </span>
-                      <Badge className="bg-[#EDE6D6] text-[#21281D]">
+                      <Badge className="bg-[#E3EAF8] text-[#1E2433]">
                         {prop.verificationStatus}
                       </Badge>
                     </div>
 
-                    <h2 className="font-display text-lg font-bold text-[#253719]">
+                    <h2 className="font-display text-lg font-bold text-[#1E2433]">
                       {prop.title}
                     </h2>
-                    <p className="text-xs text-[#5C6556]">{prop.highlights}</p>
+                    <p className="text-xs text-[#636E85]">{prop.highlights}</p>
 
-                    <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#FAF7F0] p-3 text-xs">
+                    <div className="grid grid-cols-2 gap-2 rounded-xl bg-[#EEF2FA] p-3 text-xs">
                       <div className="flex items-center gap-1.5">
-                        <Maximize2 className="h-3.5 w-3.5 text-[#3F5928]" />
+                        <Maximize2 className="h-3.5 w-3.5 text-[#5D7CE6]" />
                         {prop.areaSqft.toLocaleString("en-IN")} sq ft
                       </div>
                       {prop.bedrooms > 0 ? (
                         <div className="flex items-center gap-1.5">
-                          <BedDouble className="h-3.5 w-3.5 text-[#3F5928]" />
+                          <BedDouble className="h-3.5 w-3.5 text-[#5D7CE6]" />
                           {prop.bedrooms} Bed · <Bath className="h-3.5 w-3.5" /> {prop.bathrooms}
                         </div>
                       ) : (
                         <div className="flex items-center gap-1.5">
-                          <Building2 className="h-3.5 w-3.5 text-[#3F5928]" />
+                          <Building2 className="h-3.5 w-3.5 text-[#5D7CE6]" />
                           {prop.plotAreaSqYds ? `${prop.plotAreaSqYds} sq yds` : prop.propertyType}
                         </div>
                       )}
                       {prop.facing && (
-                        <div className="col-span-2 flex items-center gap-1.5 text-[#5C6556]">
-                          <Compass className="h-3.5 w-3.5 text-[#D4A13E]" />
+                        <div className="col-span-2 flex items-center gap-1.5 text-[#636E85]">
+                          <Compass className="h-3.5 w-3.5 text-[#7896F6]" />
                           {prop.facing} Facing · {prop.addressSummary}
                         </div>
                       )}
@@ -262,19 +262,19 @@ function PropertiesContent() {
                   </div>
                 </div>
 
-                <div className="px-5 pb-5 pt-3 border-t border-[#EDE6D6] flex items-center justify-between gap-3">
+                <div className="px-5 pb-5 pt-3 border-t border-[#E3EAF8] flex items-center justify-between gap-3">
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-[#5C6556]">
+                    <div className="text-[10px] uppercase tracking-wider text-[#636E85]">
                       Indicative {prop.listingMode === "RENT" ? "Rent" : "Price"}
                     </div>
-                    <div className="font-display text-xl font-bold text-[#253719]">
+                    <div className="font-display text-xl font-bold text-[#1E2433]">
                       {formatPrice(prop)}
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <Link
                       href={`/properties/${prop.slug}`}
-                      className="rounded-xl border border-[#3F5928] px-3 py-2 text-xs font-semibold text-[#3F5928] hover:bg-[#FAF7F0]"
+                      className="rounded-xl border border-[#5D7CE6] px-3 py-2 text-xs font-semibold text-[#5D7CE6] hover:bg-[#EEF2FA]"
                     >
                       Details
                     </Link>
@@ -285,7 +285,7 @@ function PropertiesContent() {
                         setEnquirySuccess(null);
                         setEnquiryError(null);
                       }}
-                      className="bg-[#3F5928] hover:bg-[#253719] text-white"
+                      className="bg-[#5D7CE6] hover:bg-[#1E2433] text-white"
                     >
                       Enquire Now
                     </Button>
@@ -305,16 +305,16 @@ function PropertiesContent() {
           aria-label={`Enquire about ${activeProperty.title}`}
           className="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4"
         >
-          <Card className="w-full max-w-lg bg-white border-[#EDE6D6] p-6 space-y-4">
+          <Card className="w-full max-w-lg bg-white border-[#E3EAF8] p-6 space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <Badge className="bg-[#EDE6D6] text-[#21281D]">
+                <Badge className="bg-[#E3EAF8] text-[#1E2433]">
                   {activeProperty.verificationStatus} LISTING
                 </Badge>
-                <h3 className="font-display text-xl font-bold text-[#253719] mt-1">
+                <h3 className="font-display text-xl font-bold text-[#1E2433] mt-1">
                   {activeProperty.title}
                 </h3>
-                <p className="text-xs text-[#5C6556]">
+                <p className="text-xs text-[#636E85]">
                   {activeProperty.locality}, {activeProperty.cityName} · {formatPrice(activeProperty)}
                 </p>
               </div>
@@ -397,7 +397,7 @@ function PropertiesContent() {
                 <Button
                   type="submit"
                   disabled={enquiryMutation.isPending}
-                  className="bg-[#3F5928] hover:bg-[#253719] text-white"
+                  className="bg-[#5D7CE6] hover:bg-[#1E2433] text-white"
                 >
                   <Send className="h-3.5 w-3.5 mr-1.5" />
                   Submit Enquiry
@@ -415,7 +415,7 @@ function PropertiesContent() {
 
 export default function PropertiesPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FAF7F0]/40" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#EEF2FA]/40" />}>
       <PropertiesContent />
     </Suspense>
   );

@@ -51,10 +51,10 @@ export function InspectorPanel({
     <aside className="flex h-full w-80 shrink-0 flex-col border-l border-white/75 tn-glass">
       <div className="border-b border-white/70 px-3 py-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-[#3F5928]">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-[#5D7CE6]">
             {selectedComp ? "Component Inspector" : selectedRoom ? "Room Inspector" : "Plot & Model Settings"}
           </h2>
-          <span className="rounded-full tn-glass-gold px-2 py-0.5 text-[10px] font-semibold text-[#253719]">
+          <span className="rounded-full tn-glass-gold px-2 py-0.5 text-[10px] font-semibold text-[#1E2433]">
             {displayUnit}
           </span>
         </div>
@@ -431,7 +431,7 @@ export function InspectorPanel({
         ) : selectedRoom ? (
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="rounded bg-[#EEF2FF] px-2 py-0.5 text-[11px] font-semibold text-[#3B5BDB]">
+              <span className="rounded bg-[#EEF2FF] px-2 py-0.5 text-[11px] font-semibold text-[#4967D6]">
                 {sqMmToSqM(selectedRoom.areaSqMm)} m² ({sqMmToSqFt(selectedRoom.areaSqMm)} ft²)
               </span>
               {canEdit && (

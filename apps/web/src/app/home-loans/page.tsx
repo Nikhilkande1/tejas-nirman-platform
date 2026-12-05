@@ -183,7 +183,7 @@ export default function HomeLoansPage() {
   const indicativeMax = Math.round(totalIndicativeCost * 0.82);
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0]/40 text-[#21281D]">
+    <div className="min-h-screen bg-[#EEF2FA]/40 text-[#1E2433]">
       <MarketplaceHeader />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
@@ -191,18 +191,18 @@ export default function HomeLoansPage() {
         <div className="space-y-4">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#D4A13E]">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#7896F6]">
                 Banking, Home Loan &amp; Construction Finance Support
               </span>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#253719] mt-1">
+              <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E2433] mt-1">
                 Home Loans &amp; Construction Financing Assistance
               </h1>
             </div>
             <Link
               href="/portal/finance"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#3F5928] bg-white px-4 py-2 text-xs font-semibold text-[#3F5928] hover:bg-[#EDE6D6]/50"
+              className="inline-flex items-center gap-2 rounded-xl border border-[#5D7CE6] bg-white px-4 py-2 text-xs font-semibold text-[#5D7CE6] hover:bg-[#E3EAF8]/50"
             >
-              <Landmark className="h-4 w-4 text-[#D4A13E]" />
+              <Landmark className="h-4 w-4 text-[#7896F6]" />
               Finance Partner Portal Login
             </Link>
           </div>
@@ -226,19 +226,19 @@ export default function HomeLoansPage() {
           <Card className="lg:col-span-6 p-6 tn-glass space-y-5">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
-                <Calculator className="h-5 w-5 text-[#3F5928]" />
-                <h2 className="font-display text-xl font-bold text-[#253719]">
+                <Calculator className="h-5 w-5 text-[#5D7CE6]" />
+                <h2 className="font-display text-xl font-bold text-[#1E2433]">
                   Reducing-Balance EMI Calculator
                 </h2>
               </div>
-              <Badge className="bg-[#FAF7F0] text-[#5C6556]">Indicative Estimate Only</Badge>
+              <Badge className="bg-[#EEF2FA] text-[#636E85]">Indicative Estimate Only</Badge>
             </div>
 
             <div className="space-y-4">
               <div>
                 <div className="flex justify-between text-xs font-semibold mb-1">
                   <Label htmlFor="emi-principal">Loan Amount (INR)</Label>
-                  <span className="text-[#3F5928]">
+                  <span className="text-[#5D7CE6]">
                     ₹{emiPrincipal.toLocaleString("en-IN")}
                   </span>
                 </div>
@@ -281,9 +281,9 @@ export default function HomeLoansPage() {
                 </div>
               </div>
 
-              <div className="rounded-2xl bg-[#253719] text-[#FAF7F0] p-5 space-y-4">
+              <div className="rounded-2xl bg-[#1E2433] text-[#EEF2FA] p-5 space-y-4">
                 <div>
-                  <div className="text-xs text-[#EDE6D6]/80">
+                  <div className="text-xs text-[#E3EAF8]/80">
                     Estimated Monthly EMI ({emiYears * 12} months)
                   </div>
                   <div className="font-display text-3xl font-bold text-white mt-1">
@@ -292,19 +292,19 @@ export default function HomeLoansPage() {
                 </div>
                 <div className="grid grid-cols-3 gap-3 border-t border-white/15 pt-3 text-xs">
                   <div>
-                    <div className="text-[#EDE6D6]/70">Principal</div>
+                    <div className="text-[#E3EAF8]/70">Principal</div>
                     <div className="font-semibold text-white">
                       ₹{emiPrincipal.toLocaleString("en-IN")}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[#EDE6D6]/70">Total Interest</div>
-                    <div className="font-semibold text-[#D4A13E]">
+                    <div className="text-[#E3EAF8]/70">Total Interest</div>
+                    <div className="font-semibold text-[#7896F6]">
                       ₹{(serverEmi?.totalInterestInr ?? localEmi.totalInterest).toLocaleString("en-IN")}
                     </div>
                   </div>
                   <div>
-                    <div className="text-[#EDE6D6]/70">Total Repayment</div>
+                    <div className="text-[#E3EAF8]/70">Total Repayment</div>
                     <div className="font-semibold text-white">
                       ₹{(serverEmi?.totalRepaymentInr ?? localEmi.totalRepayment).toLocaleString("en-IN")}
                     </div>
@@ -317,11 +317,11 @@ export default function HomeLoansPage() {
                   type="button"
                   onClick={() => emiMutation.mutate()}
                   disabled={emiMutation.isPending}
-                  className="bg-[#3F5928] hover:bg-[#253719] text-white"
+                  className="bg-[#5D7CE6] hover:bg-[#1E2433] text-white"
                 >
                   {emiMutation.isPending ? "Calculating..." : "Verify & Save Scenario to API"}
                 </Button>
-                <span className="text-[11px] text-[#5C6556]">
+                <span className="text-[11px] text-[#636E85]">
                   {serverEmi ? "Verified server calculation active" : "Estimate — not a loan sanction"}
                 </span>
               </div>
@@ -330,7 +330,7 @@ export default function HomeLoansPage() {
 
           {/* 9 Finance Categories & Authorized/Demo Partners */}
           <Card className="lg:col-span-6 p-6 tn-glass space-y-5">
-            <h2 className="font-display text-xl font-bold text-[#253719]">
+            <h2 className="font-display text-xl font-bold text-[#1E2433]">
               Step 1 &amp; 4 · Finance Categories &amp; Partner Products
             </h2>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -341,8 +341,8 @@ export default function HomeLoansPage() {
                   onClick={() => setFinanceCategory(cat.code)}
                   className={`rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${
                     financeCategory === cat.code
-                      ? "bg-[#3F5928] text-white border-[#3F5928]"
-                      : "bg-[#FAF7F0] text-[#21281D] border-[#EDE6D6] hover:border-[#D4A13E]"
+                      ? "bg-[#5D7CE6] text-white border-[#5D7CE6]"
+                      : "bg-[#EEF2FA] text-[#1E2433] border-[#E3EAF8] hover:border-[#7896F6]"
                   }`}
                 >
                   {cat.label}
@@ -350,14 +350,14 @@ export default function HomeLoansPage() {
               ))}
             </div>
 
-            <div className="space-y-3 pt-2 border-t border-[#EDE6D6]">
-              <div className="text-xs font-semibold uppercase tracking-wider text-[#5C6556]">
+            <div className="space-y-3 pt-2 border-t border-[#E3EAF8]">
+              <div className="text-xs font-semibold uppercase tracking-wider text-[#636E85]">
                 Sample Partner Categories for {LOAN_CATEGORIES.find((c) => c.code === financeCategory)?.label}
               </div>
               {partnersQuery.isLoading ? (
-                <div className="h-24 rounded-xl bg-[#EDE6D6]/60 animate-pulse" />
+                <div className="h-24 rounded-xl bg-[#E3EAF8]/60 animate-pulse" />
               ) : partners.length === 0 ? (
-                <p className="text-xs text-[#5C6556]">No active partner categories for this type yet.</p>
+                <p className="text-xs text-[#636E85]">No active partner categories for this type yet.</p>
               ) : (
                 partners.map((partner) => (
                   <div
@@ -365,31 +365,31 @@ export default function HomeLoansPage() {
                     className="rounded-xl border tn-glass-soft p-4 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <div className="font-display font-bold text-sm text-[#253719] flex items-center gap-1.5">
-                        <Building2 className="h-4 w-4 text-[#3F5928]" />
+                      <div className="font-display font-bold text-sm text-[#1E2433] flex items-center gap-1.5">
+                        <Building2 className="h-4 w-4 text-[#5D7CE6]" />
                         {partner.partnerName}
                       </div>
-                      <Badge className="bg-[#EDE6D6] text-[#21281D]">
+                      <Badge className="bg-[#E3EAF8] text-[#1E2433]">
                         {partner.verificationStatus}
                       </Badge>
                     </div>
-                    <p className="text-xs text-[#5C6556]">
+                    <p className="text-xs text-[#636E85]">
                       {partner.institutionCategory} · Cities: {partner.serviceableCities}
                     </p>
                     {partner.products.map((prod) => (
                       <div
                         key={prod.id}
-                        className="rounded-lg bg-white border border-[#EDE6D6] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs"
+                        className="rounded-lg bg-white border border-[#E3EAF8] px-3 py-2 flex flex-wrap items-center justify-between gap-2 text-xs"
                       >
                         <div>
-                          <div className="font-semibold text-[#253719]">{prod.productTitle}</div>
-                          <div className="text-[11px] text-[#5C6556]">{prod.eligibilitySummary}</div>
+                          <div className="font-semibold text-[#1E2433]">{prod.productTitle}</div>
+                          <div className="text-[11px] text-[#636E85]">{prod.eligibilitySummary}</div>
                         </div>
                         <div className="text-right">
-                          <div className="font-semibold text-[#3F5928]">
+                          <div className="font-semibold text-[#5D7CE6]">
                             {prod.indicativeRateMin}% – {prod.indicativeRateMax}% p.a.
                           </div>
-                          <div className="text-[11px] text-[#5C6556]">
+                          <div className="text-[11px] text-[#636E85]">
                             Up to {prod.maxTenureYears} yrs · {prod.maxLtvPercent}% LTV
                           </div>
                         </div>
@@ -406,10 +406,10 @@ export default function HomeLoansPage() {
         <div className="grid lg:grid-cols-12 gap-8 items-start">
           <Card className="lg:col-span-7 p-6 tn-glass space-y-5">
             <div>
-              <span className="text-xs font-semibold uppercase tracking-wider text-[#D4A13E]">
+              <span className="text-xs font-semibold uppercase tracking-wider text-[#7896F6]">
                 Steps 2, 3 &amp; 5 · Explicit Consent Required
               </span>
-              <h2 className="font-display text-2xl font-bold text-[#253719]">
+              <h2 className="font-display text-2xl font-bold text-[#1E2433]">
                 Submit Consent-Based Loan Assistance Enquiry
               </h2>
             </div>
@@ -524,11 +524,11 @@ export default function HomeLoansPage() {
               </div>
 
               {/* Step 3: Live Indicative Affordability Banner */}
-              <div className="rounded-2xl bg-[#FAF7F0] border border-[#EDE6D6] p-4 space-y-1">
-                <div className="text-xs font-semibold text-[#3F5928]">
+              <div className="rounded-2xl bg-[#EEF2FA] border border-[#E3EAF8] p-4 space-y-1">
+                <div className="text-xs font-semibold text-[#5D7CE6]">
                   Indicative Property-Value Benchmark Range (Estimate Only — Not Sanction)
                 </div>
-                <div className="font-display text-lg font-bold text-[#253719]">
+                <div className="font-display text-lg font-bold text-[#1E2433]">
                   ₹{(indicativeMin / 100000).toFixed(1)} Lakhs – ₹{(indicativeMax / 100000).toFixed(1)} Lakhs
                 </div>
               </div>
@@ -582,12 +582,12 @@ export default function HomeLoansPage() {
                 </div>
               )}
 
-              <label className="flex items-start gap-2.5 rounded-xl border tn-glass-soft p-3 text-xs text-[#21281D]">
+              <label className="flex items-start gap-2.5 rounded-xl border tn-glass-soft p-3 text-xs text-[#1E2433]">
                 <input
                   type="checkbox"
                   checked={consentAccepted}
                   onChange={(e) => setConsentAccepted(e.target.checked)}
-                  className="mt-0.5 h-4 w-4 accent-[#3F5928]"
+                  className="mt-0.5 h-4 w-4 accent-[#5D7CE6]"
                 />
                 <span>
                   <strong>Explicit Customer Consent:</strong> I authorize Tejas Nirman to store
@@ -599,9 +599,9 @@ export default function HomeLoansPage() {
               <Button
                 type="submit"
                 disabled={!consentAccepted || loanSubmitMutation.isPending}
-                className="w-full bg-[#3F5928] hover:bg-[#253719] text-white py-3"
+                className="w-full bg-[#5D7CE6] hover:bg-[#1E2433] text-white py-3"
               >
-                <ShieldCheck className="h-4 w-4 mr-2 text-[#D4A13E]" />
+                <ShieldCheck className="h-4 w-4 mr-2 text-[#7896F6]" />
                 {loanSubmitMutation.isPending ? "Recording Consent & Submitting..." : "Submit Loan Assistance Enquiry"}
               </Button>
             </form>
@@ -610,8 +610,8 @@ export default function HomeLoansPage() {
           {/* Step 7: Loan Enquiry Status Tracker */}
           <Card className="lg:col-span-5 p-6 tn-glass space-y-5">
             <div className="flex items-center gap-2">
-              <FileSearch className="h-5 w-5 text-[#3F5928]" />
-              <h2 className="font-display text-xl font-bold text-[#253719]">
+              <FileSearch className="h-5 w-5 text-[#5D7CE6]" />
+              <h2 className="font-display text-xl font-bold text-[#1E2433]">
                 Step 7 · Track Loan Enquiry Status
               </h2>
             </div>
@@ -655,24 +655,24 @@ export default function HomeLoansPage() {
             {trackedEnquiry && (
               <div className="rounded-2xl border tn-glass-soft p-4 space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-xs font-bold text-[#3F5928]">
+                  <span className="font-mono text-xs font-bold text-[#5D7CE6]">
                     {trackedEnquiry.referenceCode}
                   </span>
-                  <Badge className="bg-[#3F5928] text-white">
+                  <Badge className="bg-[#5D7CE6] text-white">
                     {trackedEnquiry.status.replace(/_/g, " ")}
                   </Badge>
                 </div>
-                <div className="text-xs text-[#5C6556]">
-                  Partner: <strong className="text-[#253719]">{trackedEnquiry.assignedPartnerName}</strong> ·{" "}
+                <div className="text-xs text-[#636E85]">
+                  Partner: <strong className="text-[#1E2433]">{trackedEnquiry.assignedPartnerName}</strong> ·{" "}
                   Requested ₹{trackedEnquiry.requestedLoanAmountInr.toLocaleString("en-IN")}
                 </div>
                 {trackedEnquiry.requestedDocumentsNote && (
-                  <div className="rounded-lg bg-white p-2.5 text-xs border border-[#EDE6D6]">
+                  <div className="rounded-lg bg-white p-2.5 text-xs border border-[#E3EAF8]">
                     <strong>Documents Requested:</strong> {trackedEnquiry.requestedDocumentsNote}
                   </div>
                 )}
 
-                <div className="space-y-1.5 pt-2 border-t border-[#EDE6D6]">
+                <div className="space-y-1.5 pt-2 border-t border-[#E3EAF8]">
                   {STATUS_TIMELINE.map((st) => {
                     const currentIdx = STATUS_TIMELINE.indexOf(trackedEnquiry.status);
                     const stepIdx = STATUS_TIMELINE.indexOf(st);
@@ -681,10 +681,10 @@ export default function HomeLoansPage() {
                       <div key={st} className="flex items-center gap-2 text-xs">
                         <CheckCircle2
                           className={`h-3.5 w-3.5 ${
-                            reached ? "text-[#3F5928]" : "text-slate-300"
+                            reached ? "text-[#5D7CE6]" : "text-slate-300"
                           }`}
                         />
-                        <span className={reached ? "font-semibold text-[#253719]" : "text-slate-400"}>
+                        <span className={reached ? "font-semibold text-[#1E2433]" : "text-slate-400"}>
                           {st.replace(/_/g, " ")}
                         </span>
                       </div>

@@ -211,7 +211,7 @@ export function ChecklistFilterBar({
         <button
           type="button"
           onClick={onReset}
-          className="text-[#5278D8] hover:underline font-medium"
+          className="text-[#6685F0] hover:underline font-medium"
         >
           Reset Filters
         </button>
@@ -669,7 +669,7 @@ export function MasterChecklistView({
                   <div className="w-36 flex items-center gap-2">
                     <div className="h-2 flex-1 rounded-full bg-slate-100 overflow-hidden">
                       <div
-                        className="h-full rounded-full bg-[#5278D8]"
+                        className="h-full rounded-full bg-[#6685F0]"
                         style={{ width: `${phase.completionPercent}%` }}
                       />
                     </div>
@@ -716,7 +716,7 @@ export function MasterChecklistView({
                               className={`mt-0.5 h-5 w-5 rounded-md border flex items-center justify-center transition ${
                                 task.status === "COMPLETED"
                                   ? "bg-emerald-500 border-emerald-500 text-white"
-                                  : "border-slate-300 bg-white text-transparent hover:border-[#5278D8]"
+                                  : "border-slate-300 bg-white text-transparent hover:border-[#6685F0]"
                               }`}
                             >
                               <CheckCircle2 className="h-3.5 w-3.5" />
@@ -727,7 +727,7 @@ export function MasterChecklistView({
                                 onClick={() => onSelectTask(task.id)}
                                 className="text-left group"
                               >
-                                <span className="font-mono text-xs font-semibold text-[#5278D8] mr-2">
+                                <span className="font-mono text-xs font-semibold text-[#6685F0] mr-2">
                                   {task.taskCode}
                                 </span>
                                 <span
@@ -998,7 +998,7 @@ export function KanbanBoardView({
                     className="rounded-xl border border-white/80 bg-white p-3 shadow-xs space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-semibold text-[#5278D8]">
+                      <span className="font-mono text-[11px] font-semibold text-[#6685F0]">
                         {task.taskCode}
                       </span>
                       <span
@@ -1010,7 +1010,7 @@ export function KanbanBoardView({
                     <button
                       type="button"
                       onClick={() => onSelectTask(task.id)}
-                      className="text-left text-xs font-semibold text-[#172033] hover:text-[#5278D8] line-clamp-2"
+                      className="text-left text-xs font-semibold text-[#172033] hover:text-[#6685F0] line-clamp-2"
                     >
                       {task.title}
                     </button>
@@ -1120,7 +1120,7 @@ export function AssignmentsView({
                   </h3>
                   <p className="text-xs text-slate-500">{member.email}</p>
                 </div>
-                <Users className="h-4 w-4 text-[#5278D8]" />
+                <Users className="h-4 w-4 text-[#6685F0]" />
               </div>
               <div className="grid grid-cols-3 gap-2 text-center rounded-xl bg-[#F8FAFC] p-2.5">
                 <div>
@@ -1150,7 +1150,7 @@ export function AssignmentsView({
                     className="w-full text-left rounded-lg border border-slate-100 px-2.5 py-1.5 text-xs hover:bg-slate-50 flex items-center justify-between gap-2"
                   >
                     <span className="truncate">
-                      <span className="font-mono text-[#5278D8] mr-1.5">{t.taskCode}</span>
+                      <span className="font-mono text-[#6685F0] mr-1.5">{t.taskCode}</span>
                       {t.title}
                     </span>
                     <span className="text-[10px] text-slate-500 shrink-0">
@@ -1189,9 +1189,9 @@ export function AssignmentsView({
               <button
                 type="button"
                 onClick={() => onSelectTask(task.id)}
-                className="text-left text-sm hover:text-[#5278D8]"
+                className="text-left text-sm hover:text-[#6685F0]"
               >
-                <span className="font-mono text-xs font-semibold text-[#5278D8] mr-2">
+                <span className="font-mono text-xs font-semibold text-[#6685F0] mr-2">
                   {task.taskCode}
                 </span>
                 <span className="font-medium text-[#172033]">{task.title}</span>

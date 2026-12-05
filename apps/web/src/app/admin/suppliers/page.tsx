@@ -88,7 +88,7 @@ export default function AdminSupplierReviewPage() {
                   key={s.id}
                   onClick={() => setSelectedId(s.id)}
                   className={`p-4 cursor-pointer transition-colors ${
-                    selectedId === s.id ? "border-[#5278D8] bg-[#F0F5FF]" : "hover:bg-slate-50"
+                    selectedId === s.id ? "border-[#6685F0] bg-[#F0F5FF]" : "hover:bg-slate-50"
                   }`}
                 >
                   <div className="flex items-center justify-between">
@@ -132,7 +132,7 @@ export default function AdminSupplierReviewPage() {
                     {detailQuery.data.documents.map((d) => (
                       <div key={d.id} className="rounded-xl bg-[#F8FAFC] p-3 flex items-center justify-between text-xs">
                         <span><strong>{d.documentType}</strong> — {d.originalFilename}</span>
-                        <a href={`/api/v1/documents/${d.fileId}/download`} className="font-medium text-[#5278D8] hover:underline">
+                        <a href={`/api/v1/documents/${d.fileId}/download`} className="font-medium text-[#6685F0] hover:underline">
                           Download File
                         </a>
                       </div>

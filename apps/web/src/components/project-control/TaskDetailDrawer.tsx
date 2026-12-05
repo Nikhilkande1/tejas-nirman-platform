@@ -245,7 +245,7 @@ export function TaskDetailDrawer({
         <div className="flex items-center justify-between border-b border-slate-200 px-6 py-4">
           <div>
             <div className="flex items-center gap-2">
-              <span className="font-mono text-xs font-bold text-[#5278D8]">
+              <span className="font-mono text-xs font-bold text-[#6685F0]">
                 {detail?.task.taskCode ?? "Loading..."}
               </span>
               {detail && <Badge tone="lavender">{detail.task.moduleName}</Badge>}
@@ -412,7 +412,7 @@ export function TaskDetailDrawer({
               {/* Acceptance Criteria Checklist */}
               <div className="border-t border-slate-100 pt-4 space-y-2.5">
                 <div className="flex items-center gap-1.5 text-sm font-bold text-[#172033]">
-                  <CheckSquare className="h-4 w-4 text-[#5278D8]" />
+                  <CheckSquare className="h-4 w-4 text-[#6685F0]" />
                   Acceptance Criteria ({detail.checklistItems.filter((i) => i.completed).length}/
                   {detail.checklistItems.length})
                 </div>
@@ -460,7 +460,7 @@ export function TaskDetailDrawer({
                     className="flex items-center justify-between rounded-lg border border-slate-200 bg-[#F8FAFC] px-3 py-2 text-xs"
                   >
                     <div>
-                      <span className="font-mono font-semibold text-[#5278D8]">{d.taskCode}</span>{" "}
+                      <span className="font-mono font-semibold text-[#6685F0]">{d.taskCode}</span>{" "}
                       <span>{d.title}</span>{" "}
                       <Badge tone={d.status === "COMPLETED" ? "sage" : "peach"}>{d.status}</Badge>
                     </div>
@@ -499,11 +499,11 @@ export function TaskDetailDrawer({
               <div className="border-t border-slate-100 pt-4 space-y-2.5">
                 <div className="flex items-center justify-between">
                   <span className="flex items-center gap-1.5 text-sm font-bold text-[#172033]">
-                    <Paperclip className="h-4 w-4 text-[#5278D8]" />
+                    <Paperclip className="h-4 w-4 text-[#6685F0]" />
                     Evidence & Documents ({detail.attachments.length})
                   </span>
                   {canManage && (
-                    <label className="cursor-pointer rounded-lg border border-[#5278D8] px-2.5 py-1 text-xs font-medium text-[#5278D8] hover:bg-[#F0F5FF]">
+                    <label className="cursor-pointer rounded-lg border border-[#6685F0] px-2.5 py-1 text-xs font-medium text-[#6685F0] hover:bg-[#F0F5FF]">
                       Upload PDF / Image
                       <input type="file" accept=".pdf,.png,.jpg,.jpeg,.webp" className="hidden" onChange={handleUploadEvidence} />
                     </label>
@@ -519,7 +519,7 @@ export function TaskDetailDrawer({
                     </span>
                     <a
                       href={`/api/v1/documents/${att.fileId}/download`}
-                      className="inline-flex items-center gap-1 font-medium text-[#5278D8] hover:underline"
+                      className="inline-flex items-center gap-1 font-medium text-[#6685F0] hover:underline"
                     >
                       <Download className="h-3.5 w-3.5" /> Download
                     </a>
@@ -530,7 +530,7 @@ export function TaskDetailDrawer({
               {/* Comments */}
               <div className="border-t border-slate-100 pt-4 space-y-2.5">
                 <div className="flex items-center gap-1.5 text-sm font-bold text-[#172033]">
-                  <MessageSquare className="h-4 w-4 text-[#5278D8]" />
+                  <MessageSquare className="h-4 w-4 text-[#6685F0]" />
                   Task Comments ({detail.comments.length})
                 </div>
                 {canManage && (

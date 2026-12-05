@@ -114,11 +114,11 @@ export default function EnterpriseDashboardPage() {
             <div className="space-y-3">
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-xl font-bold text-[#172033] flex items-center gap-2">
-                  <Activity className="h-5 w-5 text-[#5278D8]" />
+                  <Activity className="h-5 w-5 text-[#6685F0]" />
                   Recent Organization Audit Log
                 </h2>
                 {hasPermission("audit:read") && (
-                  <Link href="/app/activity" className="text-sm font-medium text-[#5278D8] hover:underline">
+                  <Link href="/app/activity" className="text-sm font-medium text-[#6685F0] hover:underline">
                     View full audit log →
                   </Link>
                 )}

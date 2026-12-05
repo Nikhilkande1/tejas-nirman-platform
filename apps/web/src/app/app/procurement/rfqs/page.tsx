@@ -110,7 +110,7 @@ export default function RfqsAndComparePage() {
                 <Card key={rfq.id} className="p-5 space-y-3">
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="font-mono text-xs font-semibold text-[#5278D8]">{rfq.rfqNumber}</span>
+                      <span className="font-mono text-xs font-semibold text-[#6685F0]">{rfq.rfqNumber}</span>
                       <h2 className="font-display text-lg font-bold text-[#172033]">{rfq.title}</h2>
                       <p className="text-xs text-[#64748B]">
                         {rfq.projectName} • {rfq.invitations.length} invited supplier(s)

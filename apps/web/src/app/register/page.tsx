@@ -48,19 +48,19 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0]/40 flex flex-col">
+    <div className="min-h-screen bg-[#EEF2FA]/40 flex flex-col">
       <PublicHeader />
       <main className="flex-1 flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-[#D4A13E]/15 blur-3xl"
+          className="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-[#7896F6]/15 blur-3xl"
         />
         <Card className="relative z-10 w-full max-w-md p-7 sm:p-8 space-y-6 tn-glass">
           <div className="flex flex-col items-center text-center space-y-3">
             <TejasNirmanLogo variant="full" theme="light" />
             <div className="space-y-1">
-              <h1 className="font-display text-2xl font-bold text-[#3F5928]">Create your account</h1>
-              <p className="text-sm text-[#5C6556]">
+              <h1 className="font-display text-2xl font-bold text-[#5D7CE6]">Create your account</h1>
+              <p className="text-sm text-[#636E85]">
                 Start your organization workspace for Hyderabad construction & procurement.
               </p>
             </div>
@@ -120,9 +120,9 @@ export default function RegisterPage() {
             </Button>
           </form>
 
-          <p className="text-center text-sm text-[#5C6556]">
+          <p className="text-center text-sm text-[#636E85]">
             Already registered?{" "}
-            <Link href="/login" className="font-medium text-[#B8542D] hover:underline">
+            <Link href="/login" className="font-medium text-[#6685F0] hover:underline">
               Sign in
             </Link>
           </p>

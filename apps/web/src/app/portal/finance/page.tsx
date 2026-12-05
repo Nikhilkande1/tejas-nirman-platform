@@ -107,10 +107,10 @@ export default function FinancePartnerPortalPage() {
     <EnterpriseShell>
       <div className="space-y-6">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#21281D]">
+          <h1 className="font-display text-2xl font-bold text-[#1E2433]">
             Finance Partner Workbench
           </h1>
-          <p className="text-sm text-[#5C6556] mt-1">
+          <p className="text-sm text-[#636E85] mt-1">
             Tenant-isolated loan assistance inbox, customer consent verification, document workflow, and audit trail
           </p>
         </div>
@@ -121,7 +121,7 @@ export default function FinancePartnerPortalPage() {
             <code>finance:read</code>.
           </Alert>
         ) : dashboardQuery.isLoading ? (
-          <Card className="p-8 text-sm text-[#5C6556]">Loading partner workspace...</Card>
+          <Card className="p-8 text-sm text-[#636E85]">Loading partner workspace...</Card>
         ) : dashboardQuery.isError || !data ? (
           <Alert tone="error">
             {dashboardQuery.error instanceof ApiClientError
@@ -134,35 +134,35 @@ export default function FinancePartnerPortalPage() {
             <Card tone="sky" className="p-5 flex flex-wrap items-center justify-between gap-4">
               <div className="space-y-1">
                 <div className="flex items-center gap-2">
-                  <Landmark className="h-5 w-5 text-[#3F5928]" />
-                  <h2 className="font-display text-lg font-bold text-[#21281D]">
+                  <Landmark className="h-5 w-5 text-[#5D7CE6]" />
+                  <h2 className="font-display text-lg font-bold text-[#1E2433]">
                     {data.partner.partnerName}
                   </h2>
                   <Badge tone="lavender">{data.partner.verificationStatus}</Badge>
                 </div>
-                <p className="text-xs text-[#5C6556]">
+                <p className="text-xs text-[#636E85]">
                   {data.partner.institutionCategory} · Cities: {data.partner.serviceableCities} · Reg:{" "}
                   {data.partner.regulatoryRegistrationRef ?? "Pending"}
                 </p>
               </div>
               <div className="flex gap-4 text-center">
                 <div className="rounded-xl bg-white px-4 py-2">
-                  <div className="font-display text-xl font-bold text-[#21281D]">
+                  <div className="font-display text-xl font-bold text-[#1E2433]">
                     {data.totalEnquiries}
                   </div>
-                  <div className="text-[11px] text-[#5C6556]">Total Leads</div>
+                  <div className="text-[11px] text-[#636E85]">Total Leads</div>
                 </div>
                 <div className="rounded-xl bg-white px-4 py-2">
-                  <div className="font-display text-xl font-bold text-[#3F5928]">
+                  <div className="font-display text-xl font-bold text-[#5D7CE6]">
                     {data.activeEnquiries}
                   </div>
-                  <div className="text-[11px] text-[#5C6556]">Active</div>
+                  <div className="text-[11px] text-[#636E85]">Active</div>
                 </div>
                 <div className="rounded-xl bg-white px-4 py-2">
                   <div className="font-display text-xl font-bold text-emerald-700">
                     {data.closedEnquiries}
                   </div>
-                  <div className="text-[11px] text-[#5C6556]">Closed</div>
+                  <div className="text-[11px] text-[#636E85]">Closed</div>
                 </div>
               </div>
             </Card>
@@ -174,20 +174,20 @@ export default function FinancePartnerPortalPage() {
               {/* Consented Enquiry Inbox */}
               <Card className="lg:col-span-7 p-5 space-y-3">
                 <div className="flex items-center gap-2">
-                  <ClipboardList className="h-5 w-5 text-[#3F5928]" />
-                  <h3 className="font-display text-base font-bold text-[#21281D]">
+                  <ClipboardList className="h-5 w-5 text-[#5D7CE6]" />
+                  <h3 className="font-display text-base font-bold text-[#1E2433]">
                     Consented Loan Enquiries Inbox
                   </h3>
                 </div>
                 {data.enquiries.length === 0 ? (
-                  <p className="text-sm text-[#5C6556]">No assigned customer enquiries yet.</p>
+                  <p className="text-sm text-[#636E85]">No assigned customer enquiries yet.</p>
                 ) : (
                   <div className="divide-y divide-slate-100">
                     {data.enquiries.map((enq) => (
                       <div
                         key={enq.id}
                         className={`py-3.5 px-3 rounded-xl cursor-pointer transition ${
-                          selectedEnquiry?.id === enq.id ? "bg-[#E8F0E3]" : "hover:bg-slate-50"
+                          selectedEnquiry?.id === enq.id ? "bg-[#EDF2FD]" : "hover:bg-slate-50"
                         }`}
                         onClick={() => {
                           setSelectedEnquiry(enq);
@@ -198,17 +198,17 @@ export default function FinancePartnerPortalPage() {
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <div className="flex items-center gap-2">
-                            <span className="font-mono text-xs font-bold text-[#3F5928]">
+                            <span className="font-mono text-xs font-bold text-[#5D7CE6]">
                               {enq.referenceCode}
                             </span>
-                            <span className="font-semibold text-sm text-[#21281D]">
+                            <span className="font-semibold text-sm text-[#1E2433]">
                               {enq.applicantName}
                             </span>
                             {enq.demo && <Badge>DEMO</Badge>}
                           </div>
                           <Badge tone="sky">{enq.status}</Badge>
                         </div>
-                        <div className="text-xs text-[#5C6556] mt-1 flex flex-wrap gap-3">
+                        <div className="text-xs text-[#636E85] mt-1 flex flex-wrap gap-3">
                           <span>{enq.financeCategory.replace(/_/g, " ")}</span>
                           <span>Requested: ₹{enq.requestedLoanAmountInr.toLocaleString("en-IN")}</span>
                           <span className="inline-flex items-center gap-1">
@@ -228,7 +228,7 @@ export default function FinancePartnerPortalPage() {
               {/* Selected Enquiry Review & Workflow */}
               <Card className="lg:col-span-5 p-5 space-y-4">
                 {!selectedEnquiry ? (
-                  <p className="text-sm text-[#5C6556]">
+                  <p className="text-sm text-[#636E85]">
                     Select a consented loan enquiry on the left to review eligibility notes, assign a
                     manager, request documents, or update application progress.
                   </p>
@@ -236,13 +236,13 @@ export default function FinancePartnerPortalPage() {
                   <div className="space-y-4">
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="font-mono text-xs font-bold text-[#3F5928]">
+                        <div className="font-mono text-xs font-bold text-[#5D7CE6]">
                           {selectedEnquiry.referenceCode}
                         </div>
-                        <h3 className="font-display text-lg font-bold text-[#21281D]">
+                        <h3 className="font-display text-lg font-bold text-[#1E2433]">
                           {selectedEnquiry.applicantName}
                         </h3>
-                        <p className="text-xs text-[#5C6556]">
+                        <p className="text-xs text-[#636E85]">
                           {selectedEnquiry.applicantEmail} · {selectedEnquiry.applicantPhone}
                         </p>
                       </div>
@@ -259,7 +259,7 @@ export default function FinancePartnerPortalPage() {
                       )}
                     </div>
 
-                    <div className="rounded-xl bg-[#FAF7F0] p-3 text-xs space-y-1 border border-slate-100">
+                    <div className="rounded-xl bg-[#EEF2FA] p-3 text-xs space-y-1 border border-slate-100">
                       <div>Employment: <strong>{selectedEnquiry.employmentType}</strong></div>
                       <div>Monthly Income Range: <strong>{selectedEnquiry.monthlyIncomeRange}</strong></div>
                       <div>Existing EMI: <strong>{selectedEnquiry.existingEmiRange}</strong></div>
@@ -312,9 +312,9 @@ export default function FinancePartnerPortalPage() {
                     )}
 
                     <div className="border-t border-slate-100 pt-3 space-y-1.5">
-                      <div className="text-xs font-semibold text-[#5C6556]">Audit Status History</div>
+                      <div className="text-xs font-semibold text-[#636E85]">Audit Status History</div>
                       {selectedEnquiry.history.map((h) => (
-                        <div key={h.id} className="text-[11px] text-[#21281D]">
+                        <div key={h.id} className="text-[11px] text-[#1E2433]">
                           <strong>{h.toStatus}</strong> · {h.note} ({h.actorEmail})
                         </div>
                       ))}

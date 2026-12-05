@@ -76,10 +76,10 @@ export default function StudioDashboardPage() {
       <div className="space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h1 className="font-display text-2xl font-bold text-[#21281D]">
+            <h1 className="font-display text-2xl font-bold text-[#1E2433]">
               Tejas Nirman 3D Design Studio
             </h1>
-            <p className="mt-1 text-sm text-[#5C6556]">
+            <p className="mt-1 text-sm text-[#636E85]">
               Parametric millimetre architectural modeling, 2D floor plans, versioned snapshots, and indicative BOQ estimation.
             </p>
           </div>
@@ -91,7 +91,7 @@ export default function StudioDashboardPage() {
 
         {canManage && (
           <Card className="p-5">
-            <h2 className="text-base font-semibold text-[#21281D]">Create New Parametric Design</h2>
+            <h2 className="text-base font-semibold text-[#1E2433]">Create New Parametric Design</h2>
             {formError && (
               <Alert tone="error" className="mt-3">
                 {formError}
@@ -152,8 +152,8 @@ export default function StudioDashboardPage() {
 
         <Card className="p-5">
           <div className="mb-4 flex items-center justify-between">
-            <h2 className="text-base font-semibold text-[#21281D]">Organization Parametric Models</h2>
-            <span className="text-xs text-[#5C6556]">
+            <h2 className="text-base font-semibold text-[#1E2433]">Organization Parametric Models</h2>
+            <span className="text-xs text-[#636E85]">
               {designsQuery.data?.length ?? 0} model(s)
             </span>
           </div>
@@ -168,7 +168,7 @@ export default function StudioDashboardPage() {
             <Alert tone="error">Could not load designs for your organization.</Alert>
           ) : !designsQuery.data || designsQuery.data.length === 0 ? (
             <EmptyState
-              icon={<Box className="h-6 w-6 text-[#3F5928]" />}
+              icon={<Box className="h-6 w-6 text-[#5D7CE6]" />}
               title="No parametric designs yet"
               description="Create your first G+1 starter residence above to launch the interactive 3D & 2D Design Studio."
             />
@@ -177,16 +177,16 @@ export default function StudioDashboardPage() {
               {designsQuery.data.map((design) => (
                 <div
                   key={design.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#FAF7F0] p-4 transition hover:border-[#3F5928]"
+                  className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#EEF2FA] p-4 transition hover:border-[#5D7CE6]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
-                      <h3 className="font-semibold text-[#21281D]">{design.title}</h3>
-                      <span className="rounded bg-[#EFF4FF] px-2 py-0.5 font-mono text-[11px] font-medium text-[#3B5BDB]">
+                      <h3 className="font-semibold text-[#1E2433]">{design.title}</h3>
+                      <span className="rounded bg-[#EDF2FD] px-2 py-0.5 font-mono text-[11px] font-medium text-[#4967D6]">
                         v{design.currentVersionNumber}
                       </span>
                     </div>
-                    <div className="mt-2 flex items-center gap-1.5 text-xs text-[#5C6556]">
+                    <div className="mt-2 flex items-center gap-1.5 text-xs text-[#636E85]">
                       <Ruler className="h-3.5 w-3.5" />
                       <span>
                         {(design.plotWidthMm / 1000).toFixed(1)}m × {(design.plotDepthMm / 1000).toFixed(1)}m
@@ -199,7 +199,7 @@ export default function StudioDashboardPage() {
                   <div className="mt-4">
                     <Link
                       href={`/studio/${design.id}`}
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#3F5928] px-3 py-2 text-xs font-medium text-white hover:bg-[#4165C2]"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#5D7CE6] px-3 py-2 text-xs font-medium text-white hover:bg-[#4F6EE0]"
                     >
                       Open in Studio
                       <ExternalLink className="h-3.5 w-3.5" />

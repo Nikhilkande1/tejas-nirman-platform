@@ -84,7 +84,7 @@ export function LayerTreePanel() {
         <div
           style={{ paddingLeft: `${depth * 14 + 6}px` }}
           className={`group flex items-center justify-between rounded-md py-1 pr-1.5 text-xs transition ${
-            isSelected ? "bg-[#EFF4FF] text-[#172033]" : "text-[#334155] hover:bg-[#F8FAFC]"
+            isSelected ? "bg-[#EDF2FD] text-[#172033]" : "text-[#334155] hover:bg-[#F8FAFC]"
           }`}
         >
           <div className="flex min-w-0 flex-1 items-center gap-1">
@@ -119,7 +119,7 @@ export function LayerTreePanel() {
                     setEditingLayerKey(null);
                   }
                 }}
-                className="w-full rounded border border-[#5278D8] bg-white px-1 py-0.5 text-xs outline-none"
+                className="w-full rounded border border-[#6685F0] bg-white px-1 py-0.5 text-xs outline-none"
               />
             ) : (
               <button
@@ -184,7 +184,7 @@ export function LayerTreePanel() {
                   style={{ paddingLeft: `${(depth + 1) * 14 + 14}px` }}
                   className={`group flex items-center justify-between rounded-md py-1 pr-1.5 text-[11px] ${
                     isCompSelected
-                      ? "bg-[#5278D8]/12 font-medium text-[#1E3A8A]"
+                      ? "bg-[#6685F0]/12 font-medium text-[#1E3A8A]"
                       : "text-[#475569] hover:bg-[#F8FAFC]"
                   }`}
                 >
@@ -235,17 +235,17 @@ export function LayerTreePanel() {
     <aside className="flex h-full w-64 shrink-0 flex-col border-r border-white/75 tn-glass">
       <div className="border-b border-white/70 px-3 py-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-[#3F5928]">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-[#5D7CE6]">
             Layers &amp; Objects ({layers.length})
           </h2>
-          <span className="text-[11px] text-[#5C6556]">{components.length} items</span>
+          <span className="text-[11px] text-[#636E85]">{components.length} items</span>
         </div>
         <input
           type="search"
           value={filterText}
           onChange={(e) => setFilterText(e.target.value)}
           placeholder="Filter layers or items..."
-          className="mt-2 h-7 w-full rounded-lg border border-white/80 bg-white/70 px-2 text-xs text-[#21281D] focus:border-[#3F5928] focus:bg-white focus:outline-none"
+          className="mt-2 h-7 w-full rounded-lg border border-white/80 bg-white/70 px-2 text-xs text-[#1E2433] focus:border-[#5D7CE6] focus:bg-white focus:outline-none"
         />
       </div>
       <div className="flex-1 overflow-y-auto p-2">{rootLayers.map((l) => renderLayerNode(l))}</div>

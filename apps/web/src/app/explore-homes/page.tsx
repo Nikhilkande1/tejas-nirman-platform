@@ -62,29 +62,29 @@ function ExploreHomesContent() {
   const designs = useMemo(() => designsQuery.data ?? [], [designsQuery.data]);
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0]/40 text-[#21281D]">
+    <div className="min-h-screen bg-[#EEF2FA]/40 text-[#1E2433]">
       <MarketplaceHeader />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
         {/* Intro */}
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#D4A13E]">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#7896F6]">
               20 Architectural Home Styles · Discovery Catalog
             </span>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#253719]">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E2433]">
               Find a home that matches your lifestyle.
             </h1>
-            <p className="text-sm text-[#5C6556]">
+            <p className="text-sm text-[#636E85]">
               Explore South Indian, Telangana, Modern Contemporary, Traditional, Minimalist, Eco-Friendly,
               and Villa architectures. Designs carrying a parametric template badge open directly inside the 3D builder.
             </p>
           </div>
           <Link
             href="/build-your-home"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#3F5928] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#253719]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#5D7CE6] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1E2433]"
           >
-            <Box className="h-4 w-4 text-[#D4A13E]" />
+            <Box className="h-4 w-4 text-[#7896F6]" />
             Launch Custom 3D Builder
           </Link>
         </div>
@@ -92,14 +92,14 @@ function ExploreHomesContent() {
         {/* 20 Architectural Styles Horizontal Pill / Gallery Strip */}
         <section aria-label="20 Home Architectural Styles" className="space-y-3">
           <div className="flex items-center justify-between">
-            <h2 className="font-display text-lg font-bold text-[#253719]">
+            <h2 className="font-display text-lg font-bold text-[#1E2433]">
               Browse Architectural Styles ({styles.length})
             </h2>
             {selectedStyle && (
               <button
                 type="button"
                 onClick={() => setSelectedStyle("")}
-                className="text-xs font-semibold text-[#3F5928] hover:underline"
+                className="text-xs font-semibold text-[#5D7CE6] hover:underline"
               >
                 Show All Styles
               </button>
@@ -115,12 +115,12 @@ function ExploreHomesContent() {
                   onClick={() => setSelectedStyle(active ? "" : st.slug)}
                   className={`rounded-2xl border p-3 text-left transition ${
                     active
-                      ? "border-[#3F5928] bg-[#253719] text-[#FAF7F0] shadow-sm"
-                      : "tn-glass hover:border-[#D4A13E]"
+                      ? "border-[#5D7CE6] bg-[#1E2433] text-[#EEF2FA] shadow-sm"
+                      : "tn-glass hover:border-[#7896F6]"
                   }`}
                 >
                   <div className="font-display text-xs font-bold line-clamp-1">{st.name}</div>
-                  <div className={`text-[11px] mt-1 ${active ? "text-[#EDE6D6]/80" : "text-[#5C6556]"}`}>
+                  <div className={`text-[11px] mt-1 ${active ? "text-[#E3EAF8]/80" : "text-[#636E85]"}`}>
                     {st.typicalPlotDimensions} · {st.typicalBuiltupAreaSqft} sq ft
                   </div>
                 </button>
@@ -133,7 +133,7 @@ function ExploreHomesContent() {
         <Card className="p-5 tn-glass">
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-6">
             <div className="lg:col-span-2">
-              <Label htmlFor="eh-search" className="text-xs text-[#5C6556]">Search Title, Style or Plot</Label>
+              <Label htmlFor="eh-search" className="text-xs text-[#636E85]">Search Title, Style or Plot</Label>
               <div className="relative mt-1">
                 <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
                 <Input
@@ -146,7 +146,7 @@ function ExploreHomesContent() {
               </div>
             </div>
             <div>
-              <Label htmlFor="eh-beds" className="text-xs text-[#5C6556]">Min Bedrooms</Label>
+              <Label htmlFor="eh-beds" className="text-xs text-[#636E85]">Min Bedrooms</Label>
               <Select id="eh-beds" value={bedrooms} onChange={(e) => setBedrooms(e.target.value)} className="mt-1">
                 <option value="">Any BHK</option>
                 <option value="3">3+ BHK</option>
@@ -155,7 +155,7 @@ function ExploreHomesContent() {
               </Select>
             </div>
             <div>
-              <Label htmlFor="eh-floors" className="text-xs text-[#5C6556]">Floors</Label>
+              <Label htmlFor="eh-floors" className="text-xs text-[#636E85]">Floors</Label>
               <Select id="eh-floors" value={floors} onChange={(e) => setFloors(e.target.value)} className="mt-1">
                 <option value="">Any Floors</option>
                 <option value="1">Single Level (G)</option>
@@ -164,7 +164,7 @@ function ExploreHomesContent() {
               </Select>
             </div>
             <div>
-              <Label htmlFor="eh-budget" className="text-xs text-[#5C6556]">Max Build Budget</Label>
+              <Label htmlFor="eh-budget" className="text-xs text-[#636E85]">Max Build Budget</Label>
               <Select id="eh-budget" value={maxBudget} onChange={(e) => setMaxBudget(e.target.value)} className="mt-1">
                 <option value="">Any Budget</option>
                 <option value="7500000">Up to ₹75 Lakhs</option>
@@ -173,7 +173,7 @@ function ExploreHomesContent() {
               </Select>
             </div>
             <div>
-              <Label htmlFor="eh-area" className="text-xs text-[#5C6556]">Min Area (sq ft)</Label>
+              <Label htmlFor="eh-area" className="text-xs text-[#636E85]">Min Area (sq ft)</Label>
               <Select id="eh-area" value={minBuiltup} onChange={(e) => setMinBuiltup(e.target.value)} className="mt-1">
                 <option value="">Any Size</option>
                 <option value="2000">2,000+ sq ft</option>
@@ -192,15 +192,15 @@ function ExploreHomesContent() {
         {designsQuery.isLoading ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="h-96 rounded-2xl bg-[#EDE6D6]/60 animate-pulse" />
+              <div key={n} className="h-96 rounded-2xl bg-[#E3EAF8]/60 animate-pulse" />
             ))}
           </div>
         ) : designs.length === 0 ? (
-          <Card className="p-10 text-center space-y-2 border-[#EDE6D6]">
-            <h3 className="font-display text-lg font-bold text-[#253719]">
+          <Card className="p-10 text-center space-y-2 border-[#E3EAF8]">
+            <h3 className="font-display text-lg font-bold text-[#1E2433]">
               No home concepts match those filters
             </h3>
-            <p className="text-sm text-[#5C6556]">
+            <p className="text-sm text-[#636E85]">
               Reset your bedroom/budget filters or launch a blank custom plot in the 3D builder.
             </p>
           </Card>
@@ -219,7 +219,7 @@ function ExploreHomesContent() {
                   />
                   <div className="p-5 space-y-3">
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <Badge className="bg-[#FAF7F0] text-[#3F5928] border border-[#EDE6D6]">
+                      <Badge className="bg-[#EEF2FA] text-[#5D7CE6] border border-[#E3EAF8]">
                         {home.architecturalStyle}
                       </Badge>
                       {home.hasParametric3dTemplate ? (
@@ -234,32 +234,32 @@ function ExploreHomesContent() {
                     </div>
 
                     <div>
-                      <h3 className="font-display text-lg font-bold text-[#253719]">{home.title}</h3>
-                      <p className="text-xs text-[#5C6556] line-clamp-2 mt-1">{home.summary}</p>
+                      <h3 className="font-display text-lg font-bold text-[#1E2433]">{home.title}</h3>
+                      <p className="text-xs text-[#636E85] line-clamp-2 mt-1">{home.summary}</p>
                     </div>
 
-                    <div className="grid grid-cols-2 gap-2 text-xs text-[#21281D] bg-[#FAF7F0] rounded-xl p-3">
+                    <div className="grid grid-cols-2 gap-2 text-xs text-[#1E2433] bg-[#EEF2FA] rounded-xl p-3">
                       <div className="flex items-center gap-1.5">
-                        <BedDouble className="h-3.5 w-3.5 text-[#3F5928]" />
-                        {home.bedrooms} Bed · <Bath className="h-3.5 w-3.5 text-[#3F5928]" /> {home.bathrooms} Bath
+                        <BedDouble className="h-3.5 w-3.5 text-[#5D7CE6]" />
+                        {home.bedrooms} Bed · <Bath className="h-3.5 w-3.5 text-[#5D7CE6]" /> {home.bathrooms} Bath
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Layers className="h-3.5 w-3.5 text-[#3F5928]" />
+                        <Layers className="h-3.5 w-3.5 text-[#5D7CE6]" />
                         {home.floors} {home.floors === 1 ? "Floor" : "Floors"}
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Compass className="h-3.5 w-3.5 text-[#D4A13E]" />
+                        <Compass className="h-3.5 w-3.5 text-[#7896F6]" />
                         Plot {home.plotDimensions}
                       </div>
                       <div className="flex items-center gap-1.5">
-                        <Maximize2 className="h-3.5 w-3.5 text-[#D4A13E]" />
+                        <Maximize2 className="h-3.5 w-3.5 text-[#7896F6]" />
                         {home.builtUpAreaSqft.toLocaleString("en-IN")} sq ft
                       </div>
                     </div>
 
-                    <div className="text-xs text-[#5C6556]">
+                    <div className="text-xs text-[#636E85]">
                       Indicative Build Cost (DEMO):{" "}
-                      <span className="font-display font-bold text-[#253719]">
+                      <span className="font-display font-bold text-[#1E2433]">
                         {formatInrCrore(home.estimatedCostMinInr)} – {formatInrCrore(home.estimatedCostMaxInr)}
                       </span>
                     </div>
@@ -269,14 +269,14 @@ function ExploreHomesContent() {
                 <div className="px-5 pb-5 pt-2 flex flex-wrap gap-2">
                   <Link
                     href={`/explore-homes/${home.slug}`}
-                    className="flex-1 text-center rounded-xl border border-[#3F5928] px-3 py-2 text-xs font-semibold text-[#3F5928] hover:bg-[#FAF7F0]"
+                    className="flex-1 text-center rounded-xl border border-[#5D7CE6] px-3 py-2 text-xs font-semibold text-[#5D7CE6] hover:bg-[#EEF2FA]"
                   >
                     View Details
                   </Link>
                   {home.hasParametric3dTemplate && (
                     <Link
                       href={`/build-your-home?template=${home.parametricTemplateCode ?? ""}&style=${home.styleSlug}&title=${encodeURIComponent(home.title)}`}
-                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-[#3F5928] px-3 py-2 text-xs font-semibold text-white hover:bg-[#253719]"
+                      className="flex-1 inline-flex items-center justify-center gap-1 rounded-xl bg-[#5D7CE6] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1E2433]"
                     >
                       Customize in 3D <ArrowRight className="h-3.5 w-3.5" />
                     </Link>
@@ -295,7 +295,7 @@ function ExploreHomesContent() {
 
 export default function ExploreHomesPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FAF7F0]/40" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#EEF2FA]/40" />}>
       <ExploreHomesContent />
     </Suspense>
   );

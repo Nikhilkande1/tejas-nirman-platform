@@ -9,15 +9,15 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-gradient-to-r from-[#3F5928] to-[#2E441C] text-[#FAF7F0] hover:from-[#334A20] hover:to-[#243715] shadow-[0_8px_20px_-8px_rgba(63,89,40,0.55)] focus-visible:ring-[#3F5928]/35",
+    "bg-gradient-to-r from-[#7896F6] to-[#5D7CE6] text-white hover:from-[#6786EA] hover:to-[#4B6BD8] shadow-[0_10px_24px_-8px_rgba(93,124,230,0.58)] focus-visible:ring-[#6685F0]/40",
   secondary:
-    "bg-gradient-to-r from-[#B8542D] to-[#9E4320] text-[#FAF7F0] hover:from-[#A34723] hover:to-[#8A3717] shadow-[0_8px_20px_-8px_rgba(184,84,45,0.5)] focus-visible:ring-[#B8542D]/35",
+    "bg-gradient-to-r from-[#4B5B88] to-[#344269] text-white hover:from-[#3F4E78] hover:to-[#293659] shadow-[0_10px_22px_-8px_rgba(52,66,105,0.45)] focus-visible:ring-[#4B5B88]/35",
   outline:
-    "bg-white/75 backdrop-blur-md text-[#21281D] border border-[#D4A13E]/35 hover:bg-[#FAF7F0]/90 hover:border-[#3F5928]/45 focus-visible:ring-[#3F5928]/25",
+    "bg-white/68 backdrop-blur-xl text-[#1E2433] border border-white/88 hover:bg-white/90 hover:border-[#7896F6]/45 shadow-[0_4px_14px_-4px_rgba(72,92,150,0.14)] focus-visible:ring-[#6685F0]/30",
   ghost:
-    "bg-transparent text-[#21281D] hover:bg-[#EDE6D6]/55 focus-visible:ring-[#3F5928]/25",
+    "bg-transparent text-[#1E2433] hover:bg-white/55 focus-visible:ring-[#6685F0]/25",
   danger:
-    "bg-[#FAE9DF]/85 backdrop-blur-sm text-[#9C331A] border border-rose-200 hover:bg-rose-100 focus-visible:ring-rose-300"
+    "bg-[#FDEEF4]/85 backdrop-blur-sm text-[#9F1239] border border-rose-200 hover:bg-rose-100 focus-visible:ring-rose-300"
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {
@@ -64,11 +64,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       ref={ref}
       aria-invalid={hasError || undefined}
       className={cn(
-        "flex h-11 w-full rounded-xl border bg-white/75 backdrop-blur-md px-3.5 py-2 text-sm text-[#21281D] placeholder:text-[#7D8576] transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:bg-white/95",
+        "flex h-11 w-full rounded-xl border bg-white/65 backdrop-blur-xl px-3.5 py-2 text-sm text-[#1E2433] placeholder:text-[#8A94AA] transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:bg-white/95",
         hasError
           ? "border-rose-400 focus-visible:ring-rose-200"
-          : "border-[#D9D2C1]/80 focus-visible:border-[#3F5928] focus-visible:ring-[#3F5928]/20",
-        "disabled:cursor-not-allowed disabled:bg-stone-100/80 disabled:text-stone-500",
+          : "border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] focus-visible:border-[#6685F0] focus-visible:ring-[#6685F0]/22",
+        "disabled:cursor-not-allowed disabled:bg-slate-100/70 disabled:text-slate-400",
         className
       )}
       {...props}
@@ -87,11 +87,11 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       ref={ref}
       aria-invalid={hasError || undefined}
       className={cn(
-        "flex h-11 w-full rounded-xl border bg-white/75 backdrop-blur-md px-3.5 py-2 text-sm text-[#21281D] transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:bg-white/95",
+        "flex h-11 w-full rounded-xl border bg-white/65 backdrop-blur-xl px-3.5 py-2 text-sm text-[#1E2433] transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:bg-white/95",
         hasError
           ? "border-rose-400 focus-visible:ring-rose-200"
-          : "border-[#D9D2C1]/80 focus-visible:border-[#3F5928] focus-visible:ring-[#3F5928]/20",
-        "disabled:cursor-not-allowed disabled:bg-stone-100/80",
+          : "border-white/85 shadow-[inset_0_1px_0_rgba(255,255,255,0.9)] focus-visible:border-[#6685F0] focus-visible:ring-[#6685F0]/22",
+        "disabled:cursor-not-allowed disabled:bg-slate-100/70",
         className
       )}
       {...props}
@@ -127,19 +127,19 @@ export function Card({
   tone?: "white" | "sky" | "lavender" | "sage" | "peach" | "rose" | "ivory";
 }) {
   const toneMap = {
-    white: "bg-white/74 border-white/80",
-    sky: "bg-[#EEF3EC]/78 border-white/80",
-    lavender: "bg-[#F4ECE4]/78 border-[#E6DACD]/75",
-    sage: "bg-[#E8F0E3]/80 border-[#C9DEC0]/80",
-    peach: "bg-[#FAE9DF]/80 border-[#F0CDBB]/75",
-    rose: "bg-[#F8E5DF]/80 border-rose-200/70",
-    ivory: "bg-[#F7F1DE]/78 border-[#D4A13E]/30"
+    white: "bg-white/65 border-white/88",
+    sky: "bg-[#EDF2FD]/72 border-white/88",
+    lavender: "bg-[#EAEFFF]/72 border-white/88",
+    sage: "bg-[#E6F6F1]/75 border-white/88",
+    peach: "bg-[#FFF1E8]/75 border-white/88",
+    rose: "bg-[#FDEEF4]/75 border-white/88",
+    ivory: "bg-[#F5F7FC]/75 border-white/88"
   };
 
   return (
     <div
       className={cn(
-        "rounded-2xl border backdrop-blur-xl shadow-[0_14px_38px_-18px_rgba(33,40,29,0.14),inset_0_1px_0_rgba(255,255,255,0.88)]",
+        "rounded-3xl border backdrop-blur-2xl shadow-[0_20px_48px_-18px_rgba(72,92,150,0.18),inset_0_1.5px_0_rgba(255,255,255,0.94)]",
         toneMap[tone],
         className
       )}
@@ -157,18 +157,18 @@ export function Badge({
   tone?: "sky" | "lavender" | "sage" | "peach" | "rose" | "neutral";
 }) {
   const styles = {
-    sky: "bg-[#EEF3EC]/85 text-[#3F5928] border-[#3F5928]/20",
-    lavender: "bg-[#F4ECE4]/85 text-[#9C4321] border-[#B8542D]/20",
-    sage: "bg-[#E8F0E3]/90 text-[#2E441C] border-[#3F5928]/25",
-    peach: "bg-[#FAE9DF]/90 text-[#B8542D] border-[#B8542D]/25",
-    rose: "bg-[#F8E5DF]/90 text-[#9C331A] border-rose-200/75",
-    neutral: "bg-[#F4EFE4]/85 text-[#5C6556] border-[#D4A13E]/30"
+    sky: "bg-[#EDF2FD]/85 text-[#4967D6] border-[#7896F6]/30",
+    lavender: "bg-[#EAEFFF]/85 text-[#5A54D4] border-indigo-200/75",
+    sage: "bg-[#E6F6F1]/85 text-[#146B4F] border-emerald-200/75",
+    peach: "bg-[#FFF1E8]/85 text-[#B5541C] border-orange-200/75",
+    rose: "bg-[#FDEEF4]/85 text-[#9F1239] border-rose-200/75",
+    neutral: "bg-white/75 text-[#636E85] border-white/90"
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border backdrop-blur-sm px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center rounded-full border backdrop-blur-md px-2.5 py-0.5 text-xs font-medium",
         styles[tone],
         className
       )}

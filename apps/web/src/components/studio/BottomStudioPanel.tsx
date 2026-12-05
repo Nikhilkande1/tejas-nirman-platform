@@ -226,8 +226,8 @@ export function BottomStudioPanel({
               onClick={() => setTab(key)}
               className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition ${
                 tab === key
-                  ? "border-[#B8542D] bg-white/80 text-[#3F5928] font-semibold"
-                  : "border-transparent text-[#5C6556] hover:text-[#21281D]"
+                  ? "border-[#6685F0] bg-white/80 text-[#5D7CE6] font-semibold"
+                  : "border-transparent text-[#636E85] hover:text-[#1E2433]"
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -236,16 +236,16 @@ export function BottomStudioPanel({
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 text-[11px] text-[#5C6556] md:flex">
+        <div className="hidden items-center gap-3 text-[11px] text-[#636E85] md:flex">
           <span>
             Active Floor:{" "}
-            <strong className="text-[#253719]">
+            <strong className="text-[#1E2433]">
               {model.floors.find((f) => f.id === activeFloorId)?.name ?? "—"}
             </strong>
           </span>
           <span>
             Indicative Est:{" "}
-            <strong className="font-mono text-[#B8542D]">
+            <strong className="font-mono text-[#6685F0]">
               ₹{boq.totalEstimatedCostInr.toLocaleString("en-IN")}
             </strong>
           </span>
@@ -262,11 +262,11 @@ export function BottomStudioPanel({
                 type="button"
                 disabled={!canEdit}
                 onClick={() => addComponentFromTemplate(tpl)}
-                className="flex flex-col items-start justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 text-left transition hover:border-[#5278D8] hover:bg-[#EFF4FF] disabled:opacity-50"
+                className="flex flex-col items-start justify-between rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-2.5 text-left transition hover:border-[#6685F0] hover:bg-[#EDF2FD] disabled:opacity-50"
               >
                 <div className="flex w-full items-center justify-between gap-1">
                   <span className="text-xs font-semibold text-[#172033]">{tpl.label}</span>
-                  <Plus className="h-3.5 w-3.5 shrink-0 text-[#5278D8]" />
+                  <Plus className="h-3.5 w-3.5 shrink-0 text-[#6685F0]" />
                 </div>
                 <span className="mt-1 font-mono text-[10px] text-[#64748B]">
                   {formatLength(tpl.dimensionsMm.width, displayUnit)} ×{" "}
@@ -288,7 +288,7 @@ export function BottomStudioPanel({
                 <button
                   type="button"
                   onClick={() => addFloor()}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#5278D8] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#4165C2]"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#6685F0] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#4F6EE0]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add Floor
@@ -306,7 +306,7 @@ export function BottomStudioPanel({
                       onClick={() => setActiveFloorId(floor.id)}
                       className={`cursor-pointer rounded-lg border p-2.5 text-xs transition ${
                         isActive
-                          ? "border-[#5278D8] bg-[#EFF4FF]"
+                          ? "border-[#6685F0] bg-[#EDF2FD]"
                           : "border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white"
                       }`}
                     >
@@ -365,7 +365,7 @@ export function BottomStudioPanel({
                 <button
                   type="button"
                   onClick={() => addRoom()}
-                  className="inline-flex items-center gap-1 rounded-lg bg-[#5278D8] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#4165C2]"
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#6685F0] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#4F6EE0]"
                 >
                   <Plus className="h-3.5 w-3.5" />
                   Add Room
@@ -380,13 +380,13 @@ export function BottomStudioPanel({
                   onClick={() => selectRoom(room.id)}
                   className={`rounded-lg border p-2.5 text-left text-xs ${
                     selectedRoomId === room.id
-                      ? "border-[#5278D8] bg-[#EFF4FF]"
+                      ? "border-[#6685F0] bg-[#EDF2FD]"
                       : "border-[#E2E8F0] bg-[#F8FAFC] hover:bg-white"
                   }`}
                 >
                   <div className="font-semibold text-[#172033]">{room.name}</div>
                   <div className="text-[11px] text-[#64748B]">{room.roomType}</div>
-                  <div className="mt-1 font-mono text-[11px] text-[#3B5BDB]">
+                  <div className="mt-1 font-mono text-[11px] text-[#4967D6]">
                     {sqMmToSqM(room.areaSqMm)} m² ({sqMmToSqFt(room.areaSqMm)} ft²)
                   </div>
                 </button>
@@ -502,7 +502,7 @@ export function BottomStudioPanel({
                     type="button"
                     disabled={!canEdit || !selectedProjectId || syncBusy || boq.lines.length === 0}
                     onClick={() => void handleTriggerSync()}
-                    className="inline-flex h-7 items-center gap-1 rounded-md bg-[#5278D8] px-2.5 text-xs font-medium text-white hover:bg-[#4165C2] disabled:opacity-50"
+                    className="inline-flex h-7 items-center gap-1 rounded-md bg-[#6685F0] px-2.5 text-xs font-medium text-white hover:bg-[#4F6EE0] disabled:opacity-50"
                   >
                     <RefreshCw className="h-3 w-3" />
                     {syncBusy ? "Syncing..." : "Sync to Project BOQ"}
@@ -564,7 +564,7 @@ export function BottomStudioPanel({
                       — Locked/approved BOQ versions are preserved automatically on future 3D recalculations.
                     </span>
                   </div>
-                  <span className="rounded bg-[#EFF4FF] px-2 py-0.5 text-[11px] font-medium text-[#3B5BDB]">
+                  <span className="rounded bg-[#EDF2FD] px-2 py-0.5 text-[11px] font-medium text-[#4967D6]">
                     {selectedBoqItemIds.length} line(s) selected for RFQ
                   </span>
                 </div>
@@ -582,7 +582,7 @@ export function BottomStudioPanel({
                       <label
                         key={item.id}
                         className={`flex cursor-pointer items-center justify-between rounded border px-2.5 py-1.5 text-xs ${
-                          checked ? "border-[#5278D8] bg-[#EFF4FF]" : "border-[#E2E8F0] bg-white"
+                          checked ? "border-[#6685F0] bg-[#EDF2FD]" : "border-[#E2E8F0] bg-white"
                         }`}
                       >
                         <div className="flex items-center gap-2">
@@ -676,7 +676,7 @@ export function BottomStudioPanel({
                 <button
                   type="submit"
                   disabled={versionBusy || snapshotLabel.trim().length < 2}
-                  className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#5278D8] px-3 text-xs font-medium text-white hover:bg-[#4165C2] disabled:opacity-50"
+                  className="inline-flex h-8 items-center gap-1 rounded-lg bg-[#6685F0] px-3 text-xs font-medium text-white hover:bg-[#4F6EE0] disabled:opacity-50"
                 >
                   Save Snapshot
                 </button>
@@ -701,7 +701,7 @@ export function BottomStudioPanel({
                       type="button"
                       disabled={versionBusy}
                       onClick={() => onRestoreVersion(v.id)}
-                      className="inline-flex items-center gap-1 rounded-md border border-[#CBD5E1] bg-white px-2 py-1 text-[11px] font-medium text-[#172033] hover:bg-[#EFF4FF]"
+                      className="inline-flex items-center gap-1 rounded-md border border-[#CBD5E1] bg-white px-2 py-1 text-[11px] font-medium text-[#172033] hover:bg-[#EDF2FD]"
                     >
                       <RotateCcw className="h-3 w-3" />
                       Restore

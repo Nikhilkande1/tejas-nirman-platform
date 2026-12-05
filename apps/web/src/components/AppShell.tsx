@@ -36,9 +36,9 @@ export function PublicHeader() {
   const { isAuthenticated, user } = useAuth();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/75 bg-[#FAF7F0]/75 backdrop-blur-xl shadow-[0_8px_28px_-14px_rgba(37,55,25,0.16)]">
+    <header className="sticky top-0 z-40 border-b border-white/80 bg-white/60 backdrop-blur-2xl shadow-[0_10px_30px_-14px_rgba(72,92,150,0.20)]">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="rounded-xl px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#3F5928]">
+        <Link href="/" className="rounded-xl px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#6685F0]">
           <span className="hidden sm:inline-flex">
             <TejasNirmanLogo variant="horizontal" theme="light" />
           </span>
@@ -47,15 +47,15 @@ export function PublicHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 text-xs font-medium text-[#21281D]/85">
-          <Link href="/" className="hover:text-[#3F5928] transition-colors">Home</Link>
-          <Link href="/explore-homes" className="hover:text-[#3F5928] transition-colors">Explore Homes</Link>
-          <Link href="/build-your-home" className="hover:text-[#3F5928] transition-colors">Build Your Home</Link>
-          <Link href="/properties" className="hover:text-[#3F5928] transition-colors">Properties</Link>
-          <Link href="/construction-services" className="hover:text-[#3F5928] transition-colors">Construction</Link>
-          <Link href="/materials" className="hover:text-[#3F5928] transition-colors">Materials</Link>
-          <Link href="/home-loans" className="hover:text-[#3F5928] transition-colors">Home Loans</Link>
-          <Link href="/business-network" className="hover:text-[#3F5928] transition-colors">Business Network</Link>
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 text-xs font-medium text-[#1E2433]/85">
+          <Link href="/" className="hover:text-[#5D7CE6] transition-colors">Home</Link>
+          <Link href="/explore-homes" className="hover:text-[#5D7CE6] transition-colors">Explore Homes</Link>
+          <Link href="/build-your-home" className="hover:text-[#5D7CE6] transition-colors">Build Your Home</Link>
+          <Link href="/properties" className="hover:text-[#5D7CE6] transition-colors">Properties</Link>
+          <Link href="/construction-services" className="hover:text-[#5D7CE6] transition-colors">Construction</Link>
+          <Link href="/materials" className="hover:text-[#5D7CE6] transition-colors">Materials</Link>
+          <Link href="/home-loans" className="hover:text-[#5D7CE6] transition-colors">Home Loans</Link>
+          <Link href="/business-network" className="hover:text-[#5D7CE6] transition-colors">Business Network</Link>
         </nav>
 
         <div className="flex items-center gap-2.5">
@@ -66,10 +66,10 @@ export function PublicHeader() {
           ) : (
             <>
               <Link href="/login">
-                <Button variant="ghost" size="sm">Login / Register</Button>
+                <Button variant="outline" size="sm">Login / Register</Button>
               </Link>
               <Link href="/business-network#register-business">
-                <Button variant="secondary" size="sm">List Your Business</Button>
+                <Button variant="primary" size="sm">List Your Business</Button>
               </Link>
             </>
           )}
@@ -126,7 +126,7 @@ export function EnterpriseShell({
 
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#FAF7F0] p-6 sm:p-10">
+      <div className="min-h-screen bg-[#EEF2FA] p-6 sm:p-10">
         <div className="mx-auto max-w-6xl space-y-6">
           <Skeleton className="h-14 w-full" />
           <div className="grid gap-6 md:grid-cols-3">
@@ -149,17 +149,17 @@ export function EnterpriseShell({
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0]/40 flex flex-col lg:flex-row">
-      <aside className="w-full lg:w-72 border-b lg:border-b-0 lg:border-r border-white/75 tn-glass flex flex-col justify-between p-5 gap-6">
+    <div className="min-h-screen bg-[#EEF2FA]/45 flex flex-col lg:flex-row">
+      <aside className="w-full lg:w-72 border-b lg:border-b-0 lg:border-r border-white/88 tn-glass flex flex-col justify-between p-5 gap-6">
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <Link href="/app/dashboard" className="flex items-center gap-2.5">
               <TejasNirmanMark size={38} theme="light" />
               <div>
-                <div className="font-display text-base font-bold text-[#3F5928]">
-                  Tejas <span className="text-[#B8542D]">Nirman</span>
+                <div className="font-display text-base font-bold text-[#1E2433]">
+                  Tejas <span className="text-[#5D7CE6]">Nirman</span>
                 </div>
-                <div className="text-[11px] font-medium text-[#5C6556]">Enterprise Console</div>
+                <div className="text-[11px] font-medium text-[#636E85]">Enterprise Console</div>
               </div>
             </Link>
           </div>
@@ -167,11 +167,11 @@ export function EnterpriseShell({
           {user.organizations.length > 0 && (
             <div className="space-y-2 rounded-2xl tn-glass-gold p-3.5">
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#3F5928]">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#4967D6]">
                   Active Organization
                 </span>
                 {user.activeOrganization && (
-                  <Badge tone="peach">{user.activeOrganization.roleName}</Badge>
+                  <Badge tone="sky">{user.activeOrganization.roleName}</Badge>
                 )}
               </div>
               <Select
@@ -191,7 +191,7 @@ export function EnterpriseShell({
               </Select>
               <Link
                 href="/app/onboarding"
-                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#B8542D] hover:underline pt-1"
+                className="inline-flex items-center gap-1.5 text-xs font-medium text-[#5D7CE6] hover:underline pt-1"
               >
                 <PlusCircle className="h-3.5 w-3.5" />
                 Create another organization
@@ -212,21 +212,21 @@ export function EnterpriseShell({
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#3F5928]/25 ${
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#6685F0]/30 ${
                     active
-                      ? "bg-[#3F5928] text-[#FAF7F0] shadow-[0_6px_16px_-6px_rgba(63,89,40,0.48)]"
-                      : "text-[#5C6556] hover:bg-white/75 hover:text-[#21281D]"
+                      ? "bg-gradient-to-r from-[#7896F6] to-[#5D7CE6] text-white shadow-[0_8px_20px_-6px_rgba(93,124,230,0.55)]"
+                      : "text-[#636E85] hover:bg-white/75 hover:text-[#1E2433]"
                   }`}
                 >
-                  <Icon className={`h-4 w-4 shrink-0 ${active ? "text-[#F2E5AC]" : ""}`} />
+                  <Icon className={`h-4 w-4 shrink-0 ${active ? "text-white" : ""}`} />
                   <span>{item.label}</span>
                 </Link>
               );
             })}
 
             {user.activeOrganization?.orgType === "SUPPLIER" && (
-              <div className="pt-3 mt-3 border-t border-[#D4A13E]/25 space-y-1">
-                <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#B8542D]">
+              <div className="pt-3 mt-3 border-t border-white/80 space-y-1">
+                <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#4967D6]">
                   Supplier Portal
                 </div>
                 {SUPPLIER_NAV_ITEMS.map((item) => {
@@ -236,10 +236,10 @@ export function EnterpriseShell({
                     <Link
                       key={item.href}
                       href={item.href}
-                      className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#B8542D]/25 ${
+                      className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#6685F0]/30 ${
                         active
-                          ? "bg-[#B8542D] text-[#FAF7F0] shadow-xs"
-                          : "text-[#5C6556] hover:bg-white/75 hover:text-[#21281D]"
+                          ? "bg-gradient-to-r from-[#7896F6] to-[#5D7CE6] text-white shadow-xs"
+                          : "text-[#636E85] hover:bg-white/75 hover:text-[#1E2433]"
                       }`}
                     >
                       <Icon className="h-4 w-4 shrink-0" />
@@ -251,16 +251,16 @@ export function EnterpriseShell({
             )}
 
             {(user.activeOrganization?.orgType === "FINANCE_PARTNER" || hasPermission("finance:read")) && (
-              <div className="pt-3 mt-3 border-t border-[#D4A13E]/25 space-y-1">
-                <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#3F5928]">
+              <div className="pt-3 mt-3 border-t border-white/80 space-y-1">
+                <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#4967D6]">
                   Finance Partner
                 </div>
                 <Link
                   href="/portal/finance"
                   className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-all ${
                     pathname === "/portal/finance"
-                      ? "bg-[#3F5928] text-[#FAF7F0]"
-                      : "text-[#5C6556] hover:bg-white/75 hover:text-[#21281D]"
+                      ? "bg-gradient-to-r from-[#7896F6] to-[#5D7CE6] text-white"
+                      : "text-[#636E85] hover:bg-white/75 hover:text-[#1E2433]"
                   }`}
                 >
                   <Landmark className="h-4 w-4 shrink-0" />
@@ -270,16 +270,16 @@ export function EnterpriseShell({
             )}
 
             {user.platformRoles?.some((r) => r === "SUPPLIER_REVIEWER" || r === "PLATFORM_SUPER_ADMIN" || r === "PLATFORM_ADMIN") && (
-              <div className="pt-3 mt-3 border-t border-[#D4A13E]/25 space-y-1">
-                <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#B8542D]">
+              <div className="pt-3 mt-3 border-t border-white/80 space-y-1">
+                <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#4967D6]">
                   Platform Admin
                 </div>
                 <Link
                   href="/admin/suppliers"
                   className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-all ${
                     pathname === "/admin/suppliers"
-                      ? "bg-[#FAE9DF] text-[#9C331A]"
-                      : "text-[#5C6556] hover:bg-white/75 hover:text-[#21281D]"
+                      ? "bg-[#EDF2FD] text-[#4967D6]"
+                      : "text-[#636E85] hover:bg-white/75 hover:text-[#1E2433]"
                   }`}
                 >
                   <ShieldAlert className="h-4 w-4 shrink-0" />
@@ -289,8 +289,8 @@ export function EnterpriseShell({
                   href="/admin/businesses"
                   className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-all ${
                     pathname === "/admin/businesses"
-                      ? "bg-[#FAE9DF] text-[#9C331A]"
-                      : "text-[#5C6556] hover:bg-white/75 hover:text-[#21281D]"
+                      ? "bg-[#EDF2FD] text-[#4967D6]"
+                      : "text-[#636E85] hover:bg-white/75 hover:text-[#1E2433]"
                   }`}
                 >
                   <Building2 className="h-4 w-4 shrink-0" />
@@ -302,7 +302,7 @@ export function EnterpriseShell({
             {!user.activeOrganization && (
               <Link
                 href="/app/onboarding"
-                className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium bg-[#E8F0E3] text-[#3F5928]"
+                className="flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium bg-[#EDF2FD] text-[#4967D6]"
               >
                 <Building2 className="h-4 w-4" />
                 <span>Organization Onboarding</span>
@@ -311,10 +311,10 @@ export function EnterpriseShell({
           </nav>
         </div>
 
-        <Card tone="ivory" className="p-3.5 space-y-3">
+        <Card tone="sky" className="p-3.5 space-y-3">
           <div className="min-w-0">
-            <p className="truncate text-sm font-semibold text-[#21281D]">{user.fullName}</p>
-            <p className="truncate text-xs text-[#5C6556]">{user.email}</p>
+            <p className="truncate text-sm font-semibold text-[#1E2433]">{user.fullName}</p>
+            <p className="truncate text-xs text-[#636E85]">{user.email}</p>
           </div>
           <Button
             variant="outline"

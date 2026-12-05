@@ -280,8 +280,8 @@ export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspacePro
 
   if (loading) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center bg-[#FAF7F0] p-6">
-        <div className="rounded-2xl tn-glass px-6 py-4 text-sm font-medium text-[#3F5928]">
+      <div className="flex h-screen flex-col items-center justify-center bg-[#EEF2FA] p-6">
+        <div className="rounded-2xl tn-glass px-6 py-4 text-sm font-medium text-[#5D7CE6]">
           Loading Tejas Nirman Parametric Design Studio...
         </div>
       </div>
@@ -290,13 +290,13 @@ export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspacePro
 
   if (loadError) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center bg-[#FAF7F0] p-6">
+      <div className="flex h-screen flex-col items-center justify-center bg-[#EEF2FA] p-6">
         <div className="max-w-md space-y-3 rounded-2xl tn-glass border-red-200 p-5 text-center">
           <p className="text-sm font-semibold text-red-700">{loadError}</p>
           <button
             type="button"
             onClick={() => void loadDesign()}
-            className="rounded-xl bg-[#3F5928] px-4 py-2 text-xs font-medium text-white"
+            className="rounded-xl bg-[#5D7CE6] px-4 py-2 text-xs font-medium text-white"
           >
             Retry
           </button>
@@ -306,7 +306,7 @@ export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspacePro
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-gradient-to-br from-[#F7F3E6] via-[#EDF2E7] to-[#FAF7F0] text-[#21281D]">
+    <div className="flex h-screen flex-col overflow-hidden bg-gradient-to-br from-[#F4F7FE] via-[#EDF2E7] to-[#EEF2FA] text-[#1E2433]">
       <StudioToolbar onSaveNow={() => void handleSaveNow()} canEdit={canEdit} />
 
       {lastError && (

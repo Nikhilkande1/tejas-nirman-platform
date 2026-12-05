@@ -89,28 +89,28 @@ export function FloorPlan2DView({ canEdit }: { canEdit: boolean }) {
             <button
               type="button"
               onClick={() => handleNudge(-model.gridSpacingMm, 0)}
-              className="rounded border px-1.5 py-0.5 hover:bg-[#EFF4FF]"
+              className="rounded border px-1.5 py-0.5 hover:bg-[#EDF2FD]"
             >
               Left
             </button>
             <button
               type="button"
               onClick={() => handleNudge(model.gridSpacingMm, 0)}
-              className="rounded border px-1.5 py-0.5 hover:bg-[#EFF4FF]"
+              className="rounded border px-1.5 py-0.5 hover:bg-[#EDF2FD]"
             >
               Right
             </button>
             <button
               type="button"
               onClick={() => handleNudge(0, -model.gridSpacingMm)}
-              className="rounded border px-1.5 py-0.5 hover:bg-[#EFF4FF]"
+              className="rounded border px-1.5 py-0.5 hover:bg-[#EDF2FD]"
             >
               Up
             </button>
             <button
               type="button"
               onClick={() => handleNudge(0, model.gridSpacingMm)}
-              className="rounded border px-1.5 py-0.5 hover:bg-[#EFF4FF]"
+              className="rounded border px-1.5 py-0.5 hover:bg-[#EDF2FD]"
             >
               Down
             </button>
@@ -160,7 +160,7 @@ export function FloorPlan2DView({ canEdit }: { canEdit: boolean }) {
             width={model.plotWidthMm}
             height={model.plotDepthMm}
             fill={model.gridVisible ? "url(#planGrid)" : "#F8FAFC"}
-            stroke="#5278D8"
+            stroke="#6685F0"
             strokeWidth={60}
           />
 
@@ -183,7 +183,7 @@ export function FloorPlan2DView({ canEdit }: { canEdit: boolean }) {
                   height={room.depthMm}
                   fill={isSel ? "#DBEAFE" : "#EEF2FF"}
                   fillOpacity={0.65}
-                  stroke={isSel ? "#3B5BDB" : "#94A3B8"}
+                  stroke={isSel ? "#4967D6" : "#94A3B8"}
                   strokeWidth={isSel ? 55 : 30}
                   strokeDasharray="140 80"
                 />
@@ -225,7 +225,7 @@ export function FloorPlan2DView({ canEdit }: { canEdit: boolean }) {
                   height={comp.dimensionsMm.depth}
                   fill="#F1F5F9"
                   fillOpacity={0.55}
-                  stroke={isSel ? "#5278D8" : "#94A3B8"}
+                  stroke={isSel ? "#6685F0" : "#94A3B8"}
                   strokeWidth={isSel ? 70 : 35}
                   onClick={(ev) => {
                     ev.stopPropagation();

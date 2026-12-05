@@ -106,7 +106,7 @@ export function TimelineMilestonesView({
       <Card className="p-5 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <Flag className="h-5 w-5 text-[#5278D8]" />
+            <Flag className="h-5 w-5 text-[#6685F0]" />
             <h3 className="font-display text-base font-semibold text-[#172033]">
               Program Milestones & Readiness
             </h3>
@@ -231,7 +231,7 @@ export function TimelineMilestonesView({
               </div>
               <div className="col-span-12 md:col-span-6 h-3 rounded-full bg-slate-100 overflow-hidden">
                 <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#5278D8] to-[#8668D5]"
+                  className="h-full rounded-full bg-gradient-to-r from-[#6685F0] to-[#8668D5]"
                   style={{ width: `${Math.max(p.completionPercent, 4)}%` }}
                 />
               </div>
@@ -252,9 +252,9 @@ export function TimelineMilestonesView({
                 <button
                   type="button"
                   onClick={() => onSelectTask(t.id)}
-                  className="font-medium text-[#172033] hover:text-[#5278D8] text-left"
+                  className="font-medium text-[#172033] hover:text-[#6685F0] text-left"
                 >
-                  <span className="font-mono text-[#5278D8] mr-2">{t.taskCode}</span>
+                  <span className="font-mono text-[#6685F0] mr-2">{t.taskCode}</span>
                   {t.title}
                 </button>
                 <div className="flex items-center gap-3 text-slate-500">
@@ -465,7 +465,7 @@ export function BlockersRisksView({
                   <button
                     type="button"
                     onClick={() => onSelectTask(b.taskId!)}
-                    className="font-mono text-xs text-[#5278D8] hover:underline"
+                    className="font-mono text-xs text-[#6685F0] hover:underline"
                   >
                     {b.taskCode}
                   </button>
@@ -768,7 +768,7 @@ export function QaTestingView({
 
       <Card className="p-5 space-y-3">
         <div className="flex items-center gap-2">
-          <FlaskConical className="h-5 w-5 text-[#5278D8]" />
+          <FlaskConical className="h-5 w-5 text-[#6685F0]" />
           <h3 className="font-display text-base font-semibold text-[#172033]">
             Test Suites & Coverage Matrix
           </h3>
@@ -883,7 +883,7 @@ export function ReleaseReadinessView({
 
       <Card className="p-5 space-y-3">
         <div className="flex items-center gap-2">
-          <Rocket className="h-5 w-5 text-[#5278D8]" />
+          <Rocket className="h-5 w-5 text-[#6685F0]" />
           <h3 className="font-display text-base font-semibold text-[#172033]">
             Production Release Sign-Off Gates
           </h3>
@@ -893,7 +893,7 @@ export function ReleaseReadinessView({
             <div key={gate.id} className="py-3.5 flex flex-wrap items-center justify-between gap-3">
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-semibold text-[#5278D8]">
+                  <span className="font-mono text-xs font-semibold text-[#6685F0]">
                     {gate.gateCode}
                   </span>
                   <span className="font-medium text-sm text-[#172033]">{gate.title}</span>
@@ -954,7 +954,7 @@ export function ActivityHistoryView({
   return (
     <Card className="p-5 space-y-4">
       <div className="flex items-center gap-2">
-        <Activity className="h-5 w-5 text-[#5278D8]" />
+        <Activity className="h-5 w-5 text-[#6685F0]" />
         <h3 className="font-display text-base font-semibold text-[#172033]">
           Implementation Audit & Activity History
         </h3>
@@ -1043,7 +1043,7 @@ export function ProjectSettingsView({
   return (
     <Card className="p-6 max-w-2xl space-y-4">
       <div className="flex items-center gap-2">
-        <Settings className="h-5 w-5 text-[#5278D8]" />
+        <Settings className="h-5 w-5 text-[#6685F0]" />
         <h3 className="font-display text-base font-semibold text-[#172033]">
           Program Control Settings ({dashboard.project.code})
         </h3>

@@ -184,19 +184,19 @@ export function HomePageClient() {
   }
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0]/40 text-[#21281D]">
+    <div className="min-h-screen bg-[#EEF2FA]/40 text-[#1E2433]">
       <MarketplaceHeader />
 
       <main>
         {/* 1. HERO SECTION */}
-        <section className="relative overflow-hidden border-b border-[#D4A13E]/25 bg-gradient-to-br from-[#FAF7F0] via-[#F7F3E6] to-[#E8F0E3]/65 pt-10 pb-16 lg:py-18">
+        <section className="relative overflow-hidden border-b border-[#7896F6]/25 bg-gradient-to-br from-[#EEF2FA] via-[#F4F7FE] to-[#EDF2FD]/65 pt-10 pb-16 lg:py-18">
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -top-24 -left-16 h-96 w-96 rounded-full bg-[#D4A13E]/18 blur-3xl"
+            className="pointer-events-none absolute -top-24 -left-16 h-96 w-96 rounded-full bg-[#7896F6]/18 blur-3xl"
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute -bottom-24 right-0 h-[28rem] w-[28rem] rounded-full bg-[#3F5928]/14 blur-3xl"
+            className="pointer-events-none absolute -bottom-24 right-0 h-[28rem] w-[28rem] rounded-full bg-[#5D7CE6]/14 blur-3xl"
           />
           <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 items-center">
             <motion.div
@@ -205,16 +205,16 @@ export function HomePageClient() {
               transition={{ duration: 0.4 }}
               className="lg:col-span-6 space-y-6"
             >
-              <div className="inline-flex items-center gap-2 rounded-full tn-glass-gold px-4 py-1.5 text-xs font-semibold text-[#3F5928]">
-                <Sparkles className="h-3.5 w-3.5 text-[#B8542D]" />
+              <div className="inline-flex items-center gap-2 rounded-full tn-glass-gold px-4 py-1.5 text-xs font-semibold text-[#5D7CE6]">
+                <Sparkles className="h-3.5 w-3.5 text-[#6685F0]" />
                 Build. Buy. Design. Finance. All in One Place.
               </div>
 
-              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-[#253719] leading-[1.06]">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.4rem] font-bold tracking-tight text-[#1E2433] leading-[1.06]">
                 Your Dream Home Starts Here.
               </h1>
 
-              <p className="max-w-xl text-base sm:text-lg text-[#5C6556] leading-relaxed">
+              <p className="max-w-xl text-base sm:text-lg text-[#636E85] leading-relaxed">
                 Discover homes, plan construction, connect with trusted professionals and explore
                 financing — all in one place.
               </p>
@@ -228,7 +228,7 @@ export function HomePageClient() {
                   <div>
                     <label
                       htmlFor="hero-location"
-                      className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C6556] mb-1"
+                      className="block text-[11px] font-semibold uppercase tracking-wider text-[#636E85] mb-1"
                     >
                       Location
                     </label>
@@ -236,7 +236,7 @@ export function HomePageClient() {
                       id="hero-location"
                       value={location}
                       onChange={(e) => setLocation(e.target.value)}
-                      className="w-full rounded-xl border border-white/80 bg-white/70 backdrop-blur-md px-3 py-2 text-xs font-medium text-[#21281D] focus:border-[#3F5928] focus:outline-none"
+                      className="w-full rounded-xl border border-white/80 bg-white/70 backdrop-blur-md px-3 py-2 text-xs font-medium text-[#1E2433] focus:border-[#5D7CE6] focus:outline-none"
                     >
                       <option value="Hyderabad">Hyderabad (Pilot)</option>
                       <option value="Gachibowli">Gachibowli, HYD</option>
@@ -252,7 +252,7 @@ export function HomePageClient() {
                   <div>
                     <label
                       htmlFor="hero-intent"
-                      className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C6556] mb-1"
+                      className="block text-[11px] font-semibold uppercase tracking-wider text-[#636E85] mb-1"
                     >
                       Requirement
                     </label>
@@ -260,7 +260,7 @@ export function HomePageClient() {
                       id="hero-intent"
                       value={intent}
                       onChange={(e) => setIntent(e.target.value)}
-                      className="w-full rounded-xl border border-white/80 bg-white/70 backdrop-blur-md px-3 py-2 text-xs font-medium text-[#21281D] focus:border-[#3F5928] focus:outline-none"
+                      className="w-full rounded-xl border border-white/80 bg-white/70 backdrop-blur-md px-3 py-2 text-xs font-medium text-[#1E2433] focus:border-[#5D7CE6] focus:outline-none"
                     >
                       <option value="explore-homes">Home Designs &amp; Styles</option>
                       <option value="properties">Buy / Rent Properties</option>
@@ -273,7 +273,7 @@ export function HomePageClient() {
                   <div>
                     <label
                       htmlFor="hero-budget"
-                      className="block text-[11px] font-semibold uppercase tracking-wider text-[#5C6556] mb-1"
+                      className="block text-[11px] font-semibold uppercase tracking-wider text-[#636E85] mb-1"
                     >
                       Budget Range
                     </label>
@@ -281,7 +281,7 @@ export function HomePageClient() {
                       id="hero-budget"
                       value={budget}
                       onChange={(e) => setBudget(e.target.value)}
-                      className="w-full rounded-xl border border-white/80 bg-white/70 backdrop-blur-md px-3 py-2 text-xs font-medium text-[#21281D] focus:border-[#3F5928] focus:outline-none"
+                      className="w-full rounded-xl border border-white/80 bg-white/70 backdrop-blur-md px-3 py-2 text-xs font-medium text-[#1E2433] focus:border-[#5D7CE6] focus:outline-none"
                     >
                       <option value="under-75l">Under ₹75 Lakhs</option>
                       <option value="1.5cr">₹75L – ₹1.5 Cr</option>
@@ -294,21 +294,21 @@ export function HomePageClient() {
                 <div className="flex flex-wrap items-center gap-2.5 pt-1">
                   <button
                     type="submit"
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3F5928] to-[#2B401B] px-5 py-2.5 text-sm font-semibold text-[#FAF7F0] shadow-sm transition hover:from-[#334A20] hover:to-[#223414]"
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#5D7CE6] to-[#4B6BD8] px-5 py-2.5 text-sm font-semibold text-[#EEF2FA] shadow-sm transition hover:from-[#6786EA] hover:to-[#4B6BD8]"
                   >
-                    <Search className="h-4 w-4 text-[#F2E5AC]" />
+                    <Search className="h-4 w-4 text-[#DCE5FF]" />
                     Explore Homes
                   </button>
                   <Link
                     href="/build-your-home"
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#B8542D] to-[#9E4320] px-5 py-2.5 text-sm font-semibold text-[#FAF7F0] shadow-sm transition hover:from-[#A34723] hover:to-[#8A3717]"
+                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#6685F0] to-[#4F6EE0] px-5 py-2.5 text-sm font-semibold text-[#EEF2FA] shadow-sm transition hover:from-[#5A78EA] hover:to-[#4260D0]"
                   >
-                    <Box className="h-4 w-4 text-[#F2E5AC]" />
+                    <Box className="h-4 w-4 text-[#DCE5FF]" />
                     Build Your Home
                   </Link>
                   <Link
                     href="/home-loans"
-                    className="ml-auto text-xs font-semibold text-[#3F5928] hover:text-[#B8542D] inline-flex items-center gap-1 transition"
+                    className="ml-auto text-xs font-semibold text-[#5D7CE6] hover:text-[#6685F0] inline-flex items-center gap-1 transition"
                   >
                     Estimate Home Loan EMI <ArrowRight className="h-3.5 w-3.5" />
                   </Link>
@@ -334,40 +334,53 @@ export function HomePageClient() {
                     caption="Tejas Nirman Residence Showcase · Hyderabad Series"
                   />
 
-                  {/* Floating Glassmorphism HUD Callout Pills (inspired by reference 3D Studio UI) */}
-                  <div className="hidden sm:flex flex-col gap-2 absolute top-3 right-3 rounded-2xl tn-glass px-3.5 py-2.5 text-[11px] max-w-[190px]">
-                    <div className="font-semibold text-[#3F5928] flex items-center justify-between gap-2">
+                  {/* Floating Glassmorphism HUD Callout Pills & Leader Pins matching reference Spatial Studio */}
+                  <div className="hidden sm:flex flex-col gap-2 absolute top-3 right-3 rounded-2xl tn-glass px-3.5 py-2.5 text-[11px] max-w-[195px]">
+                    <div className="font-semibold text-[#1E2433] flex items-center justify-between gap-2">
                       <span>Project Summary</span>
-                      <span className="h-2 w-2 rounded-full bg-[#B8542D]" />
+                      <span className="h-2 w-2 rounded-full bg-[#6685F0]" />
                     </div>
-                    <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[#21281D]">
-                      <span className="text-[#5C6556]">Area</span>
+                    <div className="grid grid-cols-2 gap-x-3 gap-y-1 text-[#1E2433]">
+                      <span className="text-[#636E85]">Area</span>
                       <span className="font-semibold text-right">2,400 sq ft</span>
-                      <span className="text-[#5C6556]">Floors</span>
+                      <span className="text-[#636E85]">Floors</span>
                       <span className="font-semibold text-right">G + 1</span>
-                      <span className="text-[#5C6556]">Est.</span>
-                      <span className="font-semibold text-[#B8542D] text-right">₹68L+</span>
+                      <span className="text-[#636E85]">Est.</span>
+                      <span className="font-semibold text-[#5D7CE6] text-right">₹68L+</span>
                     </div>
                   </div>
 
-                  <div className="hidden sm:inline-flex items-center gap-1.5 absolute top-3 left-3 rounded-full tn-glass px-3 py-1 text-[11px] font-semibold text-[#253719]">
-                    <span className="h-2 w-2 rounded-full bg-[#3F5928]" />
-                    Courtyard Villa · Interactive 3D Ready
+                  <div className="hidden sm:inline-flex items-center gap-2 absolute top-3 left-3 rounded-full tn-glass px-3 py-1.5 text-[11px] font-semibold text-[#1E2433]">
+                    <span className="h-2 w-2 rounded-full bg-[#6685F0]" />
+                    Courtyard Villa · 3D Spatial Ready
+                  </div>
+
+                  <div className="hidden md:inline-flex items-center gap-1.5 absolute left-3 top-1/2 -translate-y-1/2 rounded-full tn-glass px-3 py-1 text-[11px] font-medium text-[#1E2433]">
+                    <span className="font-semibold text-[#5D7CE6]">Kitchen</span>
+                    <span className="text-[#8A94AA]">|</span>
+                    <span>40 m²</span>
+                  </div>
+
+                  <div className="hidden md:inline-flex items-center gap-1.5 absolute right-3 bottom-14 rounded-full tn-glass px-3 py-1 text-[11px] font-medium text-[#1E2433]">
+                    <span className="font-semibold text-[#5D7CE6]">Living</span>
+                    <span className="text-[#8A94AA]">|</span>
+                    <span>52 m²</span>
                   </div>
                 </div>
 
+                {/* Floating Bottom Frosted Dock Strip */}
                 <div className="grid grid-cols-3 gap-2.5 pt-3 text-center">
-                  <div className="rounded-2xl tn-glass-soft px-3 py-2.5">
-                    <div className="font-display text-sm font-bold text-[#3F5928]">20 Styles</div>
-                    <div className="text-[11px] text-[#5C6556]">Architectural Catalog</div>
+                  <div className="rounded-2xl tn-glass-dock px-3 py-2.5">
+                    <div className="font-display text-sm font-bold text-[#5D7CE6]">20 Styles</div>
+                    <div className="text-[11px] text-[#636E85]">Architectural Catalog</div>
                   </div>
-                  <div className="rounded-2xl tn-glass-soft px-3 py-2.5">
-                    <div className="font-display text-sm font-bold text-[#B8542D]">Parametric 3D</div>
-                    <div className="text-[11px] text-[#5C6556]">Live BOQ Takeoff</div>
+                  <div className="rounded-2xl tn-glass-dock px-3 py-2.5">
+                    <div className="font-display text-sm font-bold text-[#1E2433]">Parametric 3D</div>
+                    <div className="text-[11px] text-[#636E85]">Live BOQ Takeoff</div>
                   </div>
-                  <div className="rounded-2xl tn-glass-soft px-3 py-2.5">
-                    <div className="font-display text-sm font-bold text-[#253719]">B2B + B2C</div>
-                    <div className="text-[11px] text-[#5C6556]">Verified Network</div>
+                  <div className="rounded-2xl tn-glass-dock px-3 py-2.5">
+                    <div className="font-display text-sm font-bold text-[#5D7CE6]">B2B + B2C</div>
+                    <div className="text-[11px] text-[#636E85]">Verified Network</div>
                   </div>
                 </div>
               </div>
@@ -379,16 +392,16 @@ export function HomePageClient() {
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 space-y-8">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-1.5">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#B8542D]">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#6685F0]">
                 Explore Home Designs
               </span>
-              <h2 className="font-display text-3xl font-bold text-[#253719]">
+              <h2 className="font-display text-3xl font-bold text-[#1E2433]">
                 Find a home that matches your lifestyle.
               </h2>
             </div>
             <Link
               href="/explore-homes"
-              className="inline-flex items-center gap-1.5 rounded-xl tn-glass-soft px-4 py-2 text-xs font-semibold text-[#3F5928] hover:border-[#D4A13E]"
+              className="inline-flex items-center gap-1.5 rounded-xl tn-glass-soft px-4 py-2 text-xs font-semibold text-[#5D7CE6] hover:border-[#7896F6]"
             >
               Browse All 20 Home Styles <ArrowRight className="h-3.5 w-3.5" />
             </Link>
@@ -399,7 +412,7 @@ export function HomePageClient() {
               <Link
                 key={style.slug}
                 href={`/explore-homes?style=${style.slug}`}
-                className="group rounded-3xl overflow-hidden tn-glass-soft transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:border-[#D4A13E]/65"
+                className="group rounded-3xl overflow-hidden tn-glass-soft transition duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:border-[#7896F6]/65"
               >
                 <div className="overflow-hidden">
                   <SmartImage
@@ -411,17 +424,17 @@ export function HomePageClient() {
                 </div>
                 <div className="p-5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#B8542D]">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#6685F0]">
                       Indicative Build {style.range}
                     </span>
-                    <span className="rounded-full tn-glass-gold px-2.5 py-0.5 text-[10px] font-semibold text-[#3F5928]">
+                    <span className="rounded-full tn-glass-gold px-2.5 py-0.5 text-[10px] font-semibold text-[#5D7CE6]">
                       DEMO CONCEPT
                     </span>
                   </div>
-                  <h3 className="font-display text-lg font-bold text-[#253719] group-hover:text-[#3F5928]">
+                  <h3 className="font-display text-lg font-bold text-[#1E2433] group-hover:text-[#5D7CE6]">
                     {style.name}
                   </h3>
-                  <p className="text-xs text-[#5C6556]">{style.specs}</p>
+                  <p className="text-xs text-[#636E85]">{style.specs}</p>
                 </div>
               </Link>
             ))}
@@ -429,20 +442,20 @@ export function HomePageClient() {
         </section>
 
         {/* 3. EXPLORE PROPERTIES */}
-        <section className="border-y border-[#D4A13E]/25 bg-white/45 backdrop-blur-sm py-16">
+        <section className="border-y border-[#7896F6]/25 bg-white/45 backdrop-blur-sm py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div className="space-y-1.5">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#B8542D]">
+                <span className="text-xs font-semibold uppercase tracking-widest text-[#6685F0]">
                   Hyderabad &amp; Metro Real Estate
                 </span>
-                <h2 className="font-display text-3xl font-bold text-[#253719]">
+                <h2 className="font-display text-3xl font-bold text-[#1E2433]">
                   Explore Properties for Sale &amp; Rent
                 </h2>
               </div>
               <Link
                 href="/properties"
-                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#3F5928] to-[#2B401B] px-4 py-2 text-xs font-semibold text-white hover:from-[#334A20] hover:to-[#223414] shadow-xs"
+                className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#5D7CE6] to-[#4B6BD8] px-4 py-2 text-xs font-semibold text-white hover:from-[#6786EA] hover:to-[#4B6BD8] shadow-xs"
               >
                 View All Properties <ArrowRight className="h-3.5 w-3.5" />
               </Link>
@@ -457,27 +470,27 @@ export function HomePageClient() {
                   <SmartImage src={prop.image} alt={prop.title} aspectClass="aspect-[16/10]" />
                   <div className="p-5 space-y-3">
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-semibold text-[#3F5928]">{prop.type}</span>
-                      <span className="rounded-full tn-glass-gold px-2.5 py-0.5 font-semibold text-[#253719]">
+                      <span className="font-semibold text-[#5D7CE6]">{prop.type}</span>
+                      <span className="rounded-full tn-glass-gold px-2.5 py-0.5 font-semibold text-[#1E2433]">
                         {prop.badge}
                       </span>
                     </div>
                     <div>
-                      <h3 className="font-display text-lg font-bold text-[#253719]">
+                      <h3 className="font-display text-lg font-bold text-[#1E2433]">
                         {prop.title}
                       </h3>
-                      <p className="text-xs text-[#5C6556] flex items-center gap-1 mt-1">
-                        <MapPin className="h-3.5 w-3.5 text-[#B8542D]" />
+                      <p className="text-xs text-[#636E85] flex items-center gap-1 mt-1">
+                        <MapPin className="h-3.5 w-3.5 text-[#6685F0]" />
                         {prop.location} · {prop.area}
                       </p>
                     </div>
-                    <div className="flex items-center justify-between pt-2 border-t border-[#D4A13E]/25">
-                      <span className="font-display text-xl font-bold text-[#3F5928]">
+                    <div className="flex items-center justify-between pt-2 border-t border-[#7896F6]/25">
+                      <span className="font-display text-xl font-bold text-[#5D7CE6]">
                         {prop.price}
                       </span>
                       <Link
                         href="/properties"
-                        className="text-xs font-semibold text-[#B8542D] hover:underline"
+                        className="text-xs font-semibold text-[#6685F0] hover:underline"
                       >
                         Enquire Details →
                       </Link>
@@ -491,21 +504,21 @@ export function HomePageClient() {
 
         {/* 4. BUILD YOUR DREAM HOME (3D STUDIO BRIDGE) + 5. CONSTRUCTION COST ESTIMATOR */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-12 gap-8 items-stretch">
-          <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-[#253719] via-[#2F461E] to-[#1D2B13] text-[#FAF7F0] p-8 flex flex-col justify-between gap-6 border border-[#D4A13E]/30 shadow-lg">
+          <div className="lg:col-span-7 rounded-3xl bg-gradient-to-br from-[#1E2433] via-[#222E4D] to-[#131A2D] text-[#EEF2FA] p-8 flex flex-col justify-between gap-6 border border-[#7896F6]/30 shadow-lg">
             <div className="space-y-4">
-              <span className="inline-flex items-center gap-1.5 rounded-full tn-glass-dark px-3.5 py-1 text-xs font-semibold text-[#F2E5AC]">
-                <Box className="h-3.5 w-3.5 text-[#D4A13E]" /> Parametric 3D Design Studio
+              <span className="inline-flex items-center gap-1.5 rounded-full tn-glass-dark px-3.5 py-1 text-xs font-semibold text-[#DCE5FF]">
+                <Box className="h-3.5 w-3.5 text-[#7896F6]" /> Parametric 3D Design Studio
               </span>
               <h2 className="font-display text-3xl font-bold">
                 Build Your Dream Home in Interactive 3D
               </h2>
-              <p className="text-sm sm:text-base text-[#EDE6D6]/88 leading-relaxed max-w-xl">
+              <p className="text-sm sm:text-base text-[#E3EAF8]/88 leading-relaxed max-w-xl">
                 From your first floor plan to the final finishing touch, bring your dream home to
                 life. Configure plot dimensions, structural walls, rooms, openings, and generate an
                 indicative BOQ connected directly to supplier RFQs.
               </p>
             </div>
-            <div className="relative rounded-2xl overflow-hidden border border-[#F2E5AC]/20">
+            <div className="relative rounded-2xl overflow-hidden border border-[#DCE5FF]/20">
               <SmartImage
                 src={MEDIA_MANIFEST.rccSteelConstruction.src}
                 alt={MEDIA_MANIFEST.rccSteelConstruction.alt}
@@ -515,7 +528,7 @@ export function HomePageClient() {
             <div className="flex flex-wrap items-center gap-3">
               <Link
                 href="/build-your-home"
-                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4A13E] to-[#C28D2D] px-5 py-3 text-sm font-semibold text-[#1D2B13] hover:brightness-105 transition shadow-sm"
+                className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7896F6] to-[#5D7CE6] px-5 py-3 text-sm font-semibold text-white hover:brightness-105 transition shadow-[0_10px_24px_-6px_rgba(93,124,230,0.55)]"
               >
                 Start Designing Your Home <ArrowRight className="h-4 w-4" />
               </Link>
@@ -531,22 +544,22 @@ export function HomePageClient() {
           {/* Construction Cost Estimator */}
           <div className="lg:col-span-5 rounded-3xl tn-glass p-8 flex flex-col justify-between gap-5">
             <div className="space-y-2">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#B8542D]">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#6685F0]">
                 <Calculator className="h-4 w-4" /> Indicative Estimate Tool
               </div>
-              <h3 className="font-display text-2xl font-bold text-[#253719]">
+              <h3 className="font-display text-2xl font-bold text-[#1E2433]">
                 Construction Cost Estimator
               </h3>
-              <p className="text-xs text-[#5C6556]">
+              <p className="text-xs text-[#636E85]">
                 Estimate structural, finishing, and MEP budgets for Hyderabad residential builds.
               </p>
             </div>
 
             <div className="space-y-4">
               <div>
-                <div className="flex justify-between text-xs font-semibold text-[#21281D] mb-1.5">
+                <div className="flex justify-between text-xs font-semibold text-[#1E2433] mb-1.5">
                   <label htmlFor="est-sqft-range">Built-Up Area (sq ft)</label>
-                  <span className="text-[#3F5928]">{estSqft.toLocaleString("en-IN")} sq ft</span>
+                  <span className="text-[#5D7CE6]">{estSqft.toLocaleString("en-IN")} sq ft</span>
                 </div>
                 <input
                   id="est-sqft-range"
@@ -556,12 +569,12 @@ export function HomePageClient() {
                   step={100}
                   value={estSqft}
                   onChange={(e) => setEstSqft(Number(e.target.value))}
-                  className="w-full accent-[#3F5928]"
+                  className="w-full accent-[#5D7CE6]"
                 />
               </div>
 
               <div>
-                <span className="block text-xs font-semibold text-[#21281D] mb-1.5">
+                <span className="block text-xs font-semibold text-[#1E2433] mb-1.5">
                   Specification Package
                 </span>
                 <div className="grid grid-cols-3 gap-2">
@@ -572,8 +585,8 @@ export function HomePageClient() {
                       onClick={() => setEstTier(tier)}
                       className={`rounded-xl py-2 text-xs font-semibold border transition ${
                         estTier === tier
-                          ? "bg-[#3F5928] border-[#3F5928] text-[#FAF7F0] shadow-xs"
-                          : "bg-white/65 border-white/80 text-[#21281D] hover:border-[#D4A13E]"
+                          ? "bg-[#5D7CE6] border-[#5D7CE6] text-[#EEF2FA] shadow-xs"
+                          : "bg-white/65 border-white/80 text-[#1E2433] hover:border-[#7896F6]"
                       }`}
                     >
                       {tier}
@@ -584,42 +597,42 @@ export function HomePageClient() {
 
               <div className="rounded-2xl tn-glass-gold p-4 space-y-2">
                 <div className="flex items-baseline justify-between">
-                  <span className="text-xs text-[#5C6556]">
+                  <span className="text-xs text-[#636E85]">
                     Indicative Total (@ ₹{costBreakdown.ratePerSqft.toLocaleString("en-IN")}/sq ft)
                   </span>
-                  <span className="font-display text-2xl font-bold text-[#253719]">
+                  <span className="font-display text-2xl font-bold text-[#1E2433]">
                     ₹{(costBreakdown.total / 100000).toFixed(2)} Lakhs
                   </span>
                 </div>
-                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#D4A13E]/30 text-[11px]">
+                <div className="grid grid-cols-3 gap-2 pt-2 border-t border-[#7896F6]/30 text-[11px]">
                   <div>
-                    <div className="text-[#5C6556]">Structure</div>
-                    <div className="font-semibold text-[#21281D]">
+                    <div className="text-[#636E85]">Structure</div>
+                    <div className="font-semibold text-[#1E2433]">
                       ₹{(costBreakdown.structure / 100000).toFixed(1)}L
                     </div>
                   </div>
                   <div>
-                    <div className="text-[#5C6556]">Finishes</div>
-                    <div className="font-semibold text-[#21281D]">
+                    <div className="text-[#636E85]">Finishes</div>
+                    <div className="font-semibold text-[#1E2433]">
                       ₹{(costBreakdown.finishes / 100000).toFixed(1)}L
                     </div>
                   </div>
                   <div>
-                    <div className="text-[#5C6556]">MEP &amp; Solar</div>
-                    <div className="font-semibold text-[#21281D]">
+                    <div className="text-[#636E85]">MEP &amp; Solar</div>
+                    <div className="font-semibold text-[#1E2433]">
                       ₹{(costBreakdown.mep / 100000).toFixed(1)}L
                     </div>
                   </div>
                 </div>
               </div>
-              <p className="text-[11px] text-[#5C6556]">
+              <p className="text-[11px] text-[#636E85]">
                 Indicative planning estimate only — not an engineering quotation or certified structural BOQ.
               </p>
             </div>
 
             <Link
               href="/build-your-home"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3F5928] to-[#2B401B] px-4 py-2.5 text-sm font-semibold text-white hover:from-[#334A20] hover:to-[#223414] shadow-xs"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#5D7CE6] to-[#4B6BD8] px-4 py-2.5 text-sm font-semibold text-white hover:from-[#6786EA] hover:to-[#4B6BD8] shadow-xs"
             >
               Generate 3D Model &amp; Custom BOQ <ArrowRight className="h-4 w-4" />
             </Link>
@@ -627,22 +640,22 @@ export function HomePageClient() {
         </section>
 
         {/* 6. TRUSTED BUILDERS & ARCHITECTS + 7. MATERIALS MARKETPLACE */}
-        <section className="border-y border-[#D4A13E]/25 bg-white/45 backdrop-blur-sm py-16">
+        <section className="border-y border-[#7896F6]/25 bg-white/45 backdrop-blur-sm py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-14">
             {/* Trusted Construction Network */}
             <div className="space-y-6">
               <div className="flex flex-wrap items-end justify-between gap-4">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-widest text-[#B8542D]">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-[#6685F0]">
                     Trusted Construction Network
                   </span>
-                  <h2 className="font-display text-3xl font-bold text-[#253719]">
+                  <h2 className="font-display text-3xl font-bold text-[#1E2433]">
                     Connect with builders, architects, suppliers and experts who help turn plans into reality.
                   </h2>
                 </div>
                 <Link
                   href="/business-network"
-                  className="text-xs font-semibold text-[#3F5928] hover:underline"
+                  className="text-xs font-semibold text-[#5D7CE6] hover:underline"
                 >
                   Explore Full Network →
                 </Link>
@@ -654,16 +667,16 @@ export function HomePageClient() {
                     className="rounded-3xl tn-glass-soft p-5 space-y-3"
                   >
                     <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-semibold text-[#3F5928]">{pro.category}</span>
-                      <span className="rounded-full tn-glass-gold px-2.5 py-0.5 font-medium text-[#253719]">
+                      <span className="font-semibold text-[#5D7CE6]">{pro.category}</span>
+                      <span className="rounded-full tn-glass-gold px-2.5 py-0.5 font-medium text-[#1E2433]">
                         {pro.badge}
                       </span>
                     </div>
-                    <h3 className="font-display text-lg font-bold text-[#253719]">{pro.name}</h3>
-                    <p className="text-xs text-[#5C6556]">{pro.specialty}</p>
-                    <div className="pt-2 border-t border-[#D4A13E]/25 flex items-center justify-between text-xs text-[#5C6556]">
+                    <h3 className="font-display text-lg font-bold text-[#1E2433]">{pro.name}</h3>
+                    <p className="text-xs text-[#636E85]">{pro.specialty}</p>
+                    <div className="pt-2 border-t border-[#7896F6]/25 flex items-center justify-between text-xs text-[#636E85]">
                       <span>{pro.city}</span>
-                      <Link href="/business-network" className="font-semibold text-[#B8542D]">
+                      <Link href="/business-network" className="font-semibold text-[#6685F0]">
                         View Profile
                       </Link>
                     </div>
@@ -684,13 +697,13 @@ export function HomePageClient() {
               </div>
               <div className="lg:col-span-7 space-y-5">
                 <div>
-                  <span className="text-xs font-semibold uppercase tracking-widest text-[#B8542D]">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-[#6685F0]">
                     B2B &amp; Direct Bulk Supply
                   </span>
-                  <h2 className="font-display text-3xl font-bold text-[#253719]">
+                  <h2 className="font-display text-3xl font-bold text-[#1E2433]">
                     Construction Materials Marketplace
                   </h2>
-                  <p className="text-sm text-[#5C6556] mt-1">
+                  <p className="text-sm text-[#636E85] mt-1">
                     Compare verified material specifications, indicative unit rates, and submit bulk RFQs.
                   </p>
                 </div>
@@ -701,11 +714,11 @@ export function HomePageClient() {
                       <Link
                         key={mat.name}
                         href="/materials"
-                        className="rounded-2xl tn-glass-soft p-3.5 hover:border-[#D4A13E] transition"
+                        className="rounded-2xl tn-glass-soft p-3.5 hover:border-[#7896F6] transition"
                       >
-                        <Icon className="h-4 w-4 text-[#B8542D] mb-1.5" />
-                        <div className="text-xs font-bold text-[#253719]">{mat.name}</div>
-                        <div className="text-[11px] text-[#5C6556] mt-0.5">
+                        <Icon className="h-4 w-4 text-[#6685F0] mb-1.5" />
+                        <div className="text-xs font-bold text-[#1E2433]">{mat.name}</div>
+                        <div className="text-[11px] text-[#636E85] mt-0.5">
                           {mat.indicative} / {mat.unit}
                         </div>
                       </Link>
@@ -714,7 +727,7 @@ export function HomePageClient() {
                 </div>
                 <Link
                   href="/materials"
-                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3F5928] to-[#2B401B] px-4 py-2.5 text-xs font-semibold text-white hover:from-[#334A20] hover:to-[#223414] shadow-xs"
+                  className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#5D7CE6] to-[#4B6BD8] px-4 py-2.5 text-xs font-semibold text-white hover:from-[#6786EA] hover:to-[#4B6BD8] shadow-xs"
                 >
                   Open Materials Marketplace <ArrowRight className="h-3.5 w-3.5" />
                 </Link>
@@ -727,38 +740,38 @@ export function HomePageClient() {
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-8">
           <div className="rounded-3xl tn-glass p-8 space-y-5">
             <div className="flex items-center justify-between">
-              <span className="inline-flex items-center gap-1.5 rounded-full tn-glass-gold px-3 py-1 text-xs font-semibold text-[#3F5928]">
-                <Landmark className="h-3.5 w-3.5 text-[#B8542D]" /> Home Loan Support
+              <span className="inline-flex items-center gap-1.5 rounded-full tn-glass-gold px-3 py-1 text-xs font-semibold text-[#5D7CE6]">
+                <Landmark className="h-3.5 w-3.5 text-[#6685F0]" /> Home Loan Support
               </span>
-              <span className="text-[11px] font-medium text-[#5C6556]">
+              <span className="text-[11px] font-medium text-[#636E85]">
                 Tejas Nirman is a facilitator, not a bank
               </span>
             </div>
-            <h2 className="font-display text-2xl font-bold text-[#253719]">
+            <h2 className="font-display text-2xl font-bold text-[#1E2433]">
               Explore financing options and connect with finance partners for your home journey.
             </h2>
-            <p className="text-sm text-[#5C6556] leading-relaxed">
+            <p className="text-sm text-[#636E85] leading-relaxed">
               Use our reducing-balance EMI calculator, estimate home purchase or plot-plus-construction
               affordability, and submit a consent-based finance enquiry routed securely to authorized
               lending partners.
             </p>
             <div className="grid grid-cols-3 gap-2.5 text-xs">
               <div className="rounded-2xl tn-glass-soft p-3">
-                <Banknote className="h-4 w-4 text-[#3F5928] mb-1" />
-                <div className="font-semibold text-[#253719]">Construction Loans</div>
+                <Banknote className="h-4 w-4 text-[#5D7CE6] mb-1" />
+                <div className="font-semibold text-[#1E2433]">Construction Loans</div>
               </div>
               <div className="rounded-2xl tn-glass-soft p-3">
-                <Home className="h-4 w-4 text-[#B8542D] mb-1" />
-                <div className="font-semibold text-[#253719]">Plot + Build Finance</div>
+                <Home className="h-4 w-4 text-[#6685F0] mb-1" />
+                <div className="font-semibold text-[#1E2433]">Plot + Build Finance</div>
               </div>
               <div className="rounded-2xl tn-glass-soft p-3">
-                <ShieldCheck className="h-4 w-4 text-[#3F5928] mb-1" />
-                <div className="font-semibold text-[#253719]">Consent Protected</div>
+                <ShieldCheck className="h-4 w-4 text-[#5D7CE6] mb-1" />
+                <div className="font-semibold text-[#1E2433]">Consent Protected</div>
               </div>
             </div>
             <Link
               href="/home-loans"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#3F5928] to-[#2B401B] px-5 py-2.5 text-sm font-semibold text-white hover:from-[#334A20] hover:to-[#223414] shadow-xs"
+              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#5D7CE6] to-[#4B6BD8] px-5 py-2.5 text-sm font-semibold text-white hover:from-[#6786EA] hover:to-[#4B6BD8] shadow-xs"
             >
               Open EMI Calculator &amp; Loan Support <ArrowRight className="h-4 w-4" />
             </Link>
@@ -771,19 +784,19 @@ export function HomePageClient() {
               aspectClass="aspect-[16/9]"
             />
             <div className="p-7 space-y-3">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#B8542D]">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#6685F0]">
                 Turnkey Execution &amp; Upgrades
               </span>
-              <h3 className="font-display text-2xl font-bold text-[#253719]">
+              <h3 className="font-display text-2xl font-bold text-[#1E2433]">
                 Renovation, Interiors &amp; Solar Rooftops
               </h3>
-              <p className="text-sm text-[#5C6556]">
+              <p className="text-sm text-[#636E85]">
                 Modular kitchens, structural remodeling, waterproofing, landscaping, and rooftop solar
                 installations by vetted specialists.
               </p>
               <Link
                 href="/construction-services"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#3F5928] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5D7CE6] hover:underline"
               >
                 Browse Construction Services <ArrowRight className="h-4 w-4" />
               </Link>
@@ -792,17 +805,17 @@ export function HomePageClient() {
         </section>
 
         {/* 10. VERIFIED BUSINESS NETWORK + 11. TESTIMONIALS */}
-        <section className="border-y border-[#D4A13E]/30 bg-gradient-to-br from-[#253719] via-[#1F2F15] to-[#1A2711] text-[#FAF7F0] py-16">
+        <section className="border-y border-[#7896F6]/30 bg-gradient-to-br from-[#1E2433] via-[#1A233A] to-[#111829] text-[#EEF2FA] py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
             <div className="grid lg:grid-cols-12 gap-8 items-center">
               <div className="lg:col-span-7 space-y-4">
-                <span className="text-xs font-semibold uppercase tracking-widest text-[#D4A13E]">
+                <span className="text-xs font-semibold uppercase tracking-widest text-[#7896F6]">
                   Business Network
                 </span>
                 <h2 className="font-display text-3xl sm:text-4xl font-bold">
                   Grow your construction business with a connected network of buyers, builders, suppliers and professionals.
                 </h2>
-                <p className="text-sm sm:text-base text-[#EDE6D6]/85 max-w-2xl">
+                <p className="text-sm sm:text-base text-[#E3EAF8]/85 max-w-2xl">
                   Dedicated B2B portals for builders, manually approved suppliers, architects, and
                   regulated finance partners—complete with RFQs, quotes, purchase orders, deliveries,
                   and consent-gated loan lead management.
@@ -810,7 +823,7 @@ export function HomePageClient() {
                 <div className="flex flex-wrap gap-3 pt-2">
                   <Link
                     href="/business-network#register-business"
-                    className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#D4A13E] to-[#C28D2D] px-5 py-3 text-sm font-semibold text-[#1D2B13] hover:brightness-105 shadow-sm"
+                    className="inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-[#7896F6] to-[#5D7CE6] px-5 py-3 text-sm font-semibold text-white hover:brightness-105 shadow-[0_10px_24px_-6px_rgba(93,124,230,0.55)]"
                   >
                     <HardHat className="h-4 w-4" />
                     Register Your Business
@@ -823,7 +836,7 @@ export function HomePageClient() {
                   </Link>
                 </div>
               </div>
-              <div className="lg:col-span-5 rounded-3xl overflow-hidden border border-[#F2E5AC]/20">
+              <div className="lg:col-span-5 rounded-3xl overflow-hidden border border-[#DCE5FF]/20">
                 <SmartImage
                   src={MEDIA_MANIFEST.courtyardPoolSolar.src}
                   alt={MEDIA_MANIFEST.courtyardPoolSolar.alt}
@@ -855,11 +868,11 @@ export function HomePageClient() {
                 }
               ].map((t) => (
                 <div key={t.author} className="rounded-2xl tn-glass-dark p-5 space-y-3">
-                  <Quote className="h-5 w-5 text-[#D4A13E]" />
-                  <p className="text-xs sm:text-sm text-[#EDE6D6]/90 leading-relaxed">{t.quote}</p>
+                  <Quote className="h-5 w-5 text-[#7896F6]" />
+                  <p className="text-xs sm:text-sm text-[#E3EAF8]/90 leading-relaxed">{t.quote}</p>
                   <div className="text-xs font-semibold text-white">{t.author}</div>
-                  <div className="text-[11px] text-[#EDE6D6]/70 flex items-center gap-1">
-                    <BadgeCheck className="h-3.5 w-3.5 text-[#D4A13E]" /> {t.city}
+                  <div className="text-[11px] text-[#E3EAF8]/70 flex items-center gap-1">
+                    <BadgeCheck className="h-3.5 w-3.5 text-[#7896F6]" /> {t.city}
                   </div>
                 </div>
               ))}
@@ -869,21 +882,21 @@ export function HomePageClient() {
 
         {/* 12. PARTNER REGISTRATION & REQUIREMENTS ENQUIRY DESK */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 space-y-6">
-          <div className="rounded-3xl tn-glass p-6 flex flex-wrap items-center justify-between gap-4 border border-[#D4A13E]/35">
+          <div className="rounded-3xl tn-glass p-6 flex flex-wrap items-center justify-between gap-4 border border-[#7896F6]/35">
             <div className="flex items-center gap-3">
-              <Building2 className="h-6 w-6 text-[#3F5928]" />
+              <Building2 className="h-6 w-6 text-[#5D7CE6]" />
               <div>
-                <h3 className="font-display text-lg font-bold text-[#253719]">
+                <h3 className="font-display text-lg font-bold text-[#1E2433]">
                   Ready to join the Tejas Nirman Partner Network?
                 </h3>
-                <p className="text-xs text-[#5C6556]">
+                <p className="text-xs text-[#636E85]">
                   Submit company credentials, GSTIN/RERA/COA records, and service zones for manual review.
                 </p>
               </div>
             </div>
             <Link
               href="/business-network#register-business"
-              className="rounded-xl bg-gradient-to-r from-[#B8542D] to-[#9E4320] px-4 py-2.5 text-xs font-semibold text-white hover:from-[#A34723] hover:to-[#8A3717] shadow-xs"
+              className="rounded-xl bg-gradient-to-r from-[#6685F0] to-[#4F6EE0] px-4 py-2.5 text-xs font-semibold text-white hover:from-[#5A78EA] hover:to-[#4260D0] shadow-xs"
             >
               Start Business Onboarding
             </Link>

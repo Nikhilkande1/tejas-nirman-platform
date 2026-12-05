@@ -141,7 +141,7 @@ export default function ProfileSessionsPage() {
               {sessionsQuery.data?.map((s) => (
                 <Card key={s.id} className="p-4 flex items-center justify-between gap-4">
                   <div className="flex items-start gap-3">
-                    <div className="h-10 w-10 rounded-xl bg-[#F0F5FF] text-[#5278D8] flex items-center justify-center shrink-0">
+                    <div className="h-10 w-10 rounded-xl bg-[#F0F5FF] text-[#6685F0] flex items-center justify-center shrink-0">
                       <Laptop className="h-5 w-5" />
                     </div>
                     <div className="space-y-0.5 text-sm">

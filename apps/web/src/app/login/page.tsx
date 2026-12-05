@@ -67,29 +67,29 @@ function LoginContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#FAF7F0]/40 flex flex-col">
+    <div className="min-h-screen bg-[#EEF2FA]/40 flex flex-col">
       <PublicHeader />
       <main className="flex-1 flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#D4A13E]/15 blur-3xl"
+          className="pointer-events-none absolute -top-24 left-1/4 h-80 w-80 rounded-full bg-[#7896F6]/15 blur-3xl"
         />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-[#3F5928]/15 blur-3xl"
+          className="pointer-events-none absolute bottom-0 right-1/4 h-80 w-80 rounded-full bg-[#5D7CE6]/15 blur-3xl"
         />
         <Card className="relative z-10 w-full max-w-md p-7 sm:p-8 space-y-5 tn-glass">
           <div className="flex flex-col items-center text-center space-y-3">
             <TejasNirmanLogo variant="full" theme="light" />
             <div className="space-y-1">
-              <h1 className="font-display text-2xl font-bold text-[#3F5928]">Sign in to Tejas Nirman</h1>
-              <p className="text-sm text-[#5C6556]">
+              <h1 className="font-display text-2xl font-bold text-[#5D7CE6]">Sign in to Tejas Nirman</h1>
+              <p className="text-sm text-[#636E85]">
                 Choose your portal role and sign in with your verified account.
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-5 gap-1 rounded-xl bg-white/55 backdrop-blur-md p-1 border border-[#D4A13E]/30">
+          <div className="grid grid-cols-5 gap-1 rounded-xl bg-white/55 backdrop-blur-md p-1 border border-[#7896F6]/30">
             {[
               { id: "customer", label: "Customer" },
               { id: "business", label: "Business" },
@@ -103,8 +103,8 @@ function LoginContent() {
                 onClick={() => setPortal(p.id as typeof portal)}
                 className={`rounded-lg py-1.5 text-[11px] font-semibold transition ${
                   portal === p.id
-                    ? "bg-[#3F5928] text-[#FAF7F0] shadow-xs"
-                    : "text-[#5C6556] hover:text-[#3F5928]"
+                    ? "bg-[#5D7CE6] text-[#EEF2FA] shadow-xs"
+                    : "text-[#636E85] hover:text-[#5D7CE6]"
                 }`}
               >
                 {p.label}
@@ -131,7 +131,7 @@ function LoginContent() {
             <div>
               <div className="flex items-center justify-between">
                 <Label htmlFor="login-password" required>Password</Label>
-                <Link href="/forgot-password" className="text-xs font-medium text-[#B8542D] hover:underline mb-1.5">
+                <Link href="/forgot-password" className="text-xs font-medium text-[#6685F0] hover:underline mb-1.5">
                   Forgot password?
                 </Link>
               </div>
@@ -150,29 +150,29 @@ function LoginContent() {
             </Button>
           </form>
 
-          <p className="text-center text-sm text-[#5C6556]">
+          <p className="text-center text-sm text-[#636E85]">
             New to Tejas Nirman?{" "}
-            <Link href="/register" className="font-medium text-[#B8542D] hover:underline">
+            <Link href="/register" className="font-medium text-[#6685F0] hover:underline">
               Create an account
             </Link>
           </p>
 
-          <div className="border-t border-[#D4A13E]/25 pt-4 space-y-2">
-            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#5C6556]">
+          <div className="border-t border-[#7896F6]/25 pt-4 space-y-2">
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#636E85]">
               Seeded SQL Pilot Accounts (Password: TejasDemo@123!)
             </div>
             <div className="grid grid-cols-1 gap-1.5 text-xs">
               <button
                 type="button"
                 onClick={() => fillDemoAccount("builder@deccanhomes.in")}
-                className="rounded-xl border border-white/80 bg-white/65 px-2.5 py-1.5 text-left hover:border-[#3F5928]/50 hover:bg-[#E8F0E3]/70 transition"
+                className="rounded-xl border border-white/80 bg-white/65 px-2.5 py-1.5 text-left hover:border-[#5D7CE6]/50 hover:bg-[#EDF2FD]/70 transition"
               >
                 <strong>Buyer / 3D Architect:</strong> builder@deccanhomes.in
               </button>
               <button
                 type="button"
                 onClick={() => fillDemoAccount("sales@telanganacements.in")}
-                className="rounded-xl border border-white/80 bg-white/65 px-2.5 py-1.5 text-left hover:border-[#B8542D]/50 hover:bg-[#FAE9DF]/70 transition"
+                className="rounded-xl border border-white/80 bg-white/65 px-2.5 py-1.5 text-left hover:border-[#6685F0]/50 hover:bg-[#EAEFFF]/70 transition"
               >
                 <strong>Approved Supplier:</strong> sales@telanganacements.in
               </button>
@@ -182,14 +182,14 @@ function LoginContent() {
                   setPortal("finance");
                   fillDemoAccount("finance@deccanhfc.in");
                 }}
-                className="rounded-xl border border-white/80 bg-white/65 px-2.5 py-1.5 text-left hover:border-[#3F5928]/50 hover:bg-[#E8F0E3]/70 transition"
+                className="rounded-xl border border-white/80 bg-white/65 px-2.5 py-1.5 text-left hover:border-[#5D7CE6]/50 hover:bg-[#EDF2FD]/70 transition"
               >
                 <strong>Finance Partner:</strong> finance@deccanhfc.in
               </button>
               <button
                 type="button"
                 onClick={() => fillDemoAccount("reviewer@tejasnirman.in")}
-                className="rounded-xl border border-white/80 bg-white/65 px-2.5 py-1.5 text-left hover:border-[#D4A13E]/60 hover:bg-[#F2E5AC]/40 transition"
+                className="rounded-xl border border-white/80 bg-white/65 px-2.5 py-1.5 text-left hover:border-[#7896F6]/60 hover:bg-[#DCE5FF]/40 transition"
               >
                 <strong>Admin Reviewer:</strong> reviewer@tejasnirman.in
               </button>
@@ -203,7 +203,7 @@ function LoginContent() {
 
 export default function LoginPage() {
   return (
-    <Suspense fallback={<div className="min-h-screen bg-[#FAF7F0]" />}>
+    <Suspense fallback={<div className="min-h-screen bg-[#EEF2FA]" />}>
       <LoginContent />
     </Suspense>
   );

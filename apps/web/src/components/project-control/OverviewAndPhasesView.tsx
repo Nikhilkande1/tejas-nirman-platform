@@ -19,7 +19,7 @@ import { Badge, Card } from "@tejas-nirman/ui";
 
 const STATUS_BAR_COLORS: Record<string, { label: string; bar: string; badge: string }> = {
   COMPLETED: { label: "Completed", bar: "bg-emerald-500", badge: "bg-[#EAF6EE] text-emerald-800" },
-  IN_PROGRESS: { label: "In Progress", bar: "bg-[#5278D8]", badge: "bg-[#F0F5FF] text-[#3556B8]" },
+  IN_PROGRESS: { label: "In Progress", bar: "bg-[#6685F0]", badge: "bg-[#F0F5FF] text-[#3556B8]" },
   IN_REVIEW: { label: "In Review", bar: "bg-[#8668D5]", badge: "bg-[#F2EDFF] text-[#5B3EB0]" },
   BLOCKED: { label: "Blocked", bar: "bg-rose-500", badge: "bg-[#FCEEF2] text-rose-800" },
   NOT_STARTED: { label: "Not Started", bar: "bg-slate-300", badge: "bg-slate-100 text-slate-700" }
@@ -57,7 +57,7 @@ export function OverviewView({
           </div>
           <div className="h-2 w-full rounded-full bg-white/80 overflow-hidden">
             <div
-              className="h-full rounded-full bg-[#5278D8] transition-all"
+              className="h-full rounded-full bg-[#6685F0] transition-all"
               style={{ width: `${dashboard.overallCompletionPercent}%` }}
             />
           </div>
@@ -150,7 +150,7 @@ export function OverviewView({
             <button
               type="button"
               onClick={() => onJumpToTab("phases")}
-              className="text-xs font-medium text-[#5278D8] hover:underline"
+              className="text-xs font-medium text-[#6685F0] hover:underline"
             >
               View Phases →
             </button>
@@ -171,7 +171,7 @@ export function OverviewView({
                         ? "bg-emerald-500"
                         : phase.blockedTasks > 0
                           ? "bg-[#8668D5]"
-                          : "bg-[#5278D8]"
+                          : "bg-[#6685F0]"
                     }`}
                     style={{ width: `${phase.completionPercent}%` }}
                   />
@@ -221,7 +221,7 @@ export function OverviewView({
             <button
               type="button"
               onClick={() => onJumpToTab("blockers")}
-              className="text-xs text-[#5278D8] hover:underline"
+              className="text-xs text-[#6685F0] hover:underline"
             >
               Manage
             </button>
@@ -246,7 +246,7 @@ export function OverviewView({
         <Card tone="white" className="p-5 space-y-3">
           <div className="flex items-center justify-between">
             <h3 className="font-display text-sm font-bold text-[#172033]">Upcoming & Overdue Deadlines</h3>
-            <CalendarClock className="h-4 w-4 text-[#5278D8]" />
+            <CalendarClock className="h-4 w-4 text-[#6685F0]" />
           </div>
           <div className="space-y-2">
             {upcomingDeadlines.map((t) => (
@@ -254,10 +254,10 @@ export function OverviewView({
                 key={t.id}
                 type="button"
                 onClick={() => onSelectTask(t.id)}
-                className="w-full rounded-xl border border-slate-100 bg-[#F8FAFC] p-2.5 text-left text-xs hover:border-[#5278D8]"
+                className="w-full rounded-xl border border-slate-100 bg-[#F8FAFC] p-2.5 text-left text-xs hover:border-[#6685F0]"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono font-semibold text-[#5278D8]">{t.taskCode}</span>
+                  <span className="font-mono font-semibold text-[#6685F0]">{t.taskCode}</span>
                   <span className={t.overdue ? "font-semibold text-rose-700" : "text-[#64748B]"}>
                     {t.overdue ? "OVERDUE · " : ""}
                     {t.dueDate}
@@ -275,7 +275,7 @@ export function OverviewView({
             <button
               type="button"
               onClick={() => onJumpToTab("activity")}
-              className="text-xs text-[#5278D8] hover:underline"
+              className="text-xs text-[#6685F0] hover:underline"
             >
               Full Log
             </button>
@@ -316,14 +316,14 @@ export function PhasesDashboardView({
               </div>
               {p.description && <p className="text-xs text-[#64748B] mt-1">{p.description}</p>}
             </div>
-            <span className="font-display text-xl font-bold text-[#5278D8]">
+            <span className="font-display text-xl font-bold text-[#6685F0]">
               {p.completionPercent}%
             </span>
           </div>
 
           <div className="h-2.5 w-full rounded-full bg-[#F1F5F9] overflow-hidden">
             <div
-              className={`h-full rounded-full ${p.completionPercent === 100 ? "bg-emerald-500" : "bg-[#5278D8]"}`}
+              className={`h-full rounded-full ${p.completionPercent === 100 ? "bg-emerald-500" : "bg-[#6685F0]"}`}
               style={{ width: `${p.completionPercent}%` }}
             />
           </div>
@@ -350,7 +350,7 @@ export function PhasesDashboardView({
           <div className="flex items-center justify-between pt-1 text-xs text-[#64748B]">
             <div className="flex items-center gap-3">
               <span className="inline-flex items-center gap-1">
-                <CheckCircle2 className="h-3.5 w-3.5 text-[#5278D8]" /> Owner: {p.ownerName}
+                <CheckCircle2 className="h-3.5 w-3.5 text-[#6685F0]" /> Owner: {p.ownerName}
               </span>
               <span className="inline-flex items-center gap-1">
                 <Clock className="h-3.5 w-3.5 text-[#8668D5]" /> Target: {p.targetDate ?? "TBD"}
@@ -359,7 +359,7 @@ export function PhasesDashboardView({
             <button
               type="button"
               onClick={() => onFilterByPhase(p.id)}
-              className="font-medium text-[#5278D8] hover:underline"
+              className="font-medium text-[#6685F0] hover:underline"
             >
               Open Checklist →
             </button>

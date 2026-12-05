@@ -266,7 +266,7 @@ export default function OrganizationSettingsPage() {
                         {branch.addressLine1}
                         {branch.addressLine2 ? `, ${branch.addressLine2}` : ""}
                       </p>
-                      <p className="text-xs font-medium text-[#5278D8]">
+                      <p className="text-xs font-medium text-[#6685F0]">
                         {branch.cityName} — {branch.pincode}
                       </p>
                     </div>
