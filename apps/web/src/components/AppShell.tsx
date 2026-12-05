@@ -10,6 +10,7 @@ import {
   ClipboardCheck,
   FileSpreadsheet,
   FolderKanban,
+  GanttChartSquare,
   Inbox,
   LayoutDashboard,
   LogOut,
@@ -82,6 +83,7 @@ export function PublicHeader() {
 
 const BUYER_NAV_ITEMS = [
   { href: "/app/dashboard", label: "Dashboard", icon: LayoutDashboard, perm: "org:read" },
+  { href: "/app/project-control", label: "Project Control Center", icon: GanttChartSquare, perm: "project_control:read" },
   { href: "/studio", label: "3D Design Studio", icon: Box, perm: "design:read" },
   { href: "/app/projects", label: "Projects", icon: FolderKanban, perm: "project:read" },
   { href: "/app/procurement/boqs", label: "BOQs", icon: FileSpreadsheet, perm: "procurement:read" },
@@ -200,7 +202,12 @@ export function EnterpriseShell({
           )}
 
           <nav aria-label="Workspace navigation" className="space-y-1">
-            {BUYER_NAV_ITEMS.filter((item) => !item.perm || (user.activeOrganization && hasPermission(item.perm))).map((item) => {
+            {BUYER_NAV_ITEMS.filter(
+              (item) =>
+                !item.perm ||
+                Boolean(user.platformRoles?.includes("PLATFORM_ADMIN") && item.perm === "project_control:read") ||
+                Boolean(user.activeOrganization && hasPermission(item.perm))
+            ).map((item) => {
               const Icon = item.icon;
               const active = pathname === item.href;
               return (
