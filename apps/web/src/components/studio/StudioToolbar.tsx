@@ -127,13 +127,13 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
   };
 
   return (
-    <header className="border-b border-[#E2E8F0] bg-white/95 px-3 py-2 backdrop-blur">
+    <header className="border-b border-white/75 tn-glass px-3 py-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
         {/* Left: Navigation, Title & Save Status */}
         <div className="flex items-center gap-2">
           <Link
             href="/studio"
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 text-xs font-medium text-[#475569] hover:bg-[#EFF4FF] hover:text-[#172033]"
+            className="inline-flex h-8 items-center gap-1.5 rounded-xl border border-white/80 bg-white/65 px-2.5 text-xs font-medium text-[#3F5928] hover:bg-white/95"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
             Designs
@@ -144,18 +144,18 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
             value={model.title}
             disabled={!canEdit}
             onChange={(e) => updateTitle(e.target.value)}
-            className="h-8 w-52 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 text-xs font-semibold text-[#172033] focus:border-[#5278D8] focus:bg-white focus:outline-none disabled:opacity-60"
+            className="h-8 w-52 rounded-xl border border-white/80 bg-white/65 px-2.5 text-xs font-semibold text-[#21281D] focus:border-[#3F5928] focus:bg-white focus:outline-none disabled:opacity-60"
           />
           <button
             type="button"
             onClick={onSaveNow}
             disabled={!canEdit || isSaving}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#5278D8] px-3 text-xs font-medium text-white shadow-sm hover:bg-[#4165C2] disabled:opacity-50"
+            className="inline-flex h-8 items-center gap-1.5 rounded-xl bg-gradient-to-r from-[#3F5928] to-[#2B401B] px-3 text-xs font-medium text-white shadow-sm hover:from-[#334A20] hover:to-[#223414] disabled:opacity-50"
           >
-            <Save className="h-3.5 w-3.5" />
+            <Save className="h-3.5 w-3.5 text-[#F2E5AC]" />
             {isSaving ? "Saving..." : dirty ? "Save *" : "Saved"}
           </button>
-          <span className="hidden text-[11px] text-[#64748B] xl:inline">
+          <span className="hidden text-[11px] text-[#5C6556] xl:inline">
             {dirty
               ? "Unsaved changes (autosaves in 3s)"
               : lastSavedAt
@@ -167,12 +167,12 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
         {/* Center: Primary Editing & View Controls */}
         <div className="flex flex-wrap items-center gap-1.5">
           {/* 2D / 3D Mode */}
-          <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
+          <div className="inline-flex rounded-xl border border-white/80 bg-white/60 p-0.5 backdrop-blur-md">
             <button
               type="button"
               onClick={() => setViewMode("3D")}
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition ${
-                viewMode === "3D" ? "bg-white text-[#5278D8] shadow-xs" : "text-[#64748B] hover:text-[#172033]"
+              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                viewMode === "3D" ? "bg-[#3F5928] text-white shadow-xs" : "text-[#5C6556] hover:text-[#21281D]"
               }`}
             >
               <Box className="h-3.5 w-3.5" />
@@ -181,8 +181,8 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
             <button
               type="button"
               onClick={() => setViewMode("2D")}
-              className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-xs font-medium transition ${
-                viewMode === "2D" ? "bg-white text-[#5278D8] shadow-xs" : "text-[#64748B] hover:text-[#172033]"
+              className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs font-medium transition ${
+                viewMode === "2D" ? "bg-[#3F5928] text-white shadow-xs" : "text-[#5C6556] hover:text-[#21281D]"
               }`}
             >
               <Square className="h-3.5 w-3.5" />
@@ -192,7 +192,7 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
 
           {/* Transform Modes */}
           {viewMode === "3D" && (
-            <div className="inline-flex rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5">
+            <div className="inline-flex rounded-xl border border-white/80 bg-white/60 p-0.5 backdrop-blur-md">
               {(
                 [
                   { mode: "translate", icon: Move, label: "Move" },
@@ -205,10 +205,10 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
                   type="button"
                   title={label}
                   onClick={() => setTransformMode(mode)}
-                  className={`inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs font-medium ${
+                  className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium ${
                     transformMode === mode
-                      ? "bg-[#EFF4FF] text-[#5278D8]"
-                      : "text-[#64748B] hover:text-[#172033]"
+                      ? "bg-[#E8F0E3] text-[#3F5928] shadow-xs"
+                      : "text-[#5C6556] hover:text-[#21281D]"
                   }`}
                 >
                   <Icon className="h-3.5 w-3.5" />
@@ -219,14 +219,14 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
           )}
 
           {/* History + Selection Actions */}
-          <div className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-1 py-0.5">
+          <div className="inline-flex items-center gap-1 rounded-xl border border-white/80 bg-white/60 px-1 py-0.5 backdrop-blur-md">
             <button
               type="button"
               aria-label="Undo"
               title="Undo"
               disabled={!canUndo || !canEdit}
               onClick={undo}
-              className="rounded p-1 text-[#475569] hover:bg-white disabled:opacity-40"
+              className="rounded-lg p-1 text-[#3F5928] hover:bg-white disabled:opacity-40"
             >
               <Undo2 className="h-3.5 w-3.5" />
             </button>
@@ -236,18 +236,18 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
               title="Redo"
               disabled={!canRedo || !canEdit}
               onClick={redo}
-              className="rounded p-1 text-[#475569] hover:bg-white disabled:opacity-40"
+              className="rounded-lg p-1 text-[#3F5928] hover:bg-white disabled:opacity-40"
             >
               <Redo2 className="h-3.5 w-3.5" />
             </button>
-            <span className="mx-0.5 h-4 w-px bg-[#E2E8F0]" />
+            <span className="mx-0.5 h-4 w-px bg-[#D4A13E]/30" />
             <button
               type="button"
               aria-label="Duplicate selected"
               title="Duplicate selected component"
               disabled={!selectedComponentId || !canEdit}
               onClick={() => selectedComponentId && duplicateComponent(selectedComponentId)}
-              className="rounded p-1 text-[#475569] hover:bg-white disabled:opacity-40"
+              className="rounded-lg p-1 text-[#3F5928] hover:bg-white disabled:opacity-40"
             >
               <Copy className="h-3.5 w-3.5" />
             </button>
@@ -257,21 +257,21 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
               title="Delete selected component"
               disabled={!selectedComponentId || !canEdit}
               onClick={() => selectedComponentId && deleteComponent(selectedComponentId)}
-              className="rounded p-1 text-[#DC2626] hover:bg-red-50 disabled:opacity-40"
+              className="rounded-lg p-1 text-[#B8542D] hover:bg-[#FAE9DF] disabled:opacity-40"
             >
               <Trash2 className="h-3.5 w-3.5" />
             </button>
           </div>
 
           {/* Grid, Snap, Measure */}
-          <div className="inline-flex items-center gap-1 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-1.5 py-0.5">
+          <div className="inline-flex items-center gap-1 rounded-xl border border-white/80 bg-white/60 px-1.5 py-0.5 backdrop-blur-md">
             <button
               type="button"
               aria-pressed={model.gridVisible}
               onClick={toggleGridVisible}
               title="Toggle grid"
-              className={`inline-flex items-center gap-1 rounded px-1.5 py-1 text-xs ${
-                model.gridVisible ? "bg-white text-[#5278D8] shadow-xs" : "text-[#64748B]"
+              className={`inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-xs ${
+                model.gridVisible ? "bg-white text-[#3F5928] shadow-xs font-medium" : "text-[#5C6556]"
               }`}
             >
               <Grid className="h-3.5 w-3.5" />
@@ -282,8 +282,8 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
               aria-pressed={model.snapEnabled}
               onClick={toggleSnapEnabled}
               title="Toggle snap to grid"
-              className={`inline-flex items-center gap-1 rounded px-1.5 py-1 text-xs ${
-                model.snapEnabled ? "bg-white text-[#5278D8] shadow-xs" : "text-[#64748B]"
+              className={`inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-xs ${
+                model.snapEnabled ? "bg-white text-[#3F5928] shadow-xs font-medium" : "text-[#5C6556]"
               }`}
             >
               <Magnet className="h-3.5 w-3.5" />
@@ -293,7 +293,7 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
               aria-label="Grid spacing"
               value={model.gridSpacingMm}
               onChange={(e) => setGridSpacingMm(Number(e.target.value))}
-              className="h-6 rounded border border-[#E2E8F0] bg-white px-1 text-[11px] text-[#334155]"
+              className="h-6 rounded-lg border border-white/80 bg-white/80 px-1 text-[11px] text-[#21281D]"
             >
               <option value={100}>100 mm</option>
               <option value={250}>250 mm</option>
@@ -305,8 +305,8 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
               aria-pressed={measureMode}
               onClick={toggleMeasureMode}
               title="Click 2 points in viewport to measure"
-              className={`inline-flex items-center gap-1 rounded px-1.5 py-1 text-xs ${
-                measureMode ? "bg-[#FEF3C7] text-[#B45309]" : "text-[#64748B] hover:text-[#172033]"
+              className={`inline-flex items-center gap-1 rounded-lg px-1.5 py-1 text-xs ${
+                measureMode ? "bg-[#F2E5AC] text-[#253719] font-medium" : "text-[#5C6556] hover:text-[#21281D]"
               }`}
             >
               <Ruler className="h-3.5 w-3.5" />
@@ -324,10 +324,10 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
                 aria-pressed={sectionEnabled}
                 onClick={() => setSectionEnabled(!sectionEnabled)}
                 title="Horizontal section cut"
-                className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-xs font-medium ${
+                className={`inline-flex h-8 items-center gap-1 rounded-xl border px-2 text-xs font-medium ${
                   sectionEnabled
-                    ? "border-[#8668D5] bg-[#F3EFFE] text-[#6D28D9]"
-                    : "border-[#E2E8F0] bg-white text-[#475569]"
+                    ? "border-[#B8542D]/50 bg-[#FAE9DF] text-[#9C331A]"
+                    : "border-white/80 bg-white/65 text-[#5C6556]"
                 }`}
               >
                 <Scissors className="h-3.5 w-3.5" />
@@ -338,10 +338,10 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
                 aria-pressed={explodedEnabled}
                 onClick={() => setExplodedEnabled(!explodedEnabled)}
                 title="Explode floor levels vertically"
-                className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-xs font-medium ${
+                className={`inline-flex h-8 items-center gap-1 rounded-xl border px-2 text-xs font-medium ${
                   explodedEnabled
-                    ? "border-[#5278D8] bg-[#EFF4FF] text-[#3B5BDB]"
-                    : "border-[#E2E8F0] bg-white text-[#475569]"
+                    ? "border-[#3F5928]/45 bg-[#E8F0E3] text-[#3F5928]"
+                    : "border-white/80 bg-white/65 text-[#5C6556]"
                 }`}
               >
                 <Layers className="h-3.5 w-3.5" />
@@ -353,18 +353,18 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
                   setCameraProjection(cameraProjection === "perspective" ? "orthographic" : "perspective")
                 }
                 title="Toggle Perspective / Orthographic camera"
-                className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2 text-xs text-[#475569] hover:bg-[#F8FAFC]"
+                className="inline-flex h-8 items-center gap-1 rounded-xl border border-white/80 bg-white/65 px-2 text-xs text-[#5C6556] hover:bg-white"
               >
                 <Camera className="h-3.5 w-3.5" />
                 {cameraProjection === "perspective" ? "Persp" : "Ortho"}
               </button>
-              <div className="hidden items-center gap-0.5 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] p-0.5 lg:inline-flex">
+              <div className="hidden items-center gap-0.5 rounded-xl border border-white/80 bg-white/60 p-0.5 lg:inline-flex">
                 {PRESETS.map((p) => (
                   <button
                     key={p.key}
                     type="button"
                     onClick={() => triggerCameraPreset(p.key)}
-                    className="rounded px-1.5 py-1 text-[11px] font-medium text-[#475569] hover:bg-white hover:text-[#172033]"
+                    className="rounded-lg px-1.5 py-1 text-[11px] font-medium text-[#5C6556] hover:bg-white hover:text-[#253719]"
                   >
                     {p.label}
                   </button>
@@ -378,7 +378,7 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
             aria-label="Display unit"
             value={displayUnit}
             onChange={(e) => setDisplayUnit(e.target.value as DisplayUnit)}
-            className="h-8 rounded-lg border border-[#E2E8F0] bg-white px-2 text-xs font-medium text-[#172033]"
+            className="h-8 rounded-xl border border-white/80 bg-white/65 px-2 text-xs font-medium text-[#21281D]"
           >
             {UNITS.map((u) => (
               <option key={u} value={u}>
@@ -392,10 +392,10 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
             aria-pressed={lowPerfMode}
             onClick={toggleLowPerfMode}
             title="Toggle simplified shadows & geometry for slower GPUs"
-            className={`inline-flex h-8 items-center gap-1 rounded-lg border px-2 text-xs ${
+            className={`inline-flex h-8 items-center gap-1 rounded-xl border px-2 text-xs ${
               lowPerfMode
-                ? "border-amber-300 bg-amber-50 text-amber-800"
-                : "border-[#E2E8F0] bg-white text-[#64748B]"
+                ? "border-[#D4A13E]/60 bg-[#F2E5AC]/65 text-[#253719]"
+                : "border-white/80 bg-white/65 text-[#5C6556]"
             }`}
           >
             <Zap className="h-3.5 w-3.5" />
@@ -406,7 +406,7 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
             type="button"
             onClick={handleExportJson}
             title="Download parametric model JSON"
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2 text-xs text-[#475569] hover:bg-[#F8FAFC]"
+            className="inline-flex h-8 items-center gap-1 rounded-xl border border-white/80 bg-white/65 px-2 text-xs text-[#3F5928] hover:bg-white"
           >
             <Download className="h-3.5 w-3.5" />
             JSON
@@ -415,7 +415,7 @@ export function StudioToolbar({ onSaveNow, canEdit }: StudioToolbarProps) {
             type="button"
             onClick={handleExportBoqCsv}
             title="Export indicative BOQ CSV"
-            className="inline-flex h-8 items-center gap-1 rounded-lg border border-[#E2E8F0] bg-white px-2 text-xs text-[#475569] hover:bg-[#F8FAFC]"
+            className="inline-flex h-8 items-center gap-1 rounded-xl border border-white/80 bg-white/65 px-2 text-xs text-[#B8542D] hover:bg-white"
           >
             <FileSpreadsheet className="h-3.5 w-3.5" />
             BOQ CSV

@@ -5,6 +5,8 @@ import React from "react";
 export type LogoVariant = "full" | "horizontal" | "compact" | "footer";
 export type LogoTheme = "light" | "dark";
 
+export const BRAND_LOGO_SRC = "/images/brand/tejas-nirman-logo.jpg";
+
 interface TejasNirmanLogoProps {
   variant?: LogoVariant;
   theme?: LogoTheme;
@@ -12,86 +14,35 @@ interface TejasNirmanLogoProps {
 }
 
 /**
- * Original scalable brand identity for Tejas Nirman:
- * Combines a modern house silhouette, cantilevered roofline,
- * construction column geometry, and 3-node ecosystem network symbol.
+ * Brand crest wrapper showcasing the official Tejas Nirman emblem artwork
+ * framed inside a frosted warm-alabaster & heritage-gold glass medallion.
  */
 export function TejasNirmanMark({
   theme = "light",
-  size = 40
+  size = 44
 }: {
   theme?: LogoTheme;
   size?: number;
 }) {
   const isDark = theme === "dark";
-  const tileBg = isDark ? "#174C3C" : "#10372D";
-  const strokePrimary = isDark ? "#F8F7F2" : "#FFFFFF";
-  const accentGold = "#C49A50";
-  const softFill = isDark ? "rgba(248,247,242,0.12)" : "rgba(248,247,242,0.10)";
+  const width = Math.round(size * 1.48);
 
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 64 64"
-      fill="none"
-      xmlns="http://www.w3.org/2000/svg"
-      role="img"
-      aria-label="Tejas Nirman architectural emblem"
-      className="shrink-0"
+    <span
+      className={`inline-flex shrink-0 items-center justify-center overflow-hidden rounded-xl border transition-all ${
+        isDark
+          ? "border-[#D4A13E]/55 bg-[#FAF8F2]/95 shadow-[0_8px_22px_-6px_rgba(0,0,0,0.45)]"
+          : "border-[#D4A13E]/45 bg-[#FAF8F2]/92 shadow-[0_6px_18px_-8px_rgba(37,55,25,0.28)]"
+      }`}
+      style={{ width, height: size }}
     >
-      <rect x="2" y="2" width="60" height="60" rx="16" fill={tileBg} />
-      <rect
-        x="2.75"
-        y="2.75"
-        width="58.5"
-        height="58.5"
-        rx="15.25"
-        stroke={accentGold}
-        strokeOpacity="0.45"
-        strokeWidth="1.5"
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={BRAND_LOGO_SRC}
+        alt="Tejas Nirman — Construct, Build, Manage, Grow"
+        className="h-full w-full object-contain object-center"
       />
-      {/* House architectural volume fill */}
-      <path
-        d="M15 31L32 16L49 31V49H15V31Z"
-        fill={softFill}
-      />
-      {/* Cantilevered architectural roofline */}
-      <path
-        d="M10 31.5L32 13L54 31.5"
-        stroke={accentGold}
-        strokeWidth="3.2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Structural outer walls & base */}
-      <path
-        d="M17 28V48.5H47V28"
-        stroke={strokePrimary}
-        strokeWidth="2.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Construction structural grid / column */}
-      <path
-        d="M32 21V48.5M23.5 48.5V35H40.5V48.5"
-        stroke={strokePrimary}
-        strokeOpacity="0.85"
-        strokeWidth="2"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      {/* Network nodes representing connected Home · Build · Finance ecosystem */}
-      <path
-        d="M23.5 35L32 27.5L40.5 35"
-        stroke={accentGold}
-        strokeWidth="1.8"
-        strokeLinecap="round"
-      />
-      <circle cx="32" cy="27.5" r="2.7" fill={accentGold} />
-      <circle cx="23.5" cy="35" r="2.2" fill={strokePrimary} />
-      <circle cx="40.5" cy="35" r="2.2" fill={strokePrimary} />
-    </svg>
+    </span>
   );
 }
 
@@ -101,14 +52,14 @@ export function TejasNirmanLogo({
   className = ""
 }: TejasNirmanLogoProps) {
   const isDark = theme === "dark";
-  const primaryText = isDark ? "text-[#F8F7F2]" : "text-[#10372D]";
-  const subText = isDark ? "text-[#EDE7DA]/80" : "text-[#5C6662]";
-  const goldText = "text-[#C49A50]";
+  const oliveText = isDark ? "text-[#FAF7F0]" : "text-[#3F5928]";
+  const terracottaText = isDark ? "text-[#F2C38B]" : "text-[#B8542D]";
+  const subText = isDark ? "text-[#EDE6D6]/85" : "text-[#5C6556]";
 
   if (variant === "compact") {
     return (
       <span className={`inline-flex items-center ${className}`}>
-        <TejasNirmanMark theme={theme} size={36} />
+        <TejasNirmanMark theme={theme} size={38} />
       </span>
     );
   }
@@ -116,16 +67,19 @@ export function TejasNirmanLogo({
   if (variant === "full") {
     return (
       <div className={`inline-flex flex-col items-start gap-2.5 ${className}`}>
-        <div className="flex items-center gap-3">
-          <TejasNirmanMark theme={theme} size={46} />
-          <div>
-            <div className={`font-display text-xl font-bold tracking-tight ${primaryText}`}>
-              TEJAS <span className={goldText}>NIRMAN</span>
-            </div>
-            <div className={`text-[11px] font-semibold uppercase tracking-[0.2em] ${subText}`}>
-              Home · Build · Finance
-            </div>
-          </div>
+        <div
+          className={`overflow-hidden rounded-2xl border p-1.5 backdrop-blur-md ${
+            isDark
+              ? "border-[#D4A13E]/55 bg-[#FAF8F2]/95 shadow-[0_14px_34px_-12px_rgba(0,0,0,0.5)]"
+              : "border-[#D4A13E]/45 bg-[#FAF8F2]/92 shadow-[0_14px_34px_-14px_rgba(63,89,40,0.22)]"
+          }`}
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={BRAND_LOGO_SRC}
+            alt="Tejas Nirman Official Brand Logo — Construct, Build, Manage, Grow"
+            className="h-24 w-auto sm:h-28 rounded-xl object-contain"
+          />
         </div>
       </div>
     );
@@ -133,15 +87,22 @@ export function TejasNirmanLogo({
 
   if (variant === "footer") {
     return (
-      <div className={`space-y-3 ${className}`}>
-        <div className="flex items-center gap-3">
-          <TejasNirmanMark theme={theme} size={44} />
+      <div className={`space-y-3.5 ${className}`}>
+        <div className="inline-flex items-center gap-3.5 rounded-2xl border border-[#D4A13E]/45 bg-white/10 p-2 pr-4 backdrop-blur-md">
+          <div className="overflow-hidden rounded-xl border border-[#D4A13E]/50 bg-[#FAF8F2] p-1 shadow-sm">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={BRAND_LOGO_SRC}
+              alt="Tejas Nirman Official Brand Logo"
+              className="h-14 w-auto rounded-lg object-contain"
+            />
+          </div>
           <div>
-            <div className={`font-display text-xl font-bold tracking-tight ${primaryText}`}>
-              TEJAS <span className={goldText}>NIRMAN</span>
+            <div className="font-display text-lg font-bold tracking-tight text-[#FAF7F0]">
+              Tejas <span className="text-[#E89B6C]">Nirman</span>
             </div>
-            <div className={`text-xs font-medium ${subText}`}>
-              India&apos;s Integrated Home, Construction &amp; Property Marketplace
+            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#D4A13E]">
+              Construct · Build · Manage · Grow
             </div>
           </div>
         </div>
@@ -152,16 +113,19 @@ export function TejasNirmanLogo({
     );
   }
 
-  // Horizontal header logo
+  // Horizontal header logo combining official emblem crest + serif-inspired dual-tone wordmark
   return (
     <div className={`inline-flex items-center gap-2.5 ${className}`}>
-      <TejasNirmanMark theme={theme} size={38} />
+      <TejasNirmanMark theme={theme} size={42} />
       <div className="leading-none">
-        <div className={`font-display text-base sm:text-lg font-bold tracking-tight ${primaryText}`}>
-          TEJAS <span className={goldText}>NIRMAN</span>
+        <div className="font-display text-base sm:text-lg font-bold tracking-tight">
+          <span className={oliveText}>Tejas</span>{" "}
+          <span className={terracottaText}>Nirman</span>
         </div>
-        <div className={`hidden sm:block text-[10px] font-medium tracking-[0.16em] uppercase mt-0.5 ${subText}`}>
-          Build · Buy · Design · Finance
+        <div
+          className={`hidden sm:block text-[9.5px] font-semibold tracking-[0.16em] uppercase mt-1 ${subText}`}
+        >
+          Construct · Build · Manage · Grow
         </div>
       </div>
     </div>

@@ -9,15 +9,15 @@ export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElemen
 
 const variantClasses: Record<NonNullable<ButtonProps["variant"]>, string> = {
   primary:
-    "bg-[#5278D8] text-white hover:bg-[#4165C4] shadow-sm focus-visible:ring-[#5278D8]/40",
+    "bg-gradient-to-r from-[#3F5928] to-[#2E441C] text-[#FAF7F0] hover:from-[#334A20] hover:to-[#243715] shadow-[0_8px_20px_-8px_rgba(63,89,40,0.55)] focus-visible:ring-[#3F5928]/35",
   secondary:
-    "bg-[#8668D5] text-white hover:bg-[#7354C4] shadow-sm focus-visible:ring-[#8668D5]/40",
+    "bg-gradient-to-r from-[#B8542D] to-[#9E4320] text-[#FAF7F0] hover:from-[#A34723] hover:to-[#8A3717] shadow-[0_8px_20px_-8px_rgba(184,84,45,0.5)] focus-visible:ring-[#B8542D]/35",
   outline:
-    "bg-white text-[#172033] border border-slate-200 hover:bg-[#F0F5FF] hover:border-[#5278D8]/40 focus-visible:ring-[#5278D8]/30",
+    "bg-white/75 backdrop-blur-md text-[#21281D] border border-[#D4A13E]/35 hover:bg-[#FAF7F0]/90 hover:border-[#3F5928]/45 focus-visible:ring-[#3F5928]/25",
   ghost:
-    "bg-transparent text-[#172033] hover:bg-slate-100 focus-visible:ring-slate-300",
+    "bg-transparent text-[#21281D] hover:bg-[#EDE6D6]/55 focus-visible:ring-[#3F5928]/25",
   danger:
-    "bg-[#FCEEF2] text-[#9F1239] border border-rose-200 hover:bg-rose-100 focus-visible:ring-rose-300"
+    "bg-[#FAE9DF]/85 backdrop-blur-sm text-[#9C331A] border border-rose-200 hover:bg-rose-100 focus-visible:ring-rose-300"
 };
 
 const sizeClasses: Record<NonNullable<ButtonProps["size"]>, string> = {
@@ -64,11 +64,11 @@ export const Input = React.forwardRef<HTMLInputElement, InputProps>(
       ref={ref}
       aria-invalid={hasError || undefined}
       className={cn(
-        "flex h-11 w-full rounded-xl border bg-white px-3.5 py-2 text-sm text-[#172033] placeholder:text-slate-400 transition-colors focus-visible:outline-none focus-visible:ring-4",
+        "flex h-11 w-full rounded-xl border bg-white/75 backdrop-blur-md px-3.5 py-2 text-sm text-[#21281D] placeholder:text-[#7D8576] transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:bg-white/95",
         hasError
           ? "border-rose-400 focus-visible:ring-rose-200"
-          : "border-slate-200 focus-visible:border-[#5278D8] focus-visible:ring-[#5278D8]/20",
-        "disabled:cursor-not-allowed disabled:bg-slate-50 disabled:text-slate-500",
+          : "border-[#D9D2C1]/80 focus-visible:border-[#3F5928] focus-visible:ring-[#3F5928]/20",
+        "disabled:cursor-not-allowed disabled:bg-stone-100/80 disabled:text-stone-500",
         className
       )}
       {...props}
@@ -87,11 +87,11 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(
       ref={ref}
       aria-invalid={hasError || undefined}
       className={cn(
-        "flex h-11 w-full rounded-xl border bg-white px-3.5 py-2 text-sm text-[#172033] transition-colors focus-visible:outline-none focus-visible:ring-4",
+        "flex h-11 w-full rounded-xl border bg-white/75 backdrop-blur-md px-3.5 py-2 text-sm text-[#21281D] transition-all focus-visible:outline-none focus-visible:ring-4 focus-visible:bg-white/95",
         hasError
           ? "border-rose-400 focus-visible:ring-rose-200"
-          : "border-slate-200 focus-visible:border-[#5278D8] focus-visible:ring-[#5278D8]/20",
-        "disabled:cursor-not-allowed disabled:bg-slate-50",
+          : "border-[#D9D2C1]/80 focus-visible:border-[#3F5928] focus-visible:ring-[#3F5928]/20",
+        "disabled:cursor-not-allowed disabled:bg-stone-100/80",
         className
       )}
       {...props}
@@ -127,19 +127,19 @@ export function Card({
   tone?: "white" | "sky" | "lavender" | "sage" | "peach" | "rose" | "ivory";
 }) {
   const toneMap = {
-    white: "bg-white border-slate-200/80",
-    sky: "bg-[#F0F5FF] border-blue-100",
-    lavender: "bg-[#F2EDFF] border-purple-100",
-    sage: "bg-[#EAF6EE] border-emerald-100",
-    peach: "bg-[#FFF2E6] border-orange-100",
-    rose: "bg-[#FCEEF2] border-rose-100",
-    ivory: "bg-[#F5F2E9] border-amber-100"
+    white: "bg-white/74 border-white/80",
+    sky: "bg-[#EEF3EC]/78 border-white/80",
+    lavender: "bg-[#F4ECE4]/78 border-[#E6DACD]/75",
+    sage: "bg-[#E8F0E3]/80 border-[#C9DEC0]/80",
+    peach: "bg-[#FAE9DF]/80 border-[#F0CDBB]/75",
+    rose: "bg-[#F8E5DF]/80 border-rose-200/70",
+    ivory: "bg-[#F7F1DE]/78 border-[#D4A13E]/30"
   };
 
   return (
     <div
       className={cn(
-        "rounded-2xl border shadow-[0_1px_3px_rgba(23,32,51,0.04),0_8px_24px_rgba(23,32,51,0.03)]",
+        "rounded-2xl border backdrop-blur-xl shadow-[0_14px_38px_-18px_rgba(33,40,29,0.14),inset_0_1px_0_rgba(255,255,255,0.88)]",
         toneMap[tone],
         className
       )}
@@ -157,18 +157,18 @@ export function Badge({
   tone?: "sky" | "lavender" | "sage" | "peach" | "rose" | "neutral";
 }) {
   const styles = {
-    sky: "bg-[#F0F5FF] text-[#3556B8] border-blue-200/70",
-    lavender: "bg-[#F2EDFF] text-[#6646B8] border-purple-200/70",
-    sage: "bg-[#EAF6EE] text-[#1D6B42] border-emerald-200/70",
-    peach: "bg-[#FFF2E6] text-[#9A4E12] border-orange-200/70",
-    rose: "bg-[#FCEEF2] text-[#9F1239] border-rose-200/70",
-    neutral: "bg-slate-100 text-[#475569] border-slate-200"
+    sky: "bg-[#EEF3EC]/85 text-[#3F5928] border-[#3F5928]/20",
+    lavender: "bg-[#F4ECE4]/85 text-[#9C4321] border-[#B8542D]/20",
+    sage: "bg-[#E8F0E3]/90 text-[#2E441C] border-[#3F5928]/25",
+    peach: "bg-[#FAE9DF]/90 text-[#B8542D] border-[#B8542D]/25",
+    rose: "bg-[#F8E5DF]/90 text-[#9C331A] border-rose-200/75",
+    neutral: "bg-[#F4EFE4]/85 text-[#5C6556] border-[#D4A13E]/30"
   };
 
   return (
     <span
       className={cn(
-        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-xs font-medium",
+        "inline-flex items-center rounded-full border backdrop-blur-sm px-2.5 py-0.5 text-xs font-medium",
         styles[tone],
         className
       )}

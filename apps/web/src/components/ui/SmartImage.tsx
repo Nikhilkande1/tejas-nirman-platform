@@ -52,7 +52,7 @@ export function SmartImage({
         }`}
       />
       {caption && (
-        <div className="absolute bottom-2.5 left-2.5 rounded-full bg-[#10372D]/85 px-3 py-1 text-[11px] font-medium text-[#F8F7F2] backdrop-blur-sm">
+        <div className="absolute bottom-3 left-3 rounded-full tn-glass-dark px-3.5 py-1.5 text-[11px] font-medium text-[#FAF7F0]">
           {caption}
         </div>
       )}

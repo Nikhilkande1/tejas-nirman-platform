@@ -63,25 +63,25 @@ function ForgotPasswordContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
+    <div className="min-h-screen bg-[#FAF7F0]/40 flex flex-col">
       <PublicHeader />
       <main className="flex-1 flex items-center justify-center p-4 sm:p-8">
-        <Card className="w-full max-w-md p-7 sm:p-8 space-y-6">
+        <Card className="w-full max-w-md p-7 sm:p-8 space-y-6 tn-glass">
           <div className="space-y-1.5">
-            <h1 className="font-display text-2xl font-bold text-[#172033]">Password Recovery</h1>
-            <p className="text-sm text-[#64748B]">
+            <h1 className="font-display text-2xl font-bold text-[#3F5928]">Password Recovery</h1>
+            <p className="text-sm text-[#5C6556]">
               {mode === "request"
                 ? "Request a single-use recovery token for your account."
                 : "Enter your recovery token and a strong new password."}
             </p>
           </div>
 
-          <div className="flex rounded-xl bg-slate-100 p-1">
+          <div className="flex rounded-xl bg-white/55 backdrop-blur-md p-1 border border-[#D4A13E]/30">
             <button
               type="button"
               onClick={() => setMode("request")}
               className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                mode === "request" ? "bg-white text-[#172033] shadow-sm" : "text-[#64748B]"
+                mode === "request" ? "bg-[#3F5928] text-[#FAF7F0] shadow-sm" : "text-[#5C6556]"
               }`}
             >
               1. Request Token
@@ -90,7 +90,7 @@ function ForgotPasswordContent() {
               type="button"
               onClick={() => setMode("reset")}
               className={`flex-1 rounded-lg py-2 text-xs font-semibold transition-colors cursor-pointer ${
-                mode === "reset" ? "bg-white text-[#172033] shadow-sm" : "text-[#64748B]"
+                mode === "reset" ? "bg-[#3F5928] text-[#FAF7F0] shadow-sm" : "text-[#5C6556]"
               }`}
             >
               2. Reset Password

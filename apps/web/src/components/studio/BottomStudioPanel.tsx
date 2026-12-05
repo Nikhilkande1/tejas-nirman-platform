@@ -207,9 +207,9 @@ export function BottomStudioPanel({
   };
 
   return (
-    <section className="flex h-64 shrink-0 flex-col border-t border-[#E2E8F0] bg-white">
+    <section className="flex h-64 shrink-0 flex-col border-t border-white/75 tn-glass">
       {/* Tab Header */}
-      <div className="flex items-center justify-between border-b border-[#E2E8F0] bg-[#F8FAFC] px-3">
+      <div className="flex items-center justify-between border-b border-white/70 bg-white/45 px-3 backdrop-blur-md">
         <div className="flex items-center gap-1">
           {(
             [
@@ -226,8 +226,8 @@ export function BottomStudioPanel({
               onClick={() => setTab(key)}
               className={`inline-flex items-center gap-1.5 border-b-2 px-3 py-2 text-xs font-medium transition ${
                 tab === key
-                  ? "border-[#5278D8] bg-white text-[#1E3A8A]"
-                  : "border-transparent text-[#64748B] hover:text-[#172033]"
+                  ? "border-[#B8542D] bg-white/80 text-[#3F5928] font-semibold"
+                  : "border-transparent text-[#5C6556] hover:text-[#21281D]"
               }`}
             >
               <Icon className="h-3.5 w-3.5" />
@@ -236,16 +236,16 @@ export function BottomStudioPanel({
           ))}
         </div>
 
-        <div className="hidden items-center gap-3 text-[11px] text-[#475569] md:flex">
+        <div className="hidden items-center gap-3 text-[11px] text-[#5C6556] md:flex">
           <span>
             Active Floor:{" "}
-            <strong className="text-[#172033]">
+            <strong className="text-[#253719]">
               {model.floors.find((f) => f.id === activeFloorId)?.name ?? "—"}
             </strong>
           </span>
           <span>
             Indicative Est:{" "}
-            <strong className="font-mono text-[#172033]">
+            <strong className="font-mono text-[#B8542D]">
               ₹{boq.totalEstimatedCostInr.toLocaleString("en-IN")}
             </strong>
           </span>

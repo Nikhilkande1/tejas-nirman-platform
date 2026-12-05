@@ -280,8 +280,8 @@ export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspacePro
 
   if (loading) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center bg-[#F8FAFC] p-6">
-        <div className="rounded-xl border border-[#E2E8F0] bg-white px-6 py-4 text-sm text-[#475569] shadow-sm">
+      <div className="flex h-screen flex-col items-center justify-center bg-[#FAF7F0] p-6">
+        <div className="rounded-2xl tn-glass px-6 py-4 text-sm font-medium text-[#3F5928]">
           Loading Tejas Nirman Parametric Design Studio...
         </div>
       </div>
@@ -290,13 +290,13 @@ export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspacePro
 
   if (loadError) {
     return (
-      <div className="flex h-screen flex-col items-center justify-center bg-[#F8FAFC] p-6">
-        <div className="max-w-md space-y-3 rounded-xl border border-red-200 bg-white p-5 text-center shadow-sm">
+      <div className="flex h-screen flex-col items-center justify-center bg-[#FAF7F0] p-6">
+        <div className="max-w-md space-y-3 rounded-2xl tn-glass border-red-200 p-5 text-center">
           <p className="text-sm font-semibold text-red-700">{loadError}</p>
           <button
             type="button"
             onClick={() => void loadDesign()}
-            className="rounded-lg bg-[#5278D8] px-4 py-2 text-xs font-medium text-white"
+            className="rounded-xl bg-[#3F5928] px-4 py-2 text-xs font-medium text-white"
           >
             Retry
           </button>
@@ -306,7 +306,7 @@ export function StudioWorkspace({ orgId, designId, canEdit }: StudioWorkspacePro
   }
 
   return (
-    <div className="flex h-screen flex-col overflow-hidden bg-[#F8FAFC] text-[#172033]">
+    <div className="flex h-screen flex-col overflow-hidden bg-gradient-to-br from-[#F7F3E6] via-[#EDF2E7] to-[#FAF7F0] text-[#21281D]">
       <StudioToolbar onSaveNow={() => void handleSaveNow()} canEdit={canEdit} />
 
       {lastError && (

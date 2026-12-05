@@ -35,28 +35,28 @@ export default function MaterialsMarketplacePage() {
   const materials = useMemo(() => materialsQuery.data ?? [], [materialsQuery.data]);
 
   return (
-    <div className="min-h-screen bg-[#F8F7F2] text-[#242B29]">
+    <div className="min-h-screen bg-[#FAF7F0]/40 text-[#21281D]">
       <MarketplaceHeader />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div className="space-y-2 max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#C49A50]">
+            <span className="text-xs font-semibold uppercase tracking-widest text-[#D4A13E]">
               12 Material Categories · Approved Suppliers Only
             </span>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#10372D]">
+            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#253719]">
               Construction Materials Marketplace
             </h1>
-            <p className="text-sm text-[#5C6662]">
+            <p className="text-sm text-[#5C6556]">
               Discover cement, steel, AAC blocks, sand &amp; aggregates, tiles, wood flooring, paints,
               electricals, plumbing, doors, roofing, and modular kitchen products published solely by manually approved suppliers.
             </p>
           </div>
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#174C3C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#10372D]"
+            className="inline-flex items-center gap-2 rounded-xl bg-[#3F5928] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#253719]"
           >
-            <Package className="h-4 w-4 text-[#C49A50]" />
+            <Package className="h-4 w-4 text-[#D4A13E]" />
             Submit Bulk Material Enquiry
           </Link>
         </div>
@@ -68,8 +68,8 @@ export default function MaterialsMarketplacePage() {
             onClick={() => setCategorySlug("")}
             className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${
               categorySlug === ""
-                ? "bg-[#174C3C] text-white border-[#174C3C]"
-                : "bg-white text-[#242B29] border-[#EDE7DA] hover:border-[#C49A50]"
+                ? "bg-[#3F5928] text-white border-[#3F5928]"
+                : "bg-white text-[#21281D] border-[#EDE6D6] hover:border-[#D4A13E]"
             }`}
           >
             All Categories
@@ -81,8 +81,8 @@ export default function MaterialsMarketplacePage() {
               onClick={() => setCategorySlug(categorySlug === cat.slug ? "" : cat.slug)}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${
                 categorySlug === cat.slug
-                  ? "bg-[#174C3C] text-white border-[#174C3C]"
-                  : "bg-white text-[#242B29] border-[#EDE7DA] hover:border-[#C49A50]"
+                  ? "bg-[#3F5928] text-white border-[#3F5928]"
+                  : "bg-white text-[#21281D] border-[#EDE6D6] hover:border-[#D4A13E]"
               }`}
             >
               {cat.name}
@@ -91,9 +91,9 @@ export default function MaterialsMarketplacePage() {
         </div>
 
         {/* Search & Select Bar */}
-        <Card className="p-4 border-[#EDE7DA] bg-white grid gap-3 sm:grid-cols-3">
+        <Card className="p-4 tn-glass grid gap-3 sm:grid-cols-3">
           <div className="sm:col-span-2">
-            <Label htmlFor="mat-search" className="text-xs text-[#5C6662]">Search Product, SKU or Specification</Label>
+            <Label htmlFor="mat-search" className="text-xs text-[#5C6556]">Search Product, SKU or Specification</Label>
             <div className="relative mt-1">
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-2.5" />
               <Input
@@ -106,7 +106,7 @@ export default function MaterialsMarketplacePage() {
             </div>
           </div>
           <div>
-            <Label htmlFor="mat-cat" className="text-xs text-[#5C6662]">Category Filter</Label>
+            <Label htmlFor="mat-cat" className="text-xs text-[#5C6556]">Category Filter</Label>
             <Select
               id="mat-cat"
               value={categorySlug}
@@ -126,7 +126,7 @@ export default function MaterialsMarketplacePage() {
         {materialsQuery.isLoading ? (
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {[1, 2, 3].map((n) => (
-              <div key={n} className="h-80 rounded-2xl bg-[#EDE7DA]/60 animate-pulse" />
+              <div key={n} className="h-80 rounded-2xl bg-[#EDE6D6]/60 animate-pulse" />
             ))}
           </div>
         ) : (
@@ -134,7 +134,7 @@ export default function MaterialsMarketplacePage() {
             {materials.map((mat) => (
               <Card
                 key={mat.productId}
-                className="overflow-hidden border-[#EDE7DA] bg-white flex flex-col justify-between"
+                className="overflow-hidden tn-glass flex flex-col justify-between"
               >
                 <div>
                   <SmartImage
@@ -145,43 +145,43 @@ export default function MaterialsMarketplacePage() {
                   />
                   <div className="p-5 space-y-2.5">
                     <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono text-[11px] font-semibold text-[#5C6662]">
+                      <span className="font-mono text-[11px] font-semibold text-[#5C6556]">
                         {mat.sku}
                       </span>
                       <div className="flex gap-1.5">
-                        {mat.demo && <Badge className="bg-[#EDE7DA] text-[#242B29]">DEMO</Badge>}
+                        {mat.demo && <Badge className="bg-[#EDE6D6] text-[#21281D]">DEMO</Badge>}
                         <Badge className="bg-[#EAF6EE] text-emerald-800">GST {mat.gstRate}%</Badge>
                       </div>
                     </div>
-                    <h2 className="font-display text-base font-bold text-[#10372D]">{mat.name}</h2>
-                    <div className="text-xs text-[#5C6662] flex items-center gap-1.5">
-                      <Building2 className="h-3.5 w-3.5 text-[#174C3C]" />
+                    <h2 className="font-display text-base font-bold text-[#253719]">{mat.name}</h2>
+                    <div className="text-xs text-[#5C6556] flex items-center gap-1.5">
+                      <Building2 className="h-3.5 w-3.5 text-[#3F5928]" />
                       {mat.supplierName}
                     </div>
-                    <div className="text-xs text-[#5C6662] flex items-center justify-between rounded-xl bg-[#F8F7F2] px-3 py-2">
+                    <div className="text-xs text-[#5C6556] flex items-center justify-between rounded-xl bg-[#FAF7F0] px-3 py-2">
                       <span className="inline-flex items-center gap-1">
-                        <Truck className="h-3.5 w-3.5 text-[#C49A50]" />
+                        <Truck className="h-3.5 w-3.5 text-[#D4A13E]" />
                         MOQ {mat.minOrderQty} {mat.uomCode}
                       </span>
                       <span>Lead ~{mat.leadTimeDays}d</span>
                     </div>
                   </div>
                 </div>
-                <div className="px-5 pb-5 pt-3 border-t border-[#EDE7DA] flex items-center justify-between gap-2">
+                <div className="px-5 pb-5 pt-3 border-t border-[#EDE6D6] flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-[10px] uppercase tracking-wider text-[#5C6662]">
+                    <div className="text-[10px] uppercase tracking-wider text-[#5C6556]">
                       Indicative Price / {mat.uomCode}
                     </div>
-                    <div className="font-display text-xl font-bold text-[#10372D]">
+                    <div className="font-display text-xl font-bold text-[#253719]">
                       ₹{mat.indicativeUnitPrice.toLocaleString("en-IN")}
                     </div>
                   </div>
                   <div className="flex items-center gap-2">
                     <Link
                       href="/app/procurement/rfqs"
-                      className="inline-flex items-center gap-1 rounded-xl bg-[#174C3C] px-3 py-2 text-xs font-semibold text-white hover:bg-[#10372D]"
+                      className="inline-flex items-center gap-1 rounded-xl bg-[#3F5928] px-3 py-2 text-xs font-semibold text-white hover:bg-[#253719]"
                     >
-                      <ShieldCheck className="h-3.5 w-3.5 text-[#C49A50]" />
+                      <ShieldCheck className="h-3.5 w-3.5 text-[#D4A13E]" />
                       Request RFQ
                     </Link>
                   </div>

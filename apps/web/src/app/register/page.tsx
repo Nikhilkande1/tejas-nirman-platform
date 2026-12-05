@@ -9,6 +9,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { registerSchema, type AuthUserSummary } from "@tejas-nirman/contracts";
 import { Alert, Button, Card, Input, Label } from "@tejas-nirman/ui";
 import { PublicHeader } from "@/components/AppShell";
+import { TejasNirmanLogo } from "@/components/brand/TejasNirmanLogo";
 import { ApiClientError, apiRequest } from "@/lib/api-client";
 import { AUTH_QUERY_KEY } from "@/lib/auth-provider";
 
@@ -47,15 +48,22 @@ export default function RegisterPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
+    <div className="min-h-screen bg-[#FAF7F0]/40 flex flex-col">
       <PublicHeader />
-      <main className="flex-1 flex items-center justify-center p-4 sm:p-8">
-        <Card className="w-full max-w-md p-7 sm:p-8 space-y-6">
-          <div className="space-y-1.5">
-            <h1 className="font-display text-2xl font-bold text-[#172033]">Create your account</h1>
-            <p className="text-sm text-[#64748B]">
-              Start your organization workspace for Hyderabad construction & procurement.
-            </p>
+      <main className="flex-1 flex items-center justify-center p-4 sm:p-8 relative overflow-hidden">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-24 right-1/4 h-80 w-80 rounded-full bg-[#D4A13E]/15 blur-3xl"
+        />
+        <Card className="relative z-10 w-full max-w-md p-7 sm:p-8 space-y-6 tn-glass">
+          <div className="flex flex-col items-center text-center space-y-3">
+            <TejasNirmanLogo variant="full" theme="light" />
+            <div className="space-y-1">
+              <h1 className="font-display text-2xl font-bold text-[#3F5928]">Create your account</h1>
+              <p className="text-sm text-[#5C6556]">
+                Start your organization workspace for Hyderabad construction & procurement.
+              </p>
+            </div>
           </div>
 
           {serverError && <Alert tone="error">{serverError}</Alert>}
@@ -112,9 +120,9 @@ export default function RegisterPage() {
             </Button>
           </form>
 
-          <p className="text-center text-sm text-[#64748B]">
+          <p className="text-center text-sm text-[#5C6556]">
             Already registered?{" "}
-            <Link href="/login" className="font-medium text-[#5278D8] hover:underline">
+            <Link href="/login" className="font-medium text-[#B8542D] hover:underline">
               Sign in
             </Link>
           </p>

@@ -73,66 +73,66 @@ export function EnquiryAndContactSection() {
   };
 
   return (
-    <section id="enquiries" className="border-t border-slate-200/70 bg-[#F8FAFC] py-16">
+    <section id="enquiries" className="border-t border-slate-200/70 bg-[#FAF7F0] py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid gap-8 lg:grid-cols-12 items-start">
         {/* Left: Direct Contact Details & Pilot Desk Info */}
         <div className="lg:col-span-5 space-y-6">
           <div className="space-y-2">
             <Badge tone="sky">Requirements & Contact Desk</Badge>
-            <h2 className="font-display text-3xl font-bold text-[#172033]">
+            <h2 className="font-display text-3xl font-bold text-[#21281D]">
               Share your project or supplier requirements
             </h2>
-            <p className="text-sm text-[#64748B] leading-relaxed">
+            <p className="text-sm text-[#5C6556] leading-relaxed">
               Every requirement submitted here is stored in PostgreSQL and assigned a live tracking reference for our Hyderabad engineering and procurement desks.
             </p>
           </div>
 
           <Card tone="white" className="p-6 space-y-4">
-            <h3 className="font-display text-base font-bold text-[#172033]">
+            <h3 className="font-display text-base font-bold text-[#21281D]">
               {CONTACT_DETAILS.companyLegalName}
             </h3>
 
             <div className="space-y-3 text-sm text-[#475569]">
               <div className="flex items-start gap-3">
-                <MapPin className="h-4 w-4 text-[#5278D8] mt-1 shrink-0" />
+                <MapPin className="h-4 w-4 text-[#3F5928] mt-1 shrink-0" />
                 <div>
-                  <div className="font-medium text-[#172033]">Hyderabad Pilot Office</div>
+                  <div className="font-medium text-[#21281D]">Hyderabad Pilot Office</div>
                   <div>{CONTACT_DETAILS.hqAddress}</div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Phone className="h-4 w-4 text-[#5278D8] mt-1 shrink-0" />
+                <Phone className="h-4 w-4 text-[#3F5928] mt-1 shrink-0" />
                 <div>
-                  <div className="font-medium text-[#172033]">Direct Desk</div>
+                  <div className="font-medium text-[#21281D]">Direct Desk</div>
                   <div>{CONTACT_DETAILS.phone}</div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Mail className="h-4 w-4 text-[#5278D8] mt-1 shrink-0" />
+                <Mail className="h-4 w-4 text-[#3F5928] mt-1 shrink-0" />
                 <div>
-                  <div className="font-medium text-[#172033]">Enterprise Procurement & 3D Studio</div>
+                  <div className="font-medium text-[#21281D]">Enterprise Procurement & 3D Studio</div>
                   <div>{CONTACT_DETAILS.salesEmail}</div>
-                  <div className="text-xs text-[#64748B] mt-0.5">
+                  <div className="text-xs text-[#5C6556] mt-0.5">
                     Supplier Verification: {CONTACT_DETAILS.supplierEmail}
                   </div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Clock className="h-4 w-4 text-[#5278D8] mt-1 shrink-0" />
+                <Clock className="h-4 w-4 text-[#3F5928] mt-1 shrink-0" />
                 <div>
-                  <div className="font-medium text-[#172033]">Operating Hours</div>
+                  <div className="font-medium text-[#21281D]">Operating Hours</div>
                   <div>{CONTACT_DETAILS.hours}</div>
                 </div>
               </div>
 
               <div className="flex items-start gap-3">
-                <Building2 className="h-4 w-4 text-[#5278D8] mt-1 shrink-0" />
+                <Building2 className="h-4 w-4 text-[#3F5928] mt-1 shrink-0" />
                 <div>
-                  <div className="font-medium text-[#172033]">Active Coverage</div>
-                  <div className="text-xs text-[#64748B]">{CONTACT_DETAILS.pilotCities}</div>
+                  <div className="font-medium text-[#21281D]">Active Coverage</div>
+                  <div className="text-xs text-[#5C6556]">{CONTACT_DETAILS.pilotCities}</div>
                 </div>
               </div>
             </div>
@@ -142,10 +142,10 @@ export function EnquiryAndContactSection() {
         {/* Right: Requirements / Enquiries Form */}
         <Card tone="white" className="lg:col-span-7 p-6 sm:p-8 space-y-5">
           <div>
-            <h3 className="font-display text-xl font-bold text-[#172033]">
+            <h3 className="font-display text-xl font-bold text-[#21281D]">
               Project Requirements & Enquiry Form
             </h3>
-            <p className="text-xs text-[#64748B] mt-1">
+            <p className="text-xs text-[#5C6556] mt-1">
               Provide plot specifications, BOQ material categories, or supplier onboarding details.
             </p>
           </div>
@@ -263,7 +263,7 @@ export function EnquiryAndContactSection() {
                 value={requirementsText}
                 onChange={(e) => setRequirementsText(e.target.value)}
                 placeholder="Describe target delivery location in Hyderabad/India, required materials, BOQ milestones, or 3D design requirements..."
-                className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#172033] focus:border-[#5278D8] focus:outline-none focus:ring-2 focus:ring-[#5278D8]/20"
+                className="w-full rounded-xl border border-[#CBD5E1] bg-white px-3 py-2 text-sm text-[#21281D] focus:border-[#3F5928] focus:outline-none focus:ring-2 focus:ring-[#3F5928]/20"
               />
             </div>
 

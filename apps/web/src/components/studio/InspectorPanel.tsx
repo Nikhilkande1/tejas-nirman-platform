@@ -48,13 +48,13 @@ export function InspectorPanel({
       : validationIssues;
 
   return (
-    <aside className="flex h-full w-80 shrink-0 flex-col border-l border-[#E2E8F0] bg-white">
-      <div className="border-b border-[#E2E8F0] px-3 py-2.5">
+    <aside className="flex h-full w-80 shrink-0 flex-col border-l border-white/75 tn-glass">
+      <div className="border-b border-white/70 px-3 py-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-[#475569]">
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-[#3F5928]">
             {selectedComp ? "Component Inspector" : selectedRoom ? "Room Inspector" : "Plot & Model Settings"}
           </h2>
-          <span className="rounded bg-[#EFF4FF] px-1.5 py-0.5 text-[10px] font-semibold text-[#3B5BDB]">
+          <span className="rounded-full tn-glass-gold px-2 py-0.5 text-[10px] font-semibold text-[#253719]">
             {displayUnit}
           </span>
         </div>

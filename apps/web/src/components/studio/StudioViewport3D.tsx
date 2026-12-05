@@ -284,14 +284,14 @@ export function StudioViewport3D({ canEdit }: { canEdit: boolean }) {
   const activeExplodeMm = explodedEnabled ? explodedOffsetMm : 0;
 
   return (
-    <div className="relative h-full w-full bg-gradient-to-b from-[#EFF5FF] via-[#F8FAFC] to-[#EEF2F7]">
+    <div className="relative h-full w-full bg-gradient-to-br from-[#F7F3E6] via-[#EFF4E8] to-[#EAE5D7]">
       <Canvas
         shadows={!lowPerfMode}
         dpr={lowPerfMode ? [1, 1] : [1, 2]}
         gl={{ localClippingEnabled: true, antialias: !lowPerfMode }}
         onPointerMissed={() => selectComponent(null)}
       >
-        <color attach="background" args={["#F3F7FD"]} />
+        <color attach="background" args={["#F2EFE4"]} />
 
         {cameraProjection === "perspective" ? (
           <PerspectiveCamera makeDefault position={[14, 11, 15]} fov={45} near={0.1} far={250} />
@@ -327,7 +327,7 @@ export function StudioViewport3D({ canEdit }: { canEdit: boolean }) {
           }}
         >
           <planeGeometry args={[plotWM, plotDM]} />
-          <meshStandardMaterial color="#E6EFE8" roughness={0.95} />
+          <meshStandardMaterial color="#E2EAD5" roughness={0.95} />
         </mesh>
 
         {/* Plot perimeter border */}
@@ -354,7 +354,7 @@ export function StudioViewport3D({ canEdit }: { canEdit: boolean }) {
               ]}
             />
           </bufferGeometry>
-          <lineBasicMaterial color="#5278D8" />
+          <lineBasicMaterial color="#3F5928" />
         </lineLoop>
 
         {model.gridVisible && (
@@ -405,15 +405,15 @@ export function StudioViewport3D({ canEdit }: { canEdit: boolean }) {
         <OrbitControls makeDefault enableDamping dampingFactor={0.08} maxPolarAngle={Math.PI / 2 - 0.02} />
       </Canvas>
 
-      {/* Viewport HUD Pill */}
-      <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 rounded-full border border-[#E2E8F0] bg-white/90 px-3 py-1 text-[11px] text-[#475569] shadow-xs backdrop-blur">
+      {/* Viewport Frosted Glass HUD Pill */}
+      <div className="pointer-events-none absolute bottom-3 left-3 flex items-center gap-2 rounded-full tn-glass-dock px-3.5 py-1.5 text-[11px] font-medium text-[#253719]">
         <span>Orbit: Left-drag</span>
         <span>·</span>
         <span>Pan: Right-drag</span>
         <span>·</span>
         <span>Zoom: Scroll</span>
         <span>·</span>
-        <span>
+        <span className="text-[#B8542D] font-semibold">
           Plot: {(model.plotWidthMm / 1000).toFixed(1)}m × {(model.plotDepthMm / 1000).toFixed(1)}m
         </span>
       </div>

@@ -59,10 +59,10 @@ export default function AdminBusinessVerificationPage() {
     <EnterpriseShell>
       <div className="space-y-6">
         <div>
-          <h1 className="font-display text-2xl font-bold text-[#172033]">
+          <h1 className="font-display text-2xl font-bold text-[#21281D]">
             Business Network Manual Verification Queue
           </h1>
-          <p className="text-sm text-[#64748B] mt-1">
+          <p className="text-sm text-[#5C6556] mt-1">
             Platform administration review queue governing public visibility across all 11 business network categories
           </p>
         </div>
@@ -77,7 +77,7 @@ export default function AdminBusinessVerificationPage() {
             {msg && <Alert tone="success">{msg}</Alert>}
 
             {listQuery.isLoading ? (
-              <Card className="p-8 text-sm text-[#64748B]">Loading applications...</Card>
+              <Card className="p-8 text-sm text-[#5C6556]">Loading applications...</Card>
             ) : (
               <div className="space-y-3">
                 {businesses.map((biz) => (
@@ -85,13 +85,13 @@ export default function AdminBusinessVerificationPage() {
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div>
                         <div className="flex items-center gap-2">
-                          <h2 className="font-display text-base font-bold text-[#172033]">
+                          <h2 className="font-display text-base font-bold text-[#21281D]">
                             {biz.businessName}
                           </h2>
                           <Badge tone="sky">{biz.categoryName}</Badge>
                           {biz.demo && <Badge>DEMO</Badge>}
                         </div>
-                        <p className="text-xs text-[#64748B] mt-1">
+                        <p className="text-xs text-[#5C6556] mt-1">
                           {biz.contactName} ({biz.contactEmail}) · {biz.cityName} · Reg:{" "}
                           {biz.registrationNumber ?? "N/A"} · {biz.documents.length} doc(s) attached
                         </p>

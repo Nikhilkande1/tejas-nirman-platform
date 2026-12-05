@@ -232,20 +232,20 @@ export function LayerTreePanel() {
   };
 
   return (
-    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-[#E2E8F0] bg-white">
-      <div className="border-b border-[#E2E8F0] px-3 py-2.5">
+    <aside className="flex h-full w-64 shrink-0 flex-col border-r border-white/75 tn-glass">
+      <div className="border-b border-white/70 px-3 py-2.5">
         <div className="flex items-center justify-between">
-          <h2 className="text-xs font-semibold uppercase tracking-wide text-[#475569]">
-            Layers & Objects ({layers.length})
+          <h2 className="text-xs font-semibold uppercase tracking-wide text-[#3F5928]">
+            Layers &amp; Objects ({layers.length})
           </h2>
-          <span className="text-[11px] text-[#64748B]">{components.length} items</span>
+          <span className="text-[11px] text-[#5C6556]">{components.length} items</span>
         </div>
         <input
           type="search"
           value={filterText}
           onChange={(e) => setFilterText(e.target.value)}
           placeholder="Filter layers or items..."
-          className="mt-2 h-7 w-full rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-2 text-xs text-[#172033] focus:border-[#5278D8] focus:bg-white focus:outline-none"
+          className="mt-2 h-7 w-full rounded-lg border border-white/80 bg-white/70 px-2 text-xs text-[#21281D] focus:border-[#3F5928] focus:bg-white focus:outline-none"
         />
       </div>
       <div className="flex-1 overflow-y-auto p-2">{rootLayers.map((l) => renderLayerNode(l))}</div>

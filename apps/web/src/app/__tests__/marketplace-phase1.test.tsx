@@ -35,7 +35,7 @@ describe("Tejas Nirman Phase 1 Brand Identity & Marketplace Homepage", () => {
     );
   });
 
-  it("renders all SVG logo variants and themes cleanly", () => {
+  it("renders all brand logo variants and themes cleanly", () => {
     const { container } = render(
       <div>
         <TejasNirmanLogo variant="full" theme="light" />
@@ -44,8 +44,12 @@ describe("Tejas Nirman Phase 1 Brand Identity & Marketplace Homepage", () => {
         <TejasNirmanLogo variant="footer" theme="dark" />
       </div>
     );
-    expect(container.querySelectorAll("svg").length).toBe(4);
-    expect(screen.getAllByText(/TEJAS/i).length).toBeGreaterThanOrEqual(3);
+    const images = container.querySelectorAll("img");
+    expect(images.length).toBe(4);
+    images.forEach((img) => {
+      expect(img).toHaveAttribute("src", "/images/brand/tejas-nirman-logo.jpg");
+    });
+    expect(screen.getAllByText(/Tejas/i).length).toBeGreaterThanOrEqual(2);
   });
 
   it("renders homepage hero, interactive search routing, and cost estimator", () => {

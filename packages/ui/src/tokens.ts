@@ -6,27 +6,29 @@ export function cn(...inputs: ClassValue[]): string {
 }
 
 export const BRAND_PALETTE = {
-  forestGreen: "#174C3C",
-  deepGreen: "#10372D",
-  warmIvory: "#F8F7F2",
-  softSand: "#EDE7DA",
-  premiumGold: "#C49A50",
-  charcoal: "#242B29",
+  forestGreen: "#3F5928",
+  deepGreen: "#253719",
+  terracotta: "#B8542D",
+  warmIvory: "#FAF7F0",
+  softSand: "#EDE6D6",
+  premiumGold: "#D4A13E",
+  sunlightGold: "#F2E5AC",
+  charcoal: "#21281D",
   white: "#FFFFFF",
-  mutedStone: "#5C6662"
+  mutedStone: "#5C6556"
 } as const;
 
 export const PASTEL_THEME = {
-  background: "#F8FAFC",
-  surface: "#FFFFFF",
-  skyMist: "#F0F5FF",
-  lavender: "#F2EDFF",
-  sageMint: "#EAF6EE",
-  peachCream: "#FFF2E6",
-  roseCloud: "#FCEEF2",
-  warmIvory: "#F5F2E9",
-  primaryAccent: "#5278D8",
-  secondaryAccent: "#8668D5",
-  textMain: "#172033",
-  textSecondary: "#64748B"
+  background: "#FAF7F0",
+  surface: "rgba(255, 253, 248, 0.78)",
+  skyMist: "#EEF3EC",
+  lavender: "#F4ECE4",
+  sageMint: "#E8F0E3",
+  peachCream: "#FAE9DF",
+  roseCloud: "#F8E5DF",
+  warmIvory: "#F4EFE4",
+  primaryAccent: "#3F5928",
+  secondaryAccent: "#B8542D",
+  textMain: "#21281D",
+  textSecondary: "#5C6556"
 } as const;

@@ -139,7 +139,7 @@ export default function BusinessNetworkPage() {
   const myApplications = useMemo(() => myBusinessesQuery.data ?? [], [myBusinessesQuery.data]);
 
   return (
-    <div className="min-h-screen bg-[#F8F7F2] text-[#242B29]">
+    <div className="min-h-screen bg-[#FAF7F0]/40 text-[#21281D]">
       <MarketplaceHeader />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-12">
@@ -147,13 +147,13 @@ export default function BusinessNetworkPage() {
         <div className="space-y-6">
           <div className="flex flex-wrap items-end justify-between gap-4">
             <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#C49A50]">
+              <span className="text-xs font-semibold uppercase tracking-widest text-[#D4A13E]">
                 Verified B2B Ecosystem · Manual Approval Gate
               </span>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#10372D]">
+              <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#253719]">
                 Tejas Nirman Business Network
               </h1>
-              <p className="text-sm text-[#5C6662]">
+              <p className="text-sm text-[#5C6556]">
                 Discover approved builders, contractors, architects, material manufacturers,
                 construction service providers, and finance partners. New applicants remain private
                 until manually reviewed and approved by Platform Administration.
@@ -161,9 +161,9 @@ export default function BusinessNetworkPage() {
             </div>
             <a
               href="#register-business"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#174C3C] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#10372D]"
+              className="inline-flex items-center gap-2 rounded-xl bg-[#3F5928] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#253719]"
             >
-              <HardHat className="h-4 w-4 text-[#C49A50]" />
+              <HardHat className="h-4 w-4 text-[#D4A13E]" />
               Register Your Business
             </a>
           </div>
@@ -200,11 +200,11 @@ export default function BusinessNetworkPage() {
                 <Link
                   key={portal.title}
                   href={portal.href}
-                  className="rounded-2xl border border-[#EDE7DA] bg-white p-4 space-y-2 hover:border-[#C49A50] transition"
+                  className="rounded-2xl border tn-glass p-4 space-y-2 hover:border-[#D4A13E] transition"
                 >
-                  <Icon className="h-5 w-5 text-[#174C3C]" />
-                  <div className="font-display text-sm font-bold text-[#10372D]">{portal.title}</div>
-                  <p className="text-xs text-[#5C6662]">{portal.desc}</p>
+                  <Icon className="h-5 w-5 text-[#3F5928]" />
+                  <div className="font-display text-sm font-bold text-[#253719]">{portal.title}</div>
+                  <p className="text-xs text-[#5C6556]">{portal.desc}</p>
                 </Link>
               );
             })}
@@ -219,8 +219,8 @@ export default function BusinessNetworkPage() {
               onClick={() => setSelectedCategory("")}
               className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${
                 selectedCategory === ""
-                  ? "bg-[#174C3C] text-white border-[#174C3C]"
-                  : "bg-white text-[#242B29] border-[#EDE7DA] hover:border-[#C49A50]"
+                  ? "bg-[#3F5928] text-white border-[#3F5928]"
+                  : "bg-white text-[#21281D] border-[#EDE6D6] hover:border-[#D4A13E]"
               }`}
             >
               All 11 Categories
@@ -232,8 +232,8 @@ export default function BusinessNetworkPage() {
                 onClick={() => setSelectedCategory(selectedCategory === cat.code ? "" : cat.code)}
                 className={`rounded-full px-3.5 py-1.5 text-xs font-semibold border transition ${
                   selectedCategory === cat.code
-                    ? "bg-[#174C3C] text-white border-[#174C3C]"
-                    : "bg-white text-[#242B29] border-[#EDE7DA] hover:border-[#C49A50]"
+                    ? "bg-[#3F5928] text-white border-[#3F5928]"
+                    : "bg-white text-[#21281D] border-[#EDE6D6] hover:border-[#D4A13E]"
                 }`}
               >
                 {cat.name}
@@ -241,7 +241,7 @@ export default function BusinessNetworkPage() {
             ))}
           </div>
 
-          <Card className="p-4 border-[#EDE7DA] bg-white">
+          <Card className="p-4 tn-glass">
             <div className="relative">
               <Search className="h-4 w-4 text-slate-400 absolute left-3 top-3" />
               <Input
@@ -256,19 +256,19 @@ export default function BusinessNetworkPage() {
           {businessesQuery.isLoading ? (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {[1, 2, 3].map((n) => (
-                <div key={n} className="h-72 rounded-2xl bg-[#EDE7DA]/60 animate-pulse" />
+                <div key={n} className="h-72 rounded-2xl bg-[#EDE6D6]/60 animate-pulse" />
               ))}
             </div>
           ) : businesses.length === 0 ? (
-            <Card className="p-8 text-center border-[#EDE7DA]">
-              <p className="text-sm text-[#5C6662]">
+            <Card className="p-8 text-center border-[#EDE6D6]">
+              <p className="text-sm text-[#5C6556]">
                 No approved businesses match this filter yet.
               </p>
             </Card>
           ) : (
             <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
               {businesses.map((biz) => (
-                <Card key={biz.id} className="overflow-hidden border-[#EDE7DA] bg-white flex flex-col justify-between">
+                <Card key={biz.id} className="overflow-hidden tn-glass flex flex-col justify-between">
                   <div>
                     <SmartImage
                       src={biz.imageUrl}
@@ -277,28 +277,28 @@ export default function BusinessNetworkPage() {
                     />
                     <div className="p-5 space-y-2.5">
                       <div className="flex flex-wrap items-center justify-between gap-2">
-                        <Badge className="bg-[#F8F7F2] text-[#174C3C] border border-[#EDE7DA]">
+                        <Badge className="bg-[#FAF7F0] text-[#3F5928] border border-[#EDE6D6]">
                           {biz.categoryName}
                         </Badge>
                         {biz.demo ? (
-                          <Badge className="bg-[#EDE7DA] text-[#242B29]">DEMO PROFILE</Badge>
+                          <Badge className="bg-[#EDE6D6] text-[#21281D]">DEMO PROFILE</Badge>
                         ) : (
                           <Badge className="bg-[#EAF6EE] text-emerald-800">APPROVED</Badge>
                         )}
                       </div>
-                      <h2 className="font-display text-lg font-bold text-[#10372D]">
+                      <h2 className="font-display text-lg font-bold text-[#253719]">
                         {biz.businessName}
                       </h2>
-                      <p className="text-xs text-[#5C6662]">{biz.specialties}</p>
-                      <div className="text-xs text-[#5C6662] flex items-center gap-1">
-                        <MapPin className="h-3.5 w-3.5 text-[#C49A50]" />
+                      <p className="text-xs text-[#5C6556]">{biz.specialties}</p>
+                      <div className="text-xs text-[#5C6556] flex items-center gap-1">
+                        <MapPin className="h-3.5 w-3.5 text-[#D4A13E]" />
                         {biz.serviceAreasText}
                       </div>
                     </div>
                   </div>
-                  <div className="px-5 pb-4 pt-2 border-t border-[#EDE7DA] flex items-center justify-between text-xs">
-                    <span className="text-[#5C6662]">Ref: {biz.registrationNumber ?? "On File"}</span>
-                    <Link href="/contact" className="font-semibold text-[#174C3C] hover:underline">
+                  <div className="px-5 pb-4 pt-2 border-t border-[#EDE6D6] flex items-center justify-between text-xs">
+                    <span className="text-[#5C6556]">Ref: {biz.registrationNumber ?? "On File"}</span>
+                    <Link href="/contact" className="font-semibold text-[#3F5928] hover:underline">
                       Connect →
                     </Link>
                   </div>
@@ -310,13 +310,13 @@ export default function BusinessNetworkPage() {
 
         {/* Multi-Step Business Registration Onboarding */}
         <section id="register-business" className="scroll-mt-24">
-          <Card className="p-7 border-[#EDE7DA] bg-white space-y-6">
-            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EDE7DA] pb-4">
+          <Card className="p-7 tn-glass space-y-6">
+            <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EDE6D6] pb-4">
               <div>
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#C49A50]">
+                <span className="text-xs font-semibold uppercase tracking-wider text-[#D4A13E]">
                   Manual Verification Workflow · Starts in PENDING Queue
                 </span>
-                <h2 className="font-display text-2xl font-bold text-[#10372D]">
+                <h2 className="font-display text-2xl font-bold text-[#253719]">
                   Register Your Business on Tejas Nirman
                 </h2>
               </div>
@@ -328,8 +328,8 @@ export default function BusinessNetworkPage() {
                     onClick={() => setStep(s as 1 | 2 | 3)}
                     className={`rounded-full px-3.5 py-1.5 text-xs font-semibold ${
                       step === s
-                        ? "bg-[#174C3C] text-white"
-                        : "bg-[#F8F7F2] text-[#5C6662]"
+                        ? "bg-[#3F5928] text-white"
+                        : "bg-[#FAF7F0] text-[#5C6556]"
                     }`}
                   >
                     Step {s}
@@ -517,7 +517,7 @@ export default function BusinessNetworkPage() {
                       className="mt-1"
                     />
                   </div>
-                  <div className="grid gap-4 sm:grid-cols-2 rounded-xl bg-[#F8F7F2] p-4 border border-[#EDE7DA]">
+                  <div className="grid gap-4 sm:grid-cols-2 rounded-xl bg-[#FAF7F0] p-4 border border-[#EDE6D6]">
                     <div>
                       <Label htmlFor="bn-doctype">Supporting Document Type (Optional)</Label>
                       <Select
@@ -534,7 +534,7 @@ export default function BusinessNetworkPage() {
                     <div>
                       <Label htmlFor="bn-docfile">Upload PDF / Image</Label>
                       <div className="mt-1 flex items-center gap-2">
-                        <FileUp className="h-4 w-4 text-[#174C3C]" />
+                        <FileUp className="h-4 w-4 text-[#3F5928]" />
                         <input
                           id="bn-docfile"
                           type="file"
@@ -552,9 +552,9 @@ export default function BusinessNetworkPage() {
                     <Button
                       type="submit"
                       disabled={!isAuthenticated || registerMutation.isPending}
-                      className="bg-[#174C3C] hover:bg-[#10372D] text-white"
+                      className="bg-[#3F5928] hover:bg-[#253719] text-white"
                     >
-                      <CheckCircle2 className="h-4 w-4 mr-1.5 text-[#C49A50]" />
+                      <CheckCircle2 className="h-4 w-4 mr-1.5 text-[#D4A13E]" />
                       {registerMutation.isPending ? "Submitting Application..." : "Submit for Manual Verification"}
                     </Button>
                   </div>
@@ -563,20 +563,20 @@ export default function BusinessNetworkPage() {
             </form>
 
             {isAuthenticated && myApplications.length > 0 && (
-              <div className="border-t border-[#EDE7DA] pt-5 space-y-2.5">
-                <h3 className="font-display text-sm font-bold text-[#10372D]">
+              <div className="border-t border-[#EDE6D6] pt-5 space-y-2.5">
+                <h3 className="font-display text-sm font-bold text-[#253719]">
                   My Submitted Business Verification Status
                 </h3>
                 {myApplications.map((app) => (
                   <div
                     key={app.id}
-                    className="rounded-xl border border-[#EDE7DA] bg-[#F8F7F2] px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs"
+                    className="rounded-xl border tn-glass-soft px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-xs"
                   >
                     <div>
                       <strong>{app.businessName}</strong> · {app.categoryName} · {app.documents.length} doc(s)
-                      {app.reviewerNotes && <span className="ml-2 text-[#5C6662]">({app.reviewerNotes})</span>}
+                      {app.reviewerNotes && <span className="ml-2 text-[#5C6556]">({app.reviewerNotes})</span>}
                     </div>
-                    <Badge className="bg-white text-[#10372D]">{app.verificationStatus}</Badge>
+                    <Badge className="bg-white text-[#253719]">{app.verificationStatus}</Badge>
                   </div>
                 ))}
               </div>
