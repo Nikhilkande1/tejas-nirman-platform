@@ -38,7 +38,7 @@ export function TejasNirmanMark({
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
         src={BRAND_LOGO_SRC}
-        alt="Tejas Nirman — Construct, Build, Manage, Grow"
+        alt="Tejas Nirman"
         className="h-full w-full object-contain object-center"
       />
     </span>
@@ -76,7 +76,7 @@ export function TejasNirmanLogo({
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={BRAND_LOGO_SRC}
-            alt="Tejas Nirman Official Brand Logo — Construct, Build, Manage, Grow"
+            alt="Tejas Nirman Official Brand Logo"
             className="h-24 w-auto sm:h-28 rounded-xl object-contain"
           />
         </div>
@@ -100,9 +100,6 @@ export function TejasNirmanLogo({
             <div className="font-display text-lg font-bold tracking-tight text-white">
               Tejas <span className="text-[#9AB2FF]">Nirman</span>
             </div>
-            <div className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#A8BEFF]">
-              Construct · Build · Manage · Grow
-            </div>
           </div>
         </div>
         <p className={`text-sm max-w-sm leading-relaxed ${subText}`}>
@@ -119,11 +116,6 @@ export function TejasNirmanLogo({
         <div className="font-display text-base sm:text-lg font-bold tracking-tight">
           <span className={primaryText}>Tejas</span>{" "}
           <span className={accentText}>Nirman</span>
-        </div>
-        <div
-          className={`hidden sm:block text-[9.5px] font-semibold tracking-[0.16em] uppercase mt-1 ${subText}`}
-        >
-          Construct · Build · Manage · Grow
         </div>
       </div>
     </div>
