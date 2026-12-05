@@ -16,9 +16,28 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Tejas Nirman | Enterprise Construction, Procurement & 3D Platform",
+  title: {
+    default: "Tejas Nirman | Build. Buy. Design. Finance. All in One Place.",
+    template: "%s | Tejas Nirman"
+  },
   description:
-    "Multi-tenant B2B construction procurement, project execution, supplier verification, and parametric 3D house design platform — Hyderabad pilot & pan-India architecture."
+    "India's Integrated Home, Construction & Property Marketplace. Discover 20 architectural styles, customize 3D house designs, compare Hyderabad properties, source materials, and explore home loans.",
+  openGraph: {
+    title: "Tejas Nirman — India's Integrated Home, Construction & Property Marketplace",
+    description:
+      "From Dream Home to Reality — Everything Under One Roof. Explore homes, 3D parametric builder, verified construction materials, builders, and home finance.",
+    type: "website",
+    locale: "en_IN",
+    siteName: "Tejas Nirman",
+    images: [
+      {
+        url: "/images/hero/hero-luxury-residence.jpg",
+        width: 1280,
+        height: 720,
+        alt: "Tejas Nirman Contemporary Luxury Residence"
+      }
+    ]
+  }
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -5,7 +5,15 @@ export const OrgTypes = [
   "CONTRACTOR",
   "ARCHITECT_FIRM",
   "SUPPLIER",
-  "ENTERPRISE_BUYER"
+  "ENTERPRISE_BUYER",
+  "FINANCE_PARTNER",
+  "MANUFACTURER",
+  "MATERIAL_DEALER",
+  "DISTRIBUTOR",
+  "CONSTRUCTION_SERVICE",
+  "INTERIOR_DESIGNER",
+  "STRUCTURAL_ENGINEER",
+  "PROPERTY_DEVELOPER"
 ] as const;
 
 export type OrgType = (typeof OrgTypes)[number];
@@ -325,6 +333,7 @@ export * from "./procurement";
 export * from "./design";
 export * from "./enquiry";
 export * from "./project-control";
+export * from "./marketplace";
 
 export const createRoleSchema = z.object({
   code: z

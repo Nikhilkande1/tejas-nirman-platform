@@ -19,6 +19,8 @@ function LoginContent() {
   const searchParams = useSearchParams();
   const queryClient = useQueryClient();
   const [serverError, setServerError] = useState<string | null>(null);
+  const initialPortal = (searchParams.get("portal") || "business") as "customer" | "business" | "supplier" | "finance" | "admin";
+  const [portal, setPortal] = useState<"customer" | "business" | "supplier" | "finance" | "admin">(initialPortal);
 
   const {
     register,
@@ -43,22 +45,59 @@ function LoginContent() {
       });
       queryClient.setQueryData(AUTH_QUERY_KEY, res.data);
       const next = searchParams.get("next");
-      router.push(next && next.startsWith("/") ? next : "/app");
+      if (next && next.startsWith("/")) {
+        router.push(next);
+        return;
+      }
+      if (portal === "finance" || res.data.activeOrganization?.orgType === "FINANCE_PARTNER") {
+        router.push("/portal/finance");
+      } else if (portal === "supplier" || res.data.activeOrganization?.orgType === "SUPPLIER") {
+        router.push("/supplier/catalog");
+      } else if (portal === "admin" && res.data.platformRoles?.includes("PLATFORM_ADMIN")) {
+        router.push("/admin/businesses");
+      } else if (portal === "customer" && !res.data.activeOrganization) {
+        router.push("/explore-homes");
+      } else {
+        router.push("/app");
+      }
     } catch (err) {
       setServerError(err instanceof ApiClientError ? err.message : "Unable to sign in right now.");
     }
   };
 
   return (
-    <div className="min-h-screen bg-[#F8FAFC] flex flex-col">
+    <div className="min-h-screen bg-[#F8F7F2] flex flex-col">
       <PublicHeader />
       <main className="flex-1 flex items-center justify-center p-4 sm:p-8">
-        <Card className="w-full max-w-md p-7 sm:p-8 space-y-6">
+        <Card className="w-full max-w-md p-7 sm:p-8 space-y-5 border-[#EDE7DA]">
           <div className="space-y-1.5">
-            <h1 className="font-display text-2xl font-bold text-[#172033]">Sign in to Tejas Nirman</h1>
-            <p className="text-sm text-[#64748B]">
-              Access your enterprise construction and procurement workspace.
+            <h1 className="font-display text-2xl font-bold text-[#10372D]">Sign in to Tejas Nirman</h1>
+            <p className="text-sm text-[#5C6662]">
+              Choose your portal role and sign in with your verified account.
             </p>
+          </div>
+
+          <div className="grid grid-cols-5 gap-1 rounded-xl bg-[#F8F7F2] p-1 border border-[#EDE7DA]">
+            {[
+              { id: "customer", label: "Customer" },
+              { id: "business", label: "Business" },
+              { id: "supplier", label: "Supplier" },
+              { id: "finance", label: "Finance" },
+              { id: "admin", label: "Admin" }
+            ].map((p) => (
+              <button
+                key={p.id}
+                type="button"
+                onClick={() => setPortal(p.id as typeof portal)}
+                className={`rounded-lg py-1.5 text-[11px] font-semibold transition ${
+                  portal === p.id
+                    ? "bg-[#174C3C] text-white"
+                    : "text-[#5C6662] hover:text-[#10372D]"
+                }`}
+              >
+                {p.label}
+              </button>
+            ))}
           </div>
 
           {serverError && <Alert tone="error">{serverError}</Alert>}
@@ -124,6 +163,16 @@ function LoginContent() {
                 className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-1.5 text-left hover:border-[#5278D8] hover:bg-[#EFF4FF]"
               >
                 <strong>Approved Supplier:</strong> sales@telanganacements.in
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setPortal("finance");
+                  fillDemoAccount("finance@deccanhfc.in");
+                }}
+                className="rounded-lg border border-slate-200 bg-[#F8FAFC] px-2.5 py-1.5 text-left hover:border-[#174C3C] hover:bg-[#EAF6EE]/60"
+              >
+                <strong>Finance Partner:</strong> finance@deccanhfc.in
               </button>
               <button
                 type="button"

@@ -1,0 +1,9 @@
+<svg width="800" height="500" viewBox="0 0 800 500" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="500" fill="#EDE7DA"/>
+  <rect x="40" y="40" width="720" height="420" rx="24" fill="#F8F7F2" stroke="#174C3C" stroke-opacity="0.16" stroke-width="2"/>
+  <path d="M220 340L400 180L580 340" stroke="#C49A50" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M270 295V380H530V295" stroke="#174C3C" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M350 380V320H450V380" stroke="#174C3C" stroke-opacity="0.7" stroke-width="5"/>
+  <circle cx="400" cy="245" r="10" fill="#C49A50"/>
+  <text x="400" y="425" text-anchor="middle" fill="#242B29" font-family="sans-serif" font-size="16" font-weight="600" letter-spacing="2">TEJAS NIRMAN · ARCHITECTURAL PREVIEW</text>
+</svg>

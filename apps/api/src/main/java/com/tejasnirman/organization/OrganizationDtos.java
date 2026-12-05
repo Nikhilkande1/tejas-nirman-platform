@@ -24,7 +24,7 @@ public final class OrganizationDtos {
 
     public record CreateOrganizationRequest(
             @NotBlank @Size(min = 2, max = 160) String name,
-            @NotBlank @Pattern(regexp = "^(BUILDER_DEVELOPER|CONTRACTOR|ARCHITECT_FIRM|SUPPLIER|ENTERPRISE_BUYER)$")
+            @NotBlank @Pattern(regexp = "^(BUILDER_DEVELOPER|CONTRACTOR|ARCHITECT_FIRM|SUPPLIER|ENTERPRISE_BUYER|FINANCE_PARTNER|MANUFACTURER|MATERIAL_DEALER|DISTRIBUTOR|CONSTRUCTION_SERVICE|INTERIOR_DESIGNER|STRUCTURAL_ENGINEER|PROPERTY_DEVELOPER)$")
             String orgType,
             @NotNull UUID primaryCityId,
             @Pattern(regexp = "^$|^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$", message = "Invalid GSTIN")
@@ -40,7 +40,7 @@ public final class OrganizationDtos {
 
     public record UpdateOrganizationRequest(
             @NotBlank @Size(min = 2, max = 160) String name,
-            @NotBlank @Pattern(regexp = "^(BUILDER_DEVELOPER|CONTRACTOR|ARCHITECT_FIRM|SUPPLIER|ENTERPRISE_BUYER)$")
+            @NotBlank @Pattern(regexp = "^(BUILDER_DEVELOPER|CONTRACTOR|ARCHITECT_FIRM|SUPPLIER|ENTERPRISE_BUYER|FINANCE_PARTNER|MANUFACTURER|MATERIAL_DEALER|DISTRIBUTOR|CONSTRUCTION_SERVICE|INTERIOR_DESIGNER|STRUCTURAL_ENGINEER|PROPERTY_DEVELOPER)$")
             String orgType,
             @NotNull UUID primaryCityId,
             @Pattern(regexp = "^$|^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$", message = "Invalid GSTIN")

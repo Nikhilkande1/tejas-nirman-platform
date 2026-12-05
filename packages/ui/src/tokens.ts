@@ -5,6 +5,17 @@ export function cn(...inputs: ClassValue[]): string {
   return twMerge(clsx(inputs));
 }
 
+export const BRAND_PALETTE = {
+  forestGreen: "#174C3C",
+  deepGreen: "#10372D",
+  warmIvory: "#F8F7F2",
+  softSand: "#EDE7DA",
+  premiumGold: "#C49A50",
+  charcoal: "#242B29",
+  white: "#FFFFFF",
+  mutedStone: "#5C6662"
+} as const;
+
 export const PASTEL_THEME = {
   background: "#F8FAFC",
   surface: "#FFFFFF",

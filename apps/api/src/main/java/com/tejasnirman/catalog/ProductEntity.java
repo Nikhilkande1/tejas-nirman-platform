@@ -36,6 +36,12 @@ public class ProductEntity {
     @Column(nullable = false, length = 24)
     private String status;
 
+    @Column(name = "image_url", length = 500)
+    private String imageUrl;
+
+    @Column(name = "is_demo", nullable = false)
+    private boolean demo;
+
     @Version
     @Column(nullable = false)
     private long version;
@@ -64,6 +70,10 @@ public class ProductEntity {
     public void setGstRate(BigDecimal gstRate) { this.gstRate = gstRate; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
+    public String getImageUrl() { return imageUrl; }
+    public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
+    public boolean isDemo() { return demo; }
+    public void setDemo(boolean demo) { this.demo = demo; }
     public long getVersion() { return version; }
     public void setVersion(long version) { this.version = version; }
     public OffsetDateTime getCreatedAt() { return createdAt; }

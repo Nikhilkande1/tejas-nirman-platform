@@ -69,12 +69,16 @@ public class SecurityConfig {
                                 "/api/v1/auth/logout",
                                 "/api/v1/auth/forgot-password",
                                 "/api/v1/auth/reset-password",
-                                "/api/v1/public/enquiries"
+                                "/api/v1/public/enquiries",
+                                "/api/v1/marketplace/properties/*/enquiries",
+                                "/api/v1/marketplace/emi-calculate",
+                                "/api/v1/marketplace/loan-enquiries"
                         ).permitAll()
                         .requestMatchers(HttpMethod.GET,
                                 "/api/v1/reference/cities",
                                 "/api/v1/catalog/**",
                                 "/api/v1/suppliers/approved",
+                                "/api/v1/marketplace/**",
                                 "/actuator/health",
                                 "/v3/api-docs/**",
                                 "/swagger-ui/**",

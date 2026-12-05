@@ -20,6 +20,12 @@
     --tn-secondary: #8668D5;
     --tn-text: #172033;
     --tn-text-muted: #64748B;
+    --tn-brand-forest: #174C3C;
+    --tn-brand-deep: #10372D;
+    --tn-brand-ivory: #F8F7F2;
+    --tn-brand-sand: #EDE7DA;
+    --tn-brand-gold: #C49A50;
+    --tn-brand-charcoal: #242B29;
   }
 
   html {

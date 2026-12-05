@@ -12,6 +12,7 @@ import {
   FolderKanban,
   GanttChartSquare,
   Inbox,
+  Landmark,
   LayoutDashboard,
   LogOut,
   Package,
@@ -28,39 +29,36 @@ import {
   UsersRound
 } from "lucide-react";
 import { Badge, Button, Card, Select, Skeleton } from "@tejas-nirman/ui";
+import { TejasNirmanLogo, TejasNirmanMark } from "@/components/brand/TejasNirmanLogo";
 import { useAuth } from "@/lib/auth-provider";
 
 export function PublicHeader() {
   const { isAuthenticated, user } = useAuth();
 
   return (
-    <header className="sticky top-0 z-40 border-b border-slate-200/80 bg-white/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-[#EDE7DA] bg-[#F8F7F2]/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#5278D8]/30 rounded-xl px-1">
-          <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#5278D8] to-[#8668D5] text-white font-bold text-sm shadow-sm">
-            TN
-          </div>
-          <span className="font-display text-lg font-bold text-[#172033]">
-            Tejas <span className="text-[#5278D8]">Nirman</span>
+        <Link href="/" className="rounded-xl px-1 py-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#174C3C]">
+          <span className="hidden sm:inline-flex">
+            <TejasNirmanLogo variant="horizontal" theme="light" />
+          </span>
+          <span className="inline-flex sm:hidden">
+            <TejasNirmanLogo variant="compact" theme="light" />
           </span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-6 text-sm font-medium text-[#64748B]">
-          <Link href="/#capabilities" className="hover:text-[#172033] transition-colors">
-            Platform
-          </Link>
-          <Link href="/#hyderabad-pilot" className="hover:text-[#172033] transition-colors">
-            Hyderabad Pilot
-          </Link>
-          <Link href="/#security" className="hover:text-[#172033] transition-colors">
-            Enterprise Security
-          </Link>
-          <Link href="/contact" className="hover:text-[#172033] transition-colors">
-            Requirements & Contact
-          </Link>
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-5 text-xs font-medium text-[#242B29]/80">
+          <Link href="/" className="hover:text-[#174C3C] transition-colors">Home</Link>
+          <Link href="/explore-homes" className="hover:text-[#174C3C] transition-colors">Explore Homes</Link>
+          <Link href="/build-your-home" className="hover:text-[#174C3C] transition-colors">Build Your Home</Link>
+          <Link href="/properties" className="hover:text-[#174C3C] transition-colors">Properties</Link>
+          <Link href="/construction-services" className="hover:text-[#174C3C] transition-colors">Construction</Link>
+          <Link href="/materials" className="hover:text-[#174C3C] transition-colors">Materials</Link>
+          <Link href="/home-loans" className="hover:text-[#174C3C] transition-colors">Home Loans</Link>
+          <Link href="/business-network" className="hover:text-[#174C3C] transition-colors">Business Network</Link>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5">
           {isAuthenticated && user ? (
             <Link href="/app">
               <Button size="sm">Open Workspace</Button>
@@ -68,10 +66,10 @@ export function PublicHeader() {
           ) : (
             <>
               <Link href="/login">
-                <Button variant="ghost" size="sm">Sign In</Button>
+                <Button variant="ghost" size="sm">Login / Register</Button>
               </Link>
-              <Link href="/register">
-                <Button size="sm">Get Started</Button>
+              <Link href="/business-network#register-business">
+                <Button size="sm" className="bg-[#174C3C] hover:bg-[#10372D] text-white">List Your Business</Button>
               </Link>
             </>
           )}
@@ -156,12 +154,10 @@ export function EnterpriseShell({
         <div className="space-y-6">
           <div className="flex items-center justify-between">
             <Link href="/app/dashboard" className="flex items-center gap-2.5">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#5278D8] to-[#8668D5] text-white font-bold text-sm">
-                TN
-              </div>
+              <TejasNirmanMark size={36} theme="light" />
               <div>
-                <div className="font-display text-base font-bold text-[#172033]">Tejas Nirman</div>
-                <div className="text-[11px] font-medium text-[#64748B]">Enterprise Console</div>
+                <div className="font-display text-base font-bold text-[#10372D]">Tejas Nirman</div>
+                <div className="text-[11px] font-medium text-[#5C6662]">Enterprise Console</div>
               </div>
             </Link>
           </div>
@@ -252,7 +248,26 @@ export function EnterpriseShell({
               </div>
             )}
 
-            {user.platformRoles?.some((r) => r === "SUPPLIER_REVIEWER" || r === "PLATFORM_SUPER_ADMIN") && (
+            {(user.activeOrganization?.orgType === "FINANCE_PARTNER" || hasPermission("finance:read")) && (
+              <div className="pt-3 mt-3 border-t border-slate-100 space-y-1">
+                <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-emerald-800">
+                  Finance Partner
+                </div>
+                <Link
+                  href="/portal/finance"
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
+                    pathname === "/portal/finance"
+                      ? "bg-[#EAF6EE] text-emerald-800"
+                      : "text-[#64748B] hover:bg-slate-50 hover:text-[#172033]"
+                  }`}
+                >
+                  <Landmark className="h-4 w-4 shrink-0" />
+                  <span>Finance Workbench</span>
+                </Link>
+              </div>
+            )}
+
+            {user.platformRoles?.some((r) => r === "SUPPLIER_REVIEWER" || r === "PLATFORM_SUPER_ADMIN" || r === "PLATFORM_ADMIN") && (
               <div className="pt-3 mt-3 border-t border-slate-100 space-y-1">
                 <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-amber-700">
                   Platform Admin
@@ -267,6 +282,17 @@ export function EnterpriseShell({
                 >
                   <ShieldAlert className="h-4 w-4 shrink-0" />
                   <span>Supplier Review Queue</span>
+                </Link>
+                <Link
+                  href="/admin/businesses"
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-colors ${
+                    pathname === "/admin/businesses"
+                      ? "bg-[#FFF2E6] text-amber-800"
+                      : "text-[#64748B] hover:bg-slate-50 hover:text-[#172033]"
+                  }`}
+                >
+                  <Building2 className="h-4 w-4 shrink-0" />
+                  <span>Business Verification Queue</span>
                 </Link>
               </div>
             )}
