@@ -4,7 +4,9 @@ import React, { useState } from "react";
 import { Building2, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import type { CreateEnquiryRequest, EnquiryView } from "@tejas-nirman/contracts";
 import { Alert, Badge, Button, Card, Input, Label, Select } from "@tejas-nirman/ui";
+import { SmartImage } from "@/components/ui/SmartImage";
 import { ApiClientError, apiRequest } from "@/lib/api-client";
+import { MEDIA_MANIFEST } from "@/lib/media-manifest";
 
 export const CONTACT_DETAILS = {
   companyLegalName: "Tejas Nirman Infrastructure Technologies Pvt Ltd",
@@ -87,10 +89,17 @@ export function EnquiryAndContactSection() {
             </p>
           </div>
 
-          <Card tone="white" className="p-6 space-y-4">
-            <h3 className="font-display text-base font-bold text-[#1E2433]">
-              {CONTACT_DETAILS.companyLegalName}
-            </h3>
+          <Card tone="white" className="overflow-hidden tn-glass">
+            <SmartImage
+              src={MEDIA_MANIFEST.boutiqueCommercialBay.src}
+              alt="Tejas Nirman Hyderabad Banjara Hills Advisory Office"
+              aspectClass="aspect-[21/9]"
+              caption="Hyderabad Engineering & Procurement Desk"
+            />
+            <div className="p-6 space-y-4">
+              <h3 className="font-display text-base font-bold text-[#1E2433]">
+                {CONTACT_DETAILS.companyLegalName}
+              </h3>
 
             <div className="space-y-3 text-sm text-[#475569]">
               <div className="flex items-start gap-3">
@@ -135,6 +144,7 @@ export function EnquiryAndContactSection() {
                   <div className="text-xs text-[#636E85]">{CONTACT_DETAILS.pilotCities}</div>
                 </div>
               </div>
+            </div>
             </div>
           </Card>
         </div>

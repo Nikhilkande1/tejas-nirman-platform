@@ -9,8 +9,10 @@ import type { CreateDesignRequest, DesignDetailView, DesignSummaryView } from "@
 import { createStarterDesignModel } from "@tejas-nirman/design-engine";
 import { Alert, Button, Card, EmptyState, Input, Label, Skeleton } from "@tejas-nirman/ui";
 import { EnterpriseShell } from "@/components/AppShell";
+import { SmartImage } from "@/components/ui/SmartImage";
 import { apiRequest, ApiClientError } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-provider";
+import { MEDIA_MANIFEST } from "@/lib/media-manifest";
 
 export default function StudioDashboardPage() {
   const router = useRouter();
@@ -174,11 +176,24 @@ export default function StudioDashboardPage() {
             />
           ) : (
             <div className="grid gap-4 md:grid-cols-3">
-              {designsQuery.data.map((design) => (
+              {designsQuery.data.map((design, idx) => {
+                const thumbs = [
+                  MEDIA_MANIFEST.heroLuxuryResidence.src,
+                  MEDIA_MANIFEST.minimalistDuplex.src,
+                  MEDIA_MANIFEST.southIndianVilla.src
+                ];
+                return (
                 <div
                   key={design.id}
-                  className="flex flex-col justify-between rounded-xl border border-[#E2E8F0] bg-[#EEF2FA] p-4 transition hover:border-[#5D7CE6]"
+                  className="flex flex-col justify-between overflow-hidden rounded-2xl border border-white/85 tn-glass-soft transition hover:border-[#5D7CE6]"
                 >
+                  <SmartImage
+                    src={thumbs[idx % thumbs.length]!}
+                    alt={design.title}
+                    aspectClass="aspect-[16/9]"
+                    caption={`v${design.currentVersionNumber} · Parametric`}
+                  />
+                  <div className="p-4 flex-1 flex flex-col justify-between">
                   <div>
                     <div className="flex items-start justify-between gap-2">
                       <h3 className="font-semibold text-[#1E2433]">{design.title}</h3>
@@ -199,14 +214,16 @@ export default function StudioDashboardPage() {
                   <div className="mt-4">
                     <Link
                       href={`/studio/${design.id}`}
-                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#5D7CE6] px-3 py-2 text-xs font-medium text-white hover:bg-[#4F6EE0]"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-gradient-to-r from-[#7896F6] to-[#5D7CE6] px-3 py-2 text-xs font-semibold text-white shadow-xs hover:brightness-105"
                     >
                       Open in Studio
                       <ExternalLink className="h-3.5 w-3.5" />
                     </Link>
                   </div>
+                  </div>
                 </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </Card>

@@ -200,8 +200,8 @@ export function MarketplaceFooter() {
         </div>
       </div>
 
-      <div className="border-t border-white/10 bg-[#0B2820]">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#EDE7DA]/70">
+      <div className="border-t border-white/10 bg-[#0E1525]">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#C5D1EE]/75">
           <p>
             © {new Date().getFullYear()} Tejas Nirman. All demo listings and sample finance estimates are clearly labeled DEMO and are not underwriting offers.
           </p>

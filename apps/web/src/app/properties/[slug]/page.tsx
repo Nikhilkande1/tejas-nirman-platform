@@ -82,29 +82,30 @@ export default function PropertyDetailPage() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F8F7F2] text-[#242B29]">
+    <div className="min-h-screen bg-[#EEF2FA]/40 text-[#1E2433]">
       <MarketplaceHeader />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <Link
           href="/properties"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#174C3C] hover:underline"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5D7CE6] hover:underline"
         >
           <ArrowLeft className="h-4 w-4" /> Back to Properties Marketplace
         </Link>
 
         {propQuery.isLoading ? (
-          <div className="h-96 rounded-3xl bg-[#EDE7DA]/60 animate-pulse" />
+          <div className="h-96 rounded-3xl bg-[#E3EAF8]/60 animate-pulse" />
         ) : propQuery.isError || !prop ? (
           <Alert tone="error">Property listing could not be found.</Alert>
         ) : (
           <div className="grid lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-7 space-y-5">
-              <div className="rounded-3xl overflow-hidden border border-[#EDE7DA] bg-white">
+              <div className="rounded-3xl overflow-hidden tn-glass p-2">
                 <SmartImage
                   src={prop.primaryImageUrl}
                   alt={prop.title}
                   aspectClass="aspect-[16/10]"
+                  className="rounded-2xl"
                   priority
                   caption={`${prop.listingMode} · ${prop.propertyType.replace("_", " ")} (${prop.verificationStatus})`}
                 />
@@ -112,70 +113,70 @@ export default function PropertyDetailPage() {
               {prop.galleryImages.length > 0 && (
                 <div className="grid grid-cols-2 gap-4">
                   {prop.galleryImages.map((img, i) => (
-                    <div key={`${img}-${i}`} className="rounded-2xl overflow-hidden border border-[#EDE7DA] bg-white">
-                      <SmartImage src={img} alt={`${prop.title} view ${i + 1}`} aspectClass="aspect-[16/10]" />
+                    <div key={`${img}-${i}`} className="rounded-2xl overflow-hidden tn-glass p-1.5">
+                      <SmartImage src={img} alt={`${prop.title} view ${i + 1}`} aspectClass="aspect-[16/10]" className="rounded-xl" />
                     </div>
                   ))}
                 </div>
               )}
 
-              <Card className="p-6 border-[#EDE7DA] bg-white space-y-4">
+              <Card className="p-6 tn-glass space-y-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <Badge className="bg-[#EDE7DA] text-[#242B29]">{prop.verificationStatus}</Badge>
-                  <span className="text-xs text-[#5C6662] inline-flex items-center gap-1">
-                    <MapPin className="h-3.5 w-3.5 text-[#C49A50]" />
+                  <Badge className="bg-[#E3EAF8] text-[#1E2433]">{prop.verificationStatus}</Badge>
+                  <span className="text-xs text-[#636E85] inline-flex items-center gap-1">
+                    <MapPin className="h-3.5 w-3.5 text-[#7896F6]" />
                     {prop.locality}, {prop.cityName}
                   </span>
                 </div>
-                <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#10372D]">
+                <h1 className="font-display text-2xl sm:text-3xl font-bold text-[#1E2433]">
                   {prop.title}
                 </h1>
-                <div className="font-display text-2xl font-bold text-[#174C3C]">
+                <div className="font-display text-2xl font-bold text-[#5D7CE6]">
                   {formatPropPrice(prop)}
                 </div>
-                <p className="text-sm text-[#5C6662]">{prop.highlights}</p>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl bg-[#F8F7F2] p-4 text-xs">
+                <p className="text-sm text-[#636E85]">{prop.highlights}</p>
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 rounded-2xl tn-glass-soft p-4 text-xs">
                   <div className="flex items-center gap-1.5">
-                    <Maximize2 className="h-4 w-4 text-[#174C3C]" />
+                    <Maximize2 className="h-4 w-4 text-[#5D7CE6]" />
                     <span>{prop.areaSqft.toLocaleString("en-IN")} sq ft</span>
                   </div>
                   {prop.bedrooms > 0 && (
                     <div className="flex items-center gap-1.5">
-                      <BedDouble className="h-4 w-4 text-[#174C3C]" />
+                      <BedDouble className="h-4 w-4 text-[#5D7CE6]" />
                       <span>{prop.bedrooms} Bed</span>
                     </div>
                   )}
                   {prop.bathrooms > 0 && (
                     <div className="flex items-center gap-1.5">
-                      <Bath className="h-4 w-4 text-[#174C3C]" />
+                      <Bath className="h-4 w-4 text-[#5D7CE6]" />
                       <span>{prop.bathrooms} Bath</span>
                     </div>
                   )}
                   {prop.facing && (
                     <div className="flex items-center gap-1.5">
-                      <Compass className="h-4 w-4 text-[#C49A50]" />
+                      <Compass className="h-4 w-4 text-[#7896F6]" />
                       <span>{prop.facing}</span>
                     </div>
                   )}
-                  <div className="col-span-2 flex items-center gap-1.5 text-[#5C6662]">
-                    <Building2 className="h-4 w-4 text-[#174C3C]" />
+                  <div className="col-span-2 flex items-center gap-1.5 text-[#636E85]">
+                    <Building2 className="h-4 w-4 text-[#5D7CE6]" />
                     <span>{prop.addressSummary}</span>
                   </div>
                 </div>
                 <div className="pt-2">
                   <Link
                     href="/home-loans"
-                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#174C3C] hover:underline"
+                    className="inline-flex items-center gap-2 text-xs font-semibold text-[#5D7CE6] hover:underline"
                   >
-                    <Landmark className="h-4 w-4 text-[#C49A50]" />
+                    <Landmark className="h-4 w-4 text-[#7896F6]" />
                     Calculate Home Purchase / Plot Loan EMI →
                   </Link>
                 </div>
               </Card>
             </div>
 
-            <Card className="lg:col-span-5 p-6 border-[#EDE7DA] bg-white space-y-4">
-              <h2 className="font-display text-xl font-bold text-[#10372D]">
+            <Card className="lg:col-span-5 p-6 tn-glass space-y-4">
+              <h2 className="font-display text-xl font-bold text-[#1E2433]">
                 Request Property Details / Site Visit
               </h2>
               {errMsg && <Alert tone="error">{errMsg}</Alert>}
@@ -212,13 +213,13 @@ export default function PropertyDetailPage() {
                     rows={3}
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
-                    className="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm"
+                    className="w-full rounded-xl border border-white/85 bg-white/70 px-3 py-2 text-sm backdrop-blur-md focus:border-[#5D7CE6] focus:outline-none"
                   />
                 </div>
                 <Button
                   type="submit"
                   disabled={enquiryMutation.isPending}
-                  className="w-full bg-[#174C3C] hover:bg-[#10372D] text-white"
+                  className="w-full"
                 >
                   <Send className="h-4 w-4 mr-1.5" />
                   Submit Property Enquiry

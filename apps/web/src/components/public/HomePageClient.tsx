@@ -85,6 +85,7 @@ const FEATURED_STYLES = [
 
 const FEATURED_PROPERTIES = [
   {
+    slug: "kokapet-sky-villa-01",
     title: "Deccan Crest Courtyard Villa",
     location: "Kokapet, Hyderabad",
     price: "₹2.85 Cr",
@@ -94,6 +95,7 @@ const FEATURED_PROPERTIES = [
     badge: "DEMO LISTING"
   },
   {
+    slug: "narsingi-duplex-03",
     title: "Narsingi Sky Garden Duplex",
     location: "Narsingi, Hyderabad",
     price: "₹1.72 Cr",
@@ -103,6 +105,7 @@ const FEATURED_PROPERTIES = [
     badge: "DEMO LISTING"
   },
   {
+    slug: "gachibowli-plot-02",
     title: "Gachibowli Corner Residential Plot",
     location: "Gachibowli, Hyderabad",
     price: "₹1.35 Cr",
@@ -119,31 +122,34 @@ const FEATURED_PROFESSIONALS = [
     category: "Builders & Turnkey Contractors",
     city: "Banjara Hills, Hyderabad",
     specialty: "G+1 to G+4 Villas & Boutique Apartments",
-    badge: "DEMO · VERIFIED WORKSPACE"
+    badge: "DEMO · VERIFIED WORKSPACE",
+    image: MEDIA_MANIFEST.boutiqueCommercialBay.src
   },
   {
     name: "Studio Nava Vastu & Architecture",
     category: "Architects & Interior Designers",
     city: "Jubilee Hills, Hyderabad",
     specialty: "Courtyard Contemporaries & Passive Cooling",
-    badge: "DEMO PROFILE"
+    badge: "DEMO PROFILE",
+    image: MEDIA_MANIFEST.staircaseHomeOffice.src
   },
   {
     name: "Telangana Structural Associates",
     category: "Structural Engineers",
     city: "Madhapur, Hyderabad",
     specialty: "IS 456 RCC & Foundation Engineering",
-    badge: "DEMO PROFILE"
+    badge: "DEMO PROFILE",
+    image: MEDIA_MANIFEST.foundationBrickworkSite.src
   }
 ];
 
 const MATERIAL_CATEGORIES = [
-  { name: "OPC 53 / PPC Cement", unit: "50 kg Bag", indicative: "₹365 – ₹415", icon: Package },
-  { name: "Fe 550D TMT Steel", unit: "Metric Ton", indicative: "₹61,500 – ₹66,000", icon: Hammer },
-  { name: "AAC Blocks (200mm)", unit: "Cubic Meter", indicative: "₹3,850 – ₹4,250", icon: Layers },
-  { name: "Vitrified & Ceramic Tiles", unit: "Sq Ft", indicative: "₹58 – ₹165", icon: Compass },
-  { name: "Exterior & Interior Paints", unit: "20L Bucket", indicative: "₹3,400 – ₹7,900", icon: PaintBucket },
-  { name: "FRLS Copper & Switchgear", unit: "Coils / Unit", indicative: "₹1,450 – ₹6,800", icon: Wrench }
+  { name: "OPC 53 / PPC Cement", unit: "50 kg Bag", indicative: "₹365 – ₹415", icon: Package, image: MEDIA_MANIFEST.materialsDepot.src },
+  { name: "Fe 550D TMT Steel", unit: "Metric Ton", indicative: "₹61,500 – ₹66,000", icon: Hammer, image: MEDIA_MANIFEST.rccSteelConstruction.src },
+  { name: "AAC Blocks (200mm)", unit: "Cubic Meter", indicative: "₹3,850 – ₹4,250", icon: Layers, image: MEDIA_MANIFEST.foundationBrickworkSite.src },
+  { name: "Vitrified & Ceramic Tiles", unit: "Sq Ft", indicative: "₹58 – ₹165", icon: Compass, image: MEDIA_MANIFEST.luxuryLivingKitchen.src },
+  { name: "Exterior & Interior Paints", unit: "20L Bucket", indicative: "₹3,400 – ₹7,900", icon: PaintBucket, image: MEDIA_MANIFEST.renovationInteriors.src },
+  { name: "FRLS Copper & Switchgear", unit: "Coils / Unit", indicative: "₹1,450 – ₹6,800", icon: Wrench, image: MEDIA_MANIFEST.industrialLoftHouse.src }
 ];
 
 export function HomePageClient() {
@@ -494,7 +500,7 @@ export function HomePageClient() {
                         {prop.price}
                       </span>
                       <Link
-                        href="/properties"
+                        href={`/properties/${prop.slug}`}
                         className="text-xs font-semibold text-[#6685F0] hover:underline"
                       >
                         Enquire Details →
@@ -547,7 +553,14 @@ export function HomePageClient() {
           </div>
 
           {/* Construction Cost Estimator */}
-          <div className="lg:col-span-5 rounded-3xl tn-glass p-8 flex flex-col justify-between gap-5">
+          <div className="lg:col-span-5 rounded-3xl tn-glass overflow-hidden flex flex-col justify-between">
+            <SmartImage
+              src={MEDIA_MANIFEST.foundationBrickworkSite.src}
+              alt={MEDIA_MANIFEST.foundationBrickworkSite.alt}
+              aspectClass="aspect-[21/9]"
+              caption="Indicative Construction Planning Benchmark"
+            />
+            <div className="p-7 flex-1 flex flex-col justify-between gap-5">
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#6685F0]">
                 <Calculator className="h-4 w-4" /> Indicative Estimate Tool
@@ -641,6 +654,7 @@ export function HomePageClient() {
             >
               Generate 3D Model &amp; Custom BOQ <ArrowRight className="h-4 w-4" />
             </Link>
+            </div>
           </div>
         </section>
 
@@ -669,21 +683,24 @@ export function HomePageClient() {
                 {FEATURED_PROFESSIONALS.map((pro) => (
                   <div
                     key={pro.name}
-                    className="rounded-3xl tn-glass-soft p-5 space-y-3"
+                    className="rounded-3xl tn-glass-soft overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5 hover:border-[#7896F6]"
                   >
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-semibold text-[#5D7CE6]">{pro.category}</span>
-                      <span className="rounded-full tn-glass-gold px-2.5 py-0.5 font-medium text-[#1E2433]">
-                        {pro.badge}
-                      </span>
-                    </div>
-                    <h3 className="font-display text-lg font-bold text-[#1E2433]">{pro.name}</h3>
-                    <p className="text-xs text-[#636E85]">{pro.specialty}</p>
-                    <div className="pt-2 border-t border-[#7896F6]/25 flex items-center justify-between text-xs text-[#636E85]">
-                      <span>{pro.city}</span>
-                      <Link href="/business-network" className="font-semibold text-[#6685F0]">
-                        View Profile
-                      </Link>
+                    <SmartImage src={pro.image} alt={pro.name} aspectClass="aspect-[16/9]" />
+                    <div className="p-5 space-y-3">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-semibold text-[#5D7CE6]">{pro.category}</span>
+                        <span className="rounded-full tn-glass-gold px-2.5 py-0.5 font-medium text-[#1E2433]">
+                          {pro.badge}
+                        </span>
+                      </div>
+                      <h3 className="font-display text-lg font-bold text-[#1E2433]">{pro.name}</h3>
+                      <p className="text-xs text-[#636E85]">{pro.specialty}</p>
+                      <div className="pt-2 border-t border-[#7896F6]/25 flex items-center justify-between text-xs text-[#636E85]">
+                        <span>{pro.city}</span>
+                        <Link href="/business-network" className="font-semibold text-[#6685F0]">
+                          View Profile
+                        </Link>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -719,12 +736,17 @@ export function HomePageClient() {
                       <Link
                         key={mat.name}
                         href="/materials"
-                        className="rounded-2xl tn-glass-soft p-3.5 hover:border-[#7896F6] transition"
+                        className="rounded-2xl tn-glass-soft p-3 hover:border-[#7896F6] transition flex items-center gap-3"
                       >
-                        <Icon className="h-4 w-4 text-[#6685F0] mb-1.5" />
-                        <div className="text-xs font-bold text-[#1E2433]">{mat.name}</div>
-                        <div className="text-[11px] text-[#636E85] mt-0.5">
-                          {mat.indicative} / {mat.unit}
+                        <div className="h-12 w-14 shrink-0 overflow-hidden rounded-xl border border-white/80">
+                          <SmartImage src={mat.image} alt={mat.name} aspectClass="aspect-square" />
+                        </div>
+                        <div className="min-w-0">
+                          <Icon className="h-3.5 w-3.5 text-[#6685F0] mb-0.5" />
+                          <div className="text-xs font-bold text-[#1E2433] truncate">{mat.name}</div>
+                          <div className="text-[11px] text-[#636E85]">
+                            {mat.indicative} / {mat.unit}
+                          </div>
                         </div>
                       </Link>
                     );
@@ -743,7 +765,15 @@ export function HomePageClient() {
 
         {/* 8. HOME LOAN ASSISTANCE + 9. RENOVATION & INTERIORS */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 grid lg:grid-cols-2 gap-8">
-          <div className="rounded-3xl tn-glass p-8 space-y-5">
+          <div className="rounded-3xl tn-glass overflow-hidden flex flex-col justify-between">
+            <SmartImage
+              src={MEDIA_MANIFEST.homeLoanAdvisory.src}
+              alt={MEDIA_MANIFEST.homeLoanAdvisory.alt}
+              aspectClass="aspect-[16/9]"
+              caption="Authorized Housing Finance Support (Facilitator)"
+            />
+            <div className="p-7 space-y-5 flex-1 flex flex-col justify-between">
+            <div className="space-y-4">
             <div className="flex items-center justify-between">
               <span className="inline-flex items-center gap-1.5 rounded-full tn-glass-gold px-3 py-1 text-xs font-semibold text-[#5D7CE6]">
                 <Landmark className="h-3.5 w-3.5 text-[#6685F0]" /> Home Loan Support
@@ -774,21 +804,25 @@ export function HomePageClient() {
                 <div className="font-semibold text-[#1E2433]">Consent Protected</div>
               </div>
             </div>
+            </div>
             <Link
               href="/home-loans"
-              className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#5D7CE6] to-[#4B6BD8] px-5 py-2.5 text-sm font-semibold text-white hover:from-[#6786EA] hover:to-[#4B6BD8] shadow-xs"
+              className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#5D7CE6] to-[#4B6BD8] px-5 py-2.5 text-sm font-semibold text-white hover:from-[#6786EA] hover:to-[#4B6BD8] shadow-xs w-fit"
             >
               Open EMI Calculator &amp; Loan Support <ArrowRight className="h-4 w-4" />
             </Link>
+            </div>
           </div>
 
           <div className="rounded-3xl tn-glass overflow-hidden flex flex-col justify-between">
             <SmartImage
-              src={MEDIA_MANIFEST.luxuryLivingKitchen.src}
-              alt={MEDIA_MANIFEST.luxuryLivingKitchen.alt}
+              src={MEDIA_MANIFEST.renovationInteriors.src}
+              alt={MEDIA_MANIFEST.renovationInteriors.alt}
               aspectClass="aspect-[16/9]"
+              caption="Turnkey Remodeling & Fluted Wood Modular Kitchens"
             />
-            <div className="p-7 space-y-3">
+            <div className="p-7 space-y-3 flex-1 flex flex-col justify-between">
+              <div className="space-y-3">
               <span className="text-xs font-semibold uppercase tracking-widest text-[#6685F0]">
                 Turnkey Execution &amp; Upgrades
               </span>
@@ -799,9 +833,10 @@ export function HomePageClient() {
                 Modular kitchens, structural remodeling, waterproofing, landscaping, and rooftop solar
                 installations by vetted specialists.
               </p>
+              </div>
               <Link
                 href="/construction-services"
-                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5D7CE6] hover:underline"
+                className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#5D7CE6] hover:underline pt-2"
               >
                 Browse Construction Services <ArrowRight className="h-4 w-4" />
               </Link>
@@ -857,27 +892,39 @@ export function HomePageClient() {
                   quote:
                     "Planning our 2,600 sq ft Telangana courtyard home in 3D and seeing indicative cement and steel quantities upfront gave our family real clarity.",
                   author: "Srinivas & Kavitha G. (Pilot Story)",
-                  city: "Kokapet, Hyderabad"
+                  city: "Kokapet, Hyderabad",
+                  thumb: MEDIA_MANIFEST.southIndianVilla.src
                 },
                 {
                   quote:
                     "Manual verification and document review keep unverified brokers out of our bulk RFQ pipeline. Our supplier quotes are cleaner and faster.",
                   author: "Vikramaditya R. (Demo Builder)",
-                  city: "Banjara Hills, Hyderabad"
+                  city: "Banjara Hills, Hyderabad",
+                  thumb: MEDIA_MANIFEST.boutiqueCommercialBay.src
                 },
                 {
                   quote:
                     "Separating loan eligibility estimation from bank-side underwriting protects our customers while connecting serious homebuilders to finance desks.",
                   author: "Meera N. (Demo Finance Desk)",
-                  city: "Hitec City, Hyderabad"
+                  city: "Hitec City, Hyderabad",
+                  thumb: MEDIA_MANIFEST.homeLoanAdvisory.src
                 }
               ].map((t) => (
-                <div key={t.author} className="rounded-2xl tn-glass-dark p-5 space-y-3">
-                  <Quote className="h-5 w-5 text-[#7896F6]" />
-                  <p className="text-xs sm:text-sm text-[#E3EAF8]/90 leading-relaxed">{t.quote}</p>
-                  <div className="text-xs font-semibold text-white">{t.author}</div>
-                  <div className="text-[11px] text-[#E3EAF8]/70 flex items-center gap-1">
-                    <BadgeCheck className="h-3.5 w-3.5 text-[#7896F6]" /> {t.city}
+                <div key={t.author} className="rounded-2xl tn-glass-dark p-5 space-y-3 flex flex-col justify-between">
+                  <div className="space-y-3">
+                    <Quote className="h-5 w-5 text-[#7896F6]" />
+                    <p className="text-xs sm:text-sm text-[#E3EAF8]/90 leading-relaxed">{t.quote}</p>
+                  </div>
+                  <div className="flex items-center gap-3 pt-2 border-t border-white/10">
+                    <div className="h-10 w-10 shrink-0 overflow-hidden rounded-xl border border-white/20">
+                      <SmartImage src={t.thumb} alt={t.author} aspectClass="aspect-square" />
+                    </div>
+                    <div>
+                      <div className="text-xs font-semibold text-white">{t.author}</div>
+                      <div className="text-[11px] text-[#E3EAF8]/70 flex items-center gap-1">
+                        <BadgeCheck className="h-3.5 w-3.5 text-[#7896F6]" /> {t.city}
+                      </div>
+                    </div>
                   </div>
                 </div>
               ))}
@@ -888,13 +935,16 @@ export function HomePageClient() {
         {/* 12. PARTNER REGISTRATION & REQUIREMENTS ENQUIRY DESK */}
         <section className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-14 space-y-6">
           <div className="rounded-3xl tn-glass p-6 flex flex-wrap items-center justify-between gap-4 border border-[#7896F6]/35">
-            <div className="flex items-center gap-3">
-              <Building2 className="h-6 w-6 text-[#5D7CE6]" />
+            <div className="flex items-center gap-4">
+              <div className="hidden sm:block h-14 w-20 shrink-0 overflow-hidden rounded-2xl border border-white/80">
+                <SmartImage src={MEDIA_MANIFEST.rccSteelConstruction.src} alt="Partner Network" aspectClass="aspect-[16/10]" />
+              </div>
               <div>
-                <h3 className="font-display text-lg font-bold text-[#1E2433]">
+                <h3 className="font-display text-lg font-bold text-[#1E2433] flex items-center gap-2">
+                  <Building2 className="h-5 w-5 text-[#5D7CE6] shrink-0" />
                   Ready to join the Tejas Nirman Partner Network?
                 </h3>
-                <p className="text-xs text-[#636E85]">
+                <p className="text-xs text-[#636E85] mt-0.5">
                   Submit company credentials, GSTIN/RERA/COA records, and service zones for manual review.
                 </p>
               </div>

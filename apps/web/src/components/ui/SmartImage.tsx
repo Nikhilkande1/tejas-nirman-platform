@@ -26,12 +26,12 @@ export function SmartImage({
 
   return (
     <div
-      className={`relative overflow-hidden bg-[#EDE7DA]/70 ${aspectClass} ${className}`}
+      className={`relative overflow-hidden bg-[#E3EAF8]/65 ${aspectClass} ${className}`}
     >
       {!loaded && (
         <div
           aria-hidden="true"
-          className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#EDE7DA] via-[#F8F7F2] to-[#EDE7DA]"
+          className="absolute inset-0 animate-pulse bg-gradient-to-br from-[#E3EAF8] via-[#F4F7FE] to-[#E3EAF8]"
         />
       )}
       {/* eslint-disable-next-line @next/next/no-img-element */}
