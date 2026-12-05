@@ -1,15 +1,19 @@
 import { describe, expect, it } from "vitest";
 import {
+  cftToCum,
   computeIndicativeBoq,
   convertFromMm,
+  convertLength,
   convertToMm,
   createHistory,
   createStarterDesignModel,
+  cumToCft,
   measureDistanceMm,
   pushHistoryState,
   redoHistory,
   resolveComponentWorldTransform,
   snapToGrid,
+  steelUnitWeightKgPerMetre,
   undoHistory,
   validateDesignModel
 } from "./index";
@@ -135,5 +139,14 @@ describe("@tejas-nirman/design-engine parametric core", () => {
     expect(fixtureLine.mappedCatalogProductId).toBe("prod-jaquar-wc");
     expect(fixtureLine.mappedBoqItemId).toBe("boq-item-wc");
     expect(fixtureLine.sourceComponentIds).toEqual(["fix-wc-1"]);
+  });
+
+  it("performs extended construction length, volume, and steel weight conversions accurately", () => {
+    expect(convertLength(12, "inch", "mm")).toBe(304.8);
+    expect(convertLength(10, "ft", "m")).toBe(3.048);
+    expect(cumToCft(1)).toBe(35.3147);
+    expect(cftToCum(1)).toBe(0.0283);
+    expect(steelUnitWeightKgPerMetre(12)).toBe(0.8889);
+    expect(() => steelUnitWeightKgPerMetre(0)).toThrow();
   });
 });

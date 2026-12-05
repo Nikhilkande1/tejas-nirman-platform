@@ -18,6 +18,7 @@ import {
   Package,
   PlusCircle,
   Receipt,
+  Ruler,
   Scale,
   Settings,
   ShieldAlert,
@@ -83,6 +84,7 @@ const BUYER_NAV_ITEMS = [
   { href: "/app/dashboard", label: "Dashboard", icon: LayoutDashboard, perm: "org:read" },
   { href: "/app/project-control", label: "Project Control Center", icon: GanttChartSquare, perm: "project_control:read" },
   { href: "/studio", label: "3D Design Studio", icon: Box, perm: "design:read" },
+  { href: "/app/boq-calculator", label: "BOQ Calculator", icon: Ruler, perm: "procurement:read" },
   { href: "/app/projects", label: "Projects", icon: FolderKanban, perm: "project:read" },
   { href: "/app/procurement/boqs", label: "BOQs", icon: FileSpreadsheet, perm: "procurement:read" },
   { href: "/app/procurement/rfqs", label: "RFQs & Quotes", icon: Scale, perm: "procurement:read" },
@@ -315,6 +317,17 @@ export function EnterpriseShell({
                 >
                   <FolderKanban className="h-4 w-4" />
                   <span>My Requirements & Projects</span>
+                </Link>
+                <Link
+                  href="/app/boq-calculator"
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2.5 text-sm font-medium ${
+                    pathname === "/app/boq-calculator"
+                      ? "bg-gradient-to-r from-[#7896F6] to-[#5D7CE6] text-white"
+                      : "text-[#636E85] hover:bg-white/75 hover:text-[#1E2433]"
+                  }`}
+                >
+                  <Ruler className="h-4 w-4" />
+                  <span>BOQ Calculator</span>
                 </Link>
                 <Link
                   href="/app/onboarding"

@@ -89,6 +89,9 @@ public class SecurityConfig {
                                 "/api/v1/catalog/**",
                                 "/api/v1/suppliers/approved",
                                 "/api/v1/marketplace/**",
+                                "/api/v1/boq/formulas",
+                                "/api/v1/boq/material-consumption",
+                                "/api/v1/boq/masonry-specs",
                                 "/actuator/health"
                         ).permitAll();
                         if (swaggerEnabled) {
