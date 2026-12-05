@@ -8,7 +8,6 @@ import {
   Building2,
   CheckCircle2,
   FileUp,
-  HardHat,
   Landmark,
   MapPin,
   Search,
@@ -23,9 +22,11 @@ import type {
 } from "@tejas-nirman/contracts";
 import { Alert, Badge, Button, Card, Input, Label, Select } from "@tejas-nirman/ui";
 import { MarketplaceFooter, MarketplaceHeader } from "@/components/public/MarketplaceChrome";
+import { PageHeroBanner } from "@/components/public/PageHeroBanner";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { ApiClientError, apiRequest, uploadMultipart } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-provider";
+import { MEDIA_MANIFEST } from "@/lib/media-manifest";
 
 export default function BusinessNetworkPage() {
   const { user, isAuthenticated } = useAuth();
@@ -142,31 +143,24 @@ export default function BusinessNetworkPage() {
     <div className="min-h-screen bg-[#EEF2FA]/40 text-[#1E2433]">
       <MarketplaceHeader />
 
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-12">
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-12">
         {/* Header + Separate B2B Portals Entry Strip */}
         <div className="space-y-6">
-          <div className="flex flex-wrap items-end justify-between gap-4">
-            <div className="space-y-2 max-w-2xl">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#7896F6]">
-                Verified B2B Ecosystem · Manual Approval Gate
-              </span>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E2433]">
-                Tejas Nirman Business Network
-              </h1>
-              <p className="text-sm text-[#636E85]">
-                Discover approved builders, contractors, architects, material manufacturers,
-                construction service providers, and finance partners. New applicants remain private
-                until manually reviewed and approved by Platform Administration.
-              </p>
-            </div>
-            <a
-              href="#register-business"
-              className="inline-flex items-center gap-2 rounded-xl bg-[#5D7CE6] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1E2433]"
-            >
-              <HardHat className="h-4 w-4 text-[#7896F6]" />
-              Register Your Business
-            </a>
-          </div>
+          <PageHeroBanner
+            eyebrow="Verified B2B Ecosystem · Manual Approval Gate"
+            badgeText="30+ Pilot Businesses"
+            title="Tejas Nirman Business Network"
+            description="Discover approved builders, contractors, architects, material manufacturers, construction service providers, and finance partners. New applicants remain private until manually reviewed by Administration."
+            imageSrc={MEDIA_MANIFEST.boutiqueCommercialBay.src}
+            imageAlt={MEDIA_MANIFEST.boutiqueCommercialBay.alt}
+            metrics={[
+              { label: "Directory", value: "30+ Verified" },
+              { label: "Categories", value: "11 B2B Trades" },
+              { label: "Onboarding", value: "Manual KYC" }
+            ]}
+            primaryCta={{ label: "Register Your Business", href: "#register-business" }}
+            secondaryCta={{ label: "Open Business Login", href: "/login?portal=business" }}
+          />
 
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {[

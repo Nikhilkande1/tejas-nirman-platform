@@ -3,11 +3,13 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useQuery } from "@tanstack/react-query";
-import { Building2, Package, Search, ShieldCheck, Truck } from "lucide-react";
+import { Building2, Search, ShieldCheck, Truck } from "lucide-react";
 import type { CategoryView, MarketplaceMaterialView } from "@tejas-nirman/contracts";
 import { Alert, Badge, Card, Input, Label, Select } from "@tejas-nirman/ui";
 import { MarketplaceFooter, MarketplaceHeader } from "@/components/public/MarketplaceChrome";
+import { PageHeroBanner } from "@/components/public/PageHeroBanner";
 import { SmartImage } from "@/components/ui/SmartImage";
+import { MEDIA_MANIFEST } from "@/lib/media-manifest";
 import { apiRequest } from "@/lib/api-client";
 
 export default function MaterialsMarketplacePage() {
@@ -38,28 +40,22 @@ export default function MaterialsMarketplacePage() {
     <div className="min-h-screen bg-[#EEF2FA]/40 text-[#1E2433]">
       <MarketplaceHeader />
 
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#7896F6]">
-              12 Material Categories · Approved Suppliers Only
-            </span>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E2433]">
-              Construction Materials Marketplace
-            </h1>
-            <p className="text-sm text-[#636E85]">
-              Discover cement, steel, AAC blocks, sand &amp; aggregates, tiles, wood flooring, paints,
-              electricals, plumbing, doors, roofing, and modular kitchen products published solely by manually approved suppliers.
-            </p>
-          </div>
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#5D7CE6] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1E2433]"
-          >
-            <Package className="h-4 w-4 text-[#7896F6]" />
-            Submit Bulk Material Enquiry
-          </Link>
-        </div>
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        <PageHeroBanner
+          eyebrow="12 Material Categories · Approved Suppliers Only"
+          badgeText="B2B Bulk Pricing"
+          title="Construction Materials Marketplace"
+          description="Discover cement, steel, AAC blocks, sand & aggregates, tiles, wood flooring, paints, electricals, plumbing, doors, roofing, and modular kitchen products published solely by manually approved suppliers."
+          imageSrc={MEDIA_MANIFEST.materialsDepot.src}
+          imageAlt={MEDIA_MANIFEST.materialsDepot.alt}
+          metrics={[
+            { label: "Catalog SKUs", value: "36+ Verified" },
+            { label: "Categories", value: "12 Trades" },
+            { label: "Supply Gate", value: "KYC Approved" }
+          ]}
+          primaryCta={{ label: "Submit Bulk Material Enquiry", href: "/contact" }}
+          secondaryCta={{ label: "Register as Supplier", href: "/business-network#register-business" }}
+        />
 
         {/* Category Filter Chips */}
         <div className="flex flex-wrap gap-2">

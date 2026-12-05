@@ -27,6 +27,7 @@ import {
   Wrench
 } from "lucide-react";
 import { MarketplaceFooter, MarketplaceHeader } from "@/components/public/MarketplaceChrome";
+import { HotCakeDealsShowcase, HotCakeTickerBar } from "@/components/public/HotCakeDealsShowcase";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { EnquiryAndContactSection } from "@/components/EnquiryAndContactSection";
 import { MEDIA_MANIFEST } from "@/lib/media-manifest";
@@ -107,7 +108,7 @@ const FEATURED_PROPERTIES = [
     price: "₹1.35 Cr",
     type: "HMDA Residential Plot",
     area: "360 Sq Yards · East Facing",
-    image: MEDIA_MANIFEST.ecoTropicalBungalow.src,
+    image: MEDIA_MANIFEST.hmdaCornerPlot.src,
     badge: "DEMO LISTING"
   }
 ];
@@ -188,6 +189,7 @@ export function HomePageClient() {
       <MarketplaceHeader />
 
       <main>
+        <HotCakeTickerBar />
         {/* 1. HERO SECTION */}
         <section className="relative overflow-hidden border-b border-[#7896F6]/25 bg-gradient-to-br from-[#EEF2FA] via-[#F4F7FE] to-[#EDF2FD]/65 pt-10 pb-16 lg:py-18">
           <div
@@ -440,6 +442,9 @@ export function HomePageClient() {
             ))}
           </div>
         </section>
+
+        {/* 2B. HOT CAKE PROPERTIES & FLASH BUILDER DEALS */}
+        <HotCakeDealsShowcase />
 
         {/* 3. EXPLORE PROPERTIES */}
         <section className="border-y border-[#7896F6]/25 bg-white/45 backdrop-blur-sm py-16">

@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useMutation } from "@tanstack/react-query";
 import {
-  ArrowRight,
   Box,
   Calculator,
   Compass,
@@ -21,10 +20,12 @@ import {
 import type { CreateDesignRequest, DesignDetailView } from "@tejas-nirman/contracts";
 import { Alert, Badge, Button, Card, Input, Label, Select } from "@tejas-nirman/ui";
 import { MarketplaceFooter, MarketplaceHeader } from "@/components/public/MarketplaceChrome";
+import { PageHeroBanner } from "@/components/public/PageHeroBanner";
 import { FloorPlan2DView } from "@/components/studio/FloorPlan2DView";
 import { ApiClientError, apiRequest } from "@/lib/api-client";
 import { useAuth } from "@/lib/auth-provider";
 import { useStudioStore } from "@/lib/studio-store";
+import { MEDIA_MANIFEST } from "@/lib/media-manifest";
 
 function BuildYourHomeContent() {
   const router = useRouter();
@@ -123,27 +124,21 @@ function BuildYourHomeContent() {
       <MarketplaceHeader />
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <Badge tone="sage">
-              Real Parametric 3D Engine · React Three Fiber + Architectural Core
-            </Badge>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E2433]">
-              Build Your Home in Interactive 3D
-            </h1>
-            <p className="text-sm text-[#636E85]">
-              From your first floor plan to the final finishing touch, bring your dream home to
-              life. Configure your plot, style, floors, and finishes, inspect live parametric geometry,
-              and launch directly into the full Tejas Nirman 3D Design Studio.
-            </p>
-          </div>
-          <Link
-            href="/studio"
-            className="text-xs font-semibold text-[#5D7CE6] hover:underline inline-flex items-center gap-1"
-          >
-            Open Saved 3D Studio Projects <ArrowRight className="h-3.5 w-3.5" />
-          </Link>
-        </div>
+        <PageHeroBanner
+          eyebrow="Real Parametric 3D Engine · React Three Fiber + Architectural Core"
+          badgeText="Live BOQ Takeoff"
+          title="Build Your Home in Interactive 3D"
+          description="From your first floor plan to the final finishing touch, bring your dream home to life. Configure plot size, style, floors, and finishes, inspect live geometry, and launch directly into the persistent Tejas Nirman 3D Design Studio."
+          imageSrc={MEDIA_MANIFEST.foundationBrickworkSite.src}
+          imageAlt={MEDIA_MANIFEST.foundationBrickworkSite.alt}
+          metrics={[
+            { label: "Plot Grid", value: "mm Exact" },
+            { label: "Layers", value: "31 Toggles" },
+            { label: "BOQ Export", value: "RFQ Linked" }
+          ]}
+          primaryCta={{ label: "Open Saved 3D Studio Projects", href: "/studio" }}
+          secondaryCta={{ label: "Explore 20 Home Styles", href: "/explore-homes" }}
+        />
 
         {launchError && <Alert tone="error">{launchError}</Alert>}
 

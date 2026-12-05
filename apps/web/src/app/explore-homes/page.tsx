@@ -8,7 +8,6 @@ import {
   ArrowRight,
   Bath,
   BedDouble,
-  Box,
   Compass,
   Layers,
   Maximize2,
@@ -17,7 +16,9 @@ import {
 import type { HomeDesignStyleView, HomeDesignView } from "@tejas-nirman/contracts";
 import { Alert, Badge, Card, Input, Label, Select } from "@tejas-nirman/ui";
 import { MarketplaceFooter, MarketplaceHeader } from "@/components/public/MarketplaceChrome";
+import { PageHeroBanner } from "@/components/public/PageHeroBanner";
 import { SmartImage } from "@/components/ui/SmartImage";
+import { MEDIA_MANIFEST } from "@/lib/media-manifest";
 import { apiRequest } from "@/lib/api-client";
 
 function formatInrCrore(val: number): string {
@@ -65,29 +66,22 @@ function ExploreHomesContent() {
     <div className="min-h-screen bg-[#EEF2FA]/40 text-[#1E2433]">
       <MarketplaceHeader />
 
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        {/* Intro */}
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div className="space-y-2 max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#7896F6]">
-              20 Architectural Home Styles · Discovery Catalog
-            </span>
-            <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E2433]">
-              Find a home that matches your lifestyle.
-            </h1>
-            <p className="text-sm text-[#636E85]">
-              Explore South Indian, Telangana, Modern Contemporary, Traditional, Minimalist, Eco-Friendly,
-              and Villa architectures. Designs carrying a parametric template badge open directly inside the 3D builder.
-            </p>
-          </div>
-          <Link
-            href="/build-your-home"
-            className="inline-flex items-center gap-2 rounded-xl bg-[#5D7CE6] px-4 py-2.5 text-xs font-semibold text-white hover:bg-[#1E2433]"
-          >
-            <Box className="h-4 w-4 text-[#7896F6]" />
-            Launch Custom 3D Builder
-          </Link>
-        </div>
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+        <PageHeroBanner
+          eyebrow="20 Architectural Home Styles · Discovery Catalog"
+          badgeText="Parametric 3D Enabled"
+          title="Find a home that matches your lifestyle."
+          description="Explore South Indian, Telangana, Modern Contemporary, Traditional, Minimalist, Eco-Friendly, and Villa architectures. Parametric templates open directly inside the interactive builder."
+          imageSrc={MEDIA_MANIFEST.heroLuxuryResidence.src}
+          imageAlt={MEDIA_MANIFEST.heroLuxuryResidence.alt}
+          metrics={[
+            { label: "Home Styles", value: "20 Curated" },
+            { label: "Plot Ranges", value: "30×40–80×120" },
+            { label: "BOQ Takeoff", value: "Live Ready" }
+          ]}
+          primaryCta={{ label: "Launch Custom 3D Builder", href: "/build-your-home" }}
+          secondaryCta={{ label: "Check Home Loans", href: "/home-loans" }}
+        />
 
         {/* 20 Architectural Styles Horizontal Pill / Gallery Strip */}
         <section aria-label="20 Home Architectural Styles" className="space-y-3">

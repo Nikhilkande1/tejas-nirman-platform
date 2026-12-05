@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import Link from "next/link";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import {
   AlertTriangle,
@@ -9,7 +8,6 @@ import {
   Calculator,
   CheckCircle2,
   FileSearch,
-  Landmark,
   ShieldCheck
 } from "lucide-react";
 import type {
@@ -19,7 +17,9 @@ import type {
 } from "@tejas-nirman/contracts";
 import { Alert, Badge, Button, Card, Input, Label, Select } from "@tejas-nirman/ui";
 import { MarketplaceFooter, MarketplaceHeader } from "@/components/public/MarketplaceChrome";
+import { PageHeroBanner } from "@/components/public/PageHeroBanner";
 import { ApiClientError, apiRequest } from "@/lib/api-client";
+import { MEDIA_MANIFEST } from "@/lib/media-manifest";
 
 const LOAN_CATEGORIES = [
   { code: "HOME_PURCHASE", label: "Home Purchase Loan" },
@@ -186,26 +186,24 @@ export default function HomeLoansPage() {
     <div className="min-h-screen bg-[#EEF2FA]/40 text-[#1E2433]">
       <MarketplaceHeader />
 
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-10">
-        {/* Compliance Header */}
-        <div className="space-y-4">
-          <div className="flex flex-wrap items-center justify-between gap-3">
-            <div>
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#7896F6]">
-                Banking, Home Loan &amp; Construction Finance Support
-              </span>
-              <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E2433] mt-1">
-                Home Loans &amp; Construction Financing Assistance
-              </h1>
-            </div>
-            <Link
-              href="/portal/finance"
-              className="inline-flex items-center gap-2 rounded-xl border border-[#5D7CE6] bg-white px-4 py-2 text-xs font-semibold text-[#5D7CE6] hover:bg-[#E3EAF8]/50"
-            >
-              <Landmark className="h-4 w-4 text-[#7896F6]" />
-              Finance Partner Portal Login
-            </Link>
-          </div>
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-10">
+        {/* Visual Hero + Compliance Header */}
+        <div className="space-y-5">
+          <PageHeroBanner
+            eyebrow="Banking, Home Loan & Construction Finance Support"
+            badgeText="8.50% Indicative Onwards"
+            title="Home Loans & Construction Financing Assistance"
+            description="Estimate reducing-balance EMIs, model stage-linked plot-plus-construction disbursement eligibility, and route consent-protected finance enquiries to authorized lending desks."
+            imageSrc={MEDIA_MANIFEST.homeLoanAdvisory.src}
+            imageAlt={MEDIA_MANIFEST.homeLoanAdvisory.alt}
+            metrics={[
+              { label: "EMI Formula", value: "Reducing Bal." },
+              { label: "Max Tenure", value: "Up to 30 Yrs" },
+              { label: "Data Privacy", value: "AES-256-GCM" }
+            ]}
+            primaryCta={{ label: "Finance Partner Portal Login", href: "/portal/finance" }}
+            secondaryCta={{ label: "Explore 3D Cost Estimator", href: "/build-your-home" }}
+          />
 
           <div className="rounded-2xl border border-amber-200 bg-[#FFF2E6]/70 p-4 flex items-start gap-3 text-xs text-amber-950">
             <AlertTriangle className="h-5 w-5 text-amber-700 shrink-0 mt-0.5" />

@@ -18,7 +18,10 @@ import {
 import type { PropertyView } from "@tejas-nirman/contracts";
 import { Alert, Badge, Button, Card, Input, Label, Select } from "@tejas-nirman/ui";
 import { MarketplaceFooter, MarketplaceHeader } from "@/components/public/MarketplaceChrome";
+import { PageHeroBanner } from "@/components/public/PageHeroBanner";
+import { HotCakeDealsShowcase } from "@/components/public/HotCakeDealsShowcase";
 import { SmartImage } from "@/components/ui/SmartImage";
+import { MEDIA_MANIFEST } from "@/lib/media-manifest";
 import { ApiClientError, apiRequest } from "@/lib/api-client";
 
 function formatPrice(prop: PropertyView): string {
@@ -102,19 +105,24 @@ function PropertiesContent() {
     <div className="min-h-screen bg-[#EEF2FA]/40 text-[#1E2433]">
       <MarketplaceHeader />
 
-      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-12 space-y-8">
-        <div className="space-y-2 max-w-3xl">
-          <span className="text-xs font-semibold uppercase tracking-widest text-[#7896F6]">
-            Hyderabad Properties Marketplace · Buy · Rent · Plots
-          </span>
-          <h1 className="font-display text-3xl sm:text-4xl font-bold text-[#1E2433]">
-            Properties Across Greater Hyderabad
-          </h1>
-          <p className="text-sm text-[#636E85]">
-            Compare residential villas, apartments, HMDA-style demonstration plots, independent houses,
-            and commercial bays. All seeded marketplace properties carry an explicit DEMO verification badge.
-          </p>
-        </div>
+      <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
+        <PageHeroBanner
+          eyebrow="Hyderabad Properties Marketplace · Buy · Rent · Plots"
+          badgeText="Hot Deals Active"
+          title="Properties Across Greater Hyderabad"
+          description="Compare residential villas, skyline apartments, HMDA-style demonstration plots, independent houses, and commercial bays. Verified marketplace listings carry explicit DEMO badges."
+          imageSrc={MEDIA_MANIFEST.gatedCommunityVillas.src}
+          imageAlt={MEDIA_MANIFEST.gatedCommunityVillas.alt}
+          metrics={[
+            { label: "Verified Deals", value: "15+ DEMO" },
+            { label: "Starting From", value: "₹74 Lakhs" },
+            { label: "Brokerage", value: "Direct Desk" }
+          ]}
+          primaryCta={{ label: "Estimate Loan EMI", href: "/home-loans" }}
+          secondaryCta={{ label: "Schedule Site Tour", href: "/contact" }}
+        />
+
+        <HotCakeDealsShowcase compact />
 
         {/* Mode Quick Tabs */}
         <div className="flex flex-wrap gap-2">

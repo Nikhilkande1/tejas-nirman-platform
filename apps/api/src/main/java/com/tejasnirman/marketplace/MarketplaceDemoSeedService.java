@@ -119,8 +119,19 @@ public class MarketplaceDemoSeedService {
         seedMaterialsCatalog();
         seedFinanceDemoEcosystem();
         seedProcurementAndProjectSamples();
+        refreshSeededMediaUrls();
         log.info("Tejas Nirman development demo marketplace catalog verified ({} styles, {} designs, {} properties, {} businesses)",
                 styleRepo.count(), designRepo.count(), propertyRepo.count(), businessRepo.count());
+    }
+
+    private void refreshSeededMediaUrls() {
+        jdbc.update("UPDATE properties SET primary_image_url = ? WHERE slug IN ('gachibowli-plot-02', 'uppal-plot-07', 'miyapur-plot-12')", "/images/properties/hmda-corner-plot-aerial.jpg");
+        jdbc.update("UPDATE properties SET primary_image_url = ? WHERE slug IN ('miyapur-apartment-04', 'gachibowli-apt-rent-09', 'kompally-apt-13')", "/images/properties/skyline-penthouse-terrace.jpg");
+        jdbc.update("UPDATE properties SET primary_image_url = ? WHERE slug IN ('banjara-commercial-11', 'uppal-commercial-15')", "/images/commercial/boutique-commercial-bay.jpg");
+        jdbc.update("UPDATE construction_service_offerings SET image_url = ? WHERE slug IN ('interior-design', 'renovation')", "/images/services/renovation-interiors-studio.jpg");
+        jdbc.update("UPDATE construction_service_offerings SET image_url = ? WHERE slug IN ('structural-design', 'complete-home-construction')", "/images/construction/foundation-brickwork-site.jpg");
+        jdbc.update("UPDATE construction_service_offerings SET image_url = ? WHERE slug = 'architecture-and-planning'", "/images/interiors/staircase-home-office.jpg");
+        jdbc.update("UPDATE business_profiles SET image_url = ? WHERE business_category = 'INTERIOR_DESIGNER'", "/images/services/renovation-interiors-studio.jpg");
     }
 
     private void seedStylesAndHomes() {
@@ -207,20 +218,20 @@ public class MarketplaceDemoSeedService {
         record PropSeed(String slug, String title, String mode, String type, String locality, long price, Long rent, int sqft, Integer sqYds, int beds, int baths, String facing, String img, String highlights) {}
         List<PropSeed> props = List.of(
                 new PropSeed("kokapet-sky-villa-01", "Neopolis Crest 4BHK Courtyard Villa", "BUY", "VILLA", "Kokapet", 28500000L, null, 3450, 350, 4, 4, "East", "/images/properties/gated-community-villas.jpg", "HMDA approved corridor · Dual EV porch · Rooftop pergola deck"),
-                new PropSeed("gachibowli-plot-02", "Gachibowli Financial District Corner Plot", "BUY", "PLOT", "Gachibowli", 19200000L, null, 3240, 360, 0, 0, "North-East", "/images/homes/eco-tropical-bungalow.jpg", "Clear title demo parcel · 40 ft BT avenue road · Ready for G+2 construction"),
+                new PropSeed("gachibowli-plot-02", "Gachibowli Financial District Corner Plot", "BUY", "PLOT", "Gachibowli", 19200000L, null, 3240, 360, 0, 0, "North-East", "/images/properties/hmda-corner-plot-aerial.jpg", "Clear title demo parcel · 40 ft BT avenue road · Ready for G+2 construction"),
                 new PropSeed("narsingi-duplex-03", "Narsingi Limestone G+1 Independent Villa", "BUY", "INDEPENDENT_HOUSE", "Narsingi", 17400000L, null, 2650, 267, 4, 4, "East", "/images/homes/south-indian-contemporary-villa.jpg", "ORR Exit 18 access · Custom kitchen & Vastu plan · Demo sample"),
-                new PropSeed("miyapur-apartment-04", "Miyapur Urban Meadows 3BHK Apartment", "BUY", "APARTMENT", "Miyapur", 9600000L, null, 1820, null, 3, 3, "East", "/images/homes/minimalist-glass-duplex.jpg", "800m to Metro Station · IGBC Gold target community"),
+                new PropSeed("miyapur-apartment-04", "Miyapur Urban Meadows 3BHK Apartment", "BUY", "APARTMENT", "Miyapur", 9600000L, null, 1820, null, 3, 3, "East", "/images/properties/skyline-penthouse-terrace.jpg", "800m to Metro Station · IGBC Gold target community"),
                 new PropSeed("kompally-bungalow-05", "Kompally Pine Grove 4BHK Bungalow", "BUY", "VILLA", "Kompally", 15800000L, null, 3100, 400, 4, 4, "North", "/images/landscaping/courtyard-pool-solar.jpg", "Solar roof + rainwater pond · Quiet cul-de-sac street"),
                 new PropSeed("lbnagar-house-06", "LB Nagar Parkview 3BHK Independent Home", "BUY", "INDEPENDENT_HOUSE", "LB Nagar", 11200000L, null, 2050, 200, 3, 3, "East", "/images/homes/traditional-indian-courtyard.jpg", "Walkable to Metro · Separate ground rental unit provision"),
-                new PropSeed("uppal-plot-07", "Uppal Industrial Corridor Residential Plot", "BUY", "PLOT", "Uppal", 8400000L, null, 2160, 240, 0, 0, "East", "/images/construction/rcc-steel-site.jpg", "Gated layout roads · Municipal water line connection"),
+                new PropSeed("uppal-plot-07", "Uppal Industrial Corridor Residential Plot", "BUY", "PLOT", "Uppal", 8400000L, null, 2160, 240, 0, 0, "East", "/images/properties/hmda-corner-plot-aerial.jpg", "Gated layout roads · Municipal water line connection"),
                 new PropSeed("kokapet-villa-rent-08", "Kokapet Furnished 4BHK Villa for Lease", "RENT", "VILLA", "Kokapet", 28500000L, 95000L, 3300, 320, 4, 4, "North", "/images/hero/hero-luxury-residence.jpg", "Modular teak kitchen · Solar backup · Pet friendly lawn"),
-                new PropSeed("gachibowli-apt-rent-09", "Gachibowli Highline 3BHK Managed Flat", "RENT", "APARTMENT", "Gachibowli", 12500000L, 48000L, 1790, null, 3, 3, "West", "/images/interiors/luxury-living-kitchen.jpg", "2 Covered parking slots · Clubhouse & co-working lounge"),
+                new PropSeed("gachibowli-apt-rent-09", "Gachibowli Highline 3BHK Managed Flat", "RENT", "APARTMENT", "Gachibowli", 12500000L, 48000L, 1790, null, 3, 3, "West", "/images/properties/skyline-penthouse-terrace.jpg", "2 Covered parking slots · Clubhouse & co-working lounge"),
                 new PropSeed("tellapur-villa-10", "Tellapur Greenway 4BHK Contemporary Home", "BUY", "VILLA", "Tellapur", 21500000L, null, 3050, 300, 4, 4, "East", "/images/hero/hero-luxury-residence.jpg", "Double-height dining courtyard · Ready for customization"),
-                new PropSeed("banjara-commercial-11", "Road No 12 Studio & Office Floor", "RENT", "COMMERCIAL", "Banjara Hills", 42000000L, 165000L, 3800, null, 0, 4, "North", "/images/homes/minimalist-glass-duplex.jpg", "Grade-A glass facade · Dedicated 8-car basement parking"),
-                new PropSeed("miyapur-plot-12", "Miyapur Lakeview HMDA Approved Plot", "BUY", "PLOT", "Miyapur", 9800000L, null, 2403, 267, 0, 0, "West", "/images/homes/eco-tropical-bungalow.jpg", "East-West ventilation belt · Avenue plantation complete"),
-                new PropSeed("kompally-apt-13", "Kompally Courtyard 3BHK Corner Residence", "BUY", "APARTMENT", "Kompally", 8800000L, null, 1680, null, 3, 3, "East", "/images/homes/south-indian-contemporary-villa.jpg", "All-corner daylight apartment · Zero shared walls"),
-                new PropSeed("narsingi-rent-14", "Narsingi Studio 2BHK Executive Rental", "RENT", "APARTMENT", "Narsingi", 7400000L, 32000L, 1280, null, 2, 2, "North", "/images/interiors/luxury-living-kitchen.jpg", "Work-from-home desk corner · High-speed fiber ready"),
-                new PropSeed("uppal-commercial-15", "Uppal Experience Showroom Retail Bay", "BUY", "COMMERCIAL", "Uppal", 24000000L, null, 2900, null, 0, 2, "East", "/images/materials/materials-depot-showcase.jpg", "Highway frontage for sanitaryware/tile showroom")
+                new PropSeed("banjara-commercial-11", "Road No 12 Studio & Office Floor", "RENT", "COMMERCIAL", "Banjara Hills", 42000000L, 165000L, 3800, null, 0, 4, "North", "/images/commercial/boutique-commercial-bay.jpg", "Grade-A glass facade · Dedicated 8-car basement parking"),
+                new PropSeed("miyapur-plot-12", "Miyapur Lakeview HMDA Approved Plot", "BUY", "PLOT", "Miyapur", 9800000L, null, 2403, 267, 0, 0, "West", "/images/properties/hmda-corner-plot-aerial.jpg", "East-West ventilation belt · Avenue plantation complete"),
+                new PropSeed("kompally-apt-13", "Kompally Courtyard 3BHK Corner Residence", "BUY", "APARTMENT", "Kompally", 8800000L, null, 1680, null, 3, 3, "East", "/images/properties/skyline-penthouse-terrace.jpg", "All-corner daylight apartment · Zero shared walls"),
+                new PropSeed("narsingi-rent-14", "Narsingi Studio 2BHK Executive Rental", "RENT", "APARTMENT", "Narsingi", 7400000L, 32000L, 1280, null, 2, 2, "North", "/images/interiors/staircase-home-office.jpg", "Work-from-home desk corner · High-speed fiber ready"),
+                new PropSeed("uppal-commercial-15", "Uppal Experience Showroom Retail Bay", "BUY", "COMMERCIAL", "Uppal", 24000000L, null, 2900, null, 0, 2, "East", "/images/commercial/boutique-commercial-bay.jpg", "Highway frontage for sanitaryware/tile showroom")
         );
 
         OffsetDateTime now = OffsetDateTime.now();

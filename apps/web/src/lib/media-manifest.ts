@@ -111,6 +111,46 @@ export const MEDIA_MANIFEST = {
     category: "INTERIOR",
     aspectRatio: "16:9",
     attribution: "Tejas Nirman Interior Studio Archive (Local Asset)"
+  },
+  skylinePenthouse: {
+    id: "skyline-penthouse-terrace",
+    src: "/images/properties/skyline-penthouse-terrace.jpg",
+    alt: "Luxury high-rise sky villa penthouse terrace overlooking Hyderabad skyline at twilight with frameless glass balustrades",
+    category: "EXTERIOR",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Architectural Visual Archive (Local Asset)"
+  },
+  hmdaCornerPlot: {
+    id: "hmda-corner-plot-aerial",
+    src: "/images/properties/hmda-corner-plot-aerial.jpg",
+    alt: "HMDA gated residential corner plot community in Hyderabad with paved avenues, solar street lighting, and white stone markers",
+    category: "LANDSCAPING",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Land Development Archive (Local Asset)"
+  },
+  renovationInteriors: {
+    id: "renovation-interiors-studio",
+    src: "/images/services/renovation-interiors-studio.jpg",
+    alt: "Completed Indian luxury interior renovation featuring fluted oak modular kitchen island, quartz waterfall counter, and sliding glass terrace",
+    category: "INTERIOR",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Renovation Studio Archive (Local Asset)"
+  },
+  boutiqueCommercialBay: {
+    id: "boutique-commercial-bay",
+    src: "/images/commercial/boutique-commercial-bay.jpg",
+    alt: "Modern boutique commercial studio facade in Banjara Hills Hyderabad with double-height structural glass and travertine piers",
+    category: "EXTERIOR",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Commercial Real Estate Archive (Local Asset)"
+  },
+  homeLoanAdvisory: {
+    id: "home-loan-advisory-banner",
+    src: "/images/finance/home-loan-advisory-banner.jpg",
+    alt: "Sunlit modern Indian villa entrance porch with rolled architectural blueprints and house keys celebrating home finance approval",
+    category: "HERO",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Finance Showcase Archive (Local Asset)"
   }
 } as const satisfies Record<string, MediaAsset>;
 
