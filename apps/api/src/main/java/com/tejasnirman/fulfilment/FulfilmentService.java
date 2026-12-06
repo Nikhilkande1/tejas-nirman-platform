@@ -272,6 +272,9 @@ public class FulfilmentService {
         tenantAuth.requirePermission(actorUserId, orgId, "po:approve");
         SupplierInvoiceEntity inv = invoiceRepository.findByIdAndOrganizationId(invoiceId, orgId)
                 .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "Invoice not found"));
+        if ("APPROVED_FOR_PAYMENT".equals(inv.getReconciliationStatus())) {
+            throw new DomainException(ErrorCode.INVALID_WORKFLOW_STATE, "Invoice is already approved for payment and cannot be reconciled again");
+        }
         PurchaseOrderEntity po = poRepository.findByIdAndOrganizationId(inv.getPurchaseOrderId(), orgId)
                 .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "PO not found"));
 

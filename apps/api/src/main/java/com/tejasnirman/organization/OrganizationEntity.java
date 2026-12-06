@@ -26,6 +26,9 @@ public class OrganizationEntity {
     @Column(length = 16)
     private String pan;
 
+    @Column(length = 30)
+    private String cin;
+
     @Column(nullable = false, length = 32)
     private String status;
 
@@ -54,6 +57,8 @@ public class OrganizationEntity {
     public void setGstin(String gstin) { this.gstin = gstin; }
     public String getPan() { return pan; }
     public void setPan(String pan) { this.pan = pan; }
+    public String getCin() { return cin; }
+    public void setCin(String cin) { this.cin = cin; }
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
     public UUID getPrimaryCityId() { return primaryCityId; }

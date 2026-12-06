@@ -35,6 +35,18 @@ export default function SupplierCatalogInventoryPage() {
   const [unitPrice, setUnitPrice] = useState("420");
   const [minOrderQty, setMinOrderQty] = useState("50");
   const [leadTimeDays, setLeadTimeDays] = useState("2");
+  const [brandName, setBrandName] = useState("");
+  const [gradeSpec, setGradeSpec] = useState("");
+
+  // Regional price list form
+  const [plCityId, setPlCityId] = useState("");
+  const [plStateCode, setPlStateCode] = useState("TG");
+  const [plLocality, setPlLocality] = useState("Kokapet / Gachibowli");
+  const [plName, setPlName] = useState("");
+  const [plVariantId, setPlVariantId] = useState("");
+  const [plUnitPrice, setPlUnitPrice] = useState("410");
+  const [plTransport, setPlTransport] = useState("15");
+  const [plEtaDays, setPlEtaDays] = useState("2");
 
   // Warehouse + inventory form
   const [whCityId, setWhCityId] = useState("");
@@ -82,10 +94,12 @@ export default function SupplierCatalogInventoryPage() {
   useEffect(() => {
     if (categoriesQuery.data?.[0] && !categoryId) setCategoryId(categoriesQuery.data[0].id);
     if (citiesQuery.data?.[0] && !whCityId) setWhCityId(citiesQuery.data[0].id);
+    if (citiesQuery.data?.[0] && !plCityId) setPlCityId(citiesQuery.data[0].id);
     if (warehousesQuery.data?.[0] && !invWarehouseId) setInvWarehouseId(warehousesQuery.data[0].id);
     const firstVariant = productsQuery.data?.flatMap((p) => p.variants)[0];
     if (firstVariant && !invVariantId) setInvVariantId(firstVariant.id);
-  }, [categoriesQuery.data, citiesQuery.data, warehousesQuery.data, productsQuery.data, categoryId, whCityId, invWarehouseId, invVariantId]);
+    if (firstVariant && !plVariantId) setPlVariantId(firstVariant.id);
+  }, [categoriesQuery.data, citiesQuery.data, warehousesQuery.data, productsQuery.data, categoryId, whCityId, plCityId, invWarehouseId, invVariantId, plVariantId]);
 
   const createProductMutation = useMutation({
     mutationFn: async () =>
@@ -97,12 +111,14 @@ export default function SupplierCatalogInventoryPage() {
           name,
           uomCode,
           gstRate: Number(gstRate),
+          brandName: brandName || undefined,
           variants: [
             {
               variantSku: variantSku || `${sku}-STD`,
               unitPrice: Number(unitPrice),
               minOrderQty: Number(minOrderQty),
-              leadTimeDays: Number(leadTimeDays)
+              leadTimeDays: Number(leadTimeDays),
+              gradeSpec: gradeSpec || undefined
             }
           ]
         })
@@ -160,6 +176,35 @@ export default function SupplierCatalogInventoryPage() {
       await queryClient.invalidateQueries({ queryKey: ["supplier", orgId, "inventory"] });
     },
     onError: (err) => setErrorMsg(err instanceof ApiClientError ? err.message : "Failed to update inventory.")
+  });
+
+  const createPriceListMutation = useMutation({
+    mutationFn: async () =>
+      apiRequest(`/supplier/price-lists?orgId=${orgId}`, {
+        method: "POST",
+        body: JSON.stringify({
+          cityId: plCityId || null,
+          stateCode: plStateCode,
+          localityName: plLocality,
+          transportChargePerUnit: Number(plTransport),
+          deliveryEtaDays: Number(plEtaDays),
+          name: plName || `${plLocality} Regional Rate Card`,
+          validFrom: new Date().toISOString().slice(0, 10),
+          items: [
+            {
+              productVariantId: plVariantId,
+              unitPrice: Number(plUnitPrice)
+            }
+          ]
+        })
+      }),
+    onSuccess: async () => {
+      setErrorMsg(null);
+      setSuccessMsg("Regional price list published cleanly.");
+      setPlName("");
+      await queryClient.invalidateQueries({ queryKey: ["supplier", orgId, "price-lists"] });
+    },
+    onError: (err) => setErrorMsg(err instanceof ApiClientError ? err.message : "Failed to publish regional price list.")
   });
 
   const isBlockedUnapproved =
@@ -276,8 +321,19 @@ export default function SupplierCatalogInventoryPage() {
                     <Label htmlFor="var-gst">GST %</Label>
                     <Input id="var-gst" type="number" value={gstRate} onChange={(e) => setGstRate(e.target.value)} />
                   </div>
+                  <div>
+                    <Label htmlFor="var-lead">Lead Time (Days)</Label>
+                    <Input id="var-lead" type="number" min="1" value={leadTimeDays} onChange={(e) => setLeadTimeDays(e.target.value)} />
+                  </div>
+                  <div>
+                    <Label htmlFor="var-brand">Brand</Label>
+                    <Input id="var-brand" placeholder="e.g. UltraTech" value={brandName} onChange={(e) => setBrandName(e.target.value)} />
+                  </div>
+                  <div className="col-span-2">
+                    <Label htmlFor="var-grade">Grade / Spec</Label>
+                    <Input id="var-grade" placeholder="e.g. OPC 53 / Fe 550D / SS 304" value={gradeSpec} onChange={(e) => setGradeSpec(e.target.value)} />
+                  </div>
                 </div>
-                <Input type="hidden" value={leadTimeDays} onChange={(e) => setLeadTimeDays(e.target.value)} />
                 <Button className="w-full" onClick={() => createProductMutation.mutate()} loading={createProductMutation.isPending}>
                   Save Product
                 </Button>
@@ -332,14 +388,37 @@ export default function SupplierCatalogInventoryPage() {
               </Card>
 
               <Card className="lg:col-span-6 p-6 space-y-3">
-                <h2 className="font-display text-lg font-bold text-[#172033]">Active Price Lists</h2>
+                <h2 className="font-display text-lg font-bold text-[#172033]">Regional Price Lists & Transport Rates</h2>
+                {allVariants.length > 0 && (
+                  <div className="grid grid-cols-2 gap-2 border-b border-slate-100 pb-3">
+                    <Input placeholder="Price list name" value={plName} onChange={(e) => setPlName(e.target.value)} />
+                    <Select value={plCityId} onChange={(e) => setPlCityId(e.target.value)}>
+                      {citiesQuery.data?.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
+                    </Select>
+                    <Input placeholder="State Code (TG)" value={plStateCode} onChange={(e) => setPlStateCode(e.target.value)} />
+                    <Input placeholder="Locality zone" value={plLocality} onChange={(e) => setPlLocality(e.target.value)} />
+                    <Select value={plVariantId} onChange={(e) => setPlVariantId(e.target.value)}>
+                      {allVariants.map((v) => <option key={v.id} value={v.id}>{v.variantSku}</option>)}
+                    </Select>
+                    <Input type="number" placeholder="Regional Unit INR" value={plUnitPrice} onChange={(e) => setPlUnitPrice(e.target.value)} />
+                    <Input type="number" placeholder="Transport / unit INR" value={plTransport} onChange={(e) => setPlTransport(e.target.value)} />
+                    <Input type="number" min="1" placeholder="Delivery ETA (days)" value={plEtaDays} onChange={(e) => setPlEtaDays(e.target.value)} />
+                    <Button size="sm" onClick={() => createPriceListMutation.mutate()} loading={createPriceListMutation.isPending}>
+                      Add Regional Price List
+                    </Button>
+                  </div>
+                )}
                 {(priceListsQuery.data?.length ?? 0) === 0 ? (
                   <p className="text-sm text-[#64748B]">No regional price lists configured yet.</p>
                 ) : (
                   priceListsQuery.data?.map((pl) => (
                     <div key={pl.id} className="rounded-xl border border-slate-200 p-3 text-xs space-y-1">
-                      <div className="font-semibold text-[#172033]">{pl.name}</div>
-                      <div className="text-[#64748B]">Effective from {pl.validFrom} ({pl.items.length} SKUs)</div>
+                      <div className="font-semibold text-[#172033]">
+                        {pl.name} {pl.localityName ? `(${pl.stateCode ?? "TG"} · ${pl.localityName})` : ""}
+                      </div>
+                      <div className="text-[#64748B]">
+                        Effective from {pl.validFrom} · {pl.items.length} SKUs · ETA {pl.deliveryEtaDays ?? 3}d
+                      </div>
                     </div>
                   ))
                 )}

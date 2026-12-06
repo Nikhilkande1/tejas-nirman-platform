@@ -42,7 +42,7 @@ export default function MaterialsMarketplacePage() {
 
       <main className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 space-y-8">
         <PageHeroBanner
-          eyebrow="12 Material Categories · Approved Suppliers Only"
+          eyebrow={`${categories.length || 29} Material Categories · Approved Suppliers Only`}
           badgeText="B2B Bulk Pricing"
           title="Construction Materials Marketplace"
           description="Discover cement, steel, AAC blocks, sand & aggregates, tiles, wood flooring, paints, electricals, plumbing, doors, roofing, and modular kitchen products published solely by manually approved suppliers."
@@ -50,7 +50,7 @@ export default function MaterialsMarketplacePage() {
           imageAlt={MEDIA_MANIFEST.materialsDepot.alt}
           metrics={[
             { label: "Catalog SKUs", value: "36+ Verified" },
-            { label: "Categories", value: "12 Trades" },
+            { label: "Categories", value: `${categories.length || 29} Trades` },
             { label: "Supply Gate", value: "KYC Approved" }
           ]}
           primaryCta={{ label: "Submit Bulk Material Enquiry", href: "/contact" }}
@@ -174,7 +174,7 @@ export default function MaterialsMarketplacePage() {
                   </div>
                   <div className="flex items-center gap-2">
                     <Link
-                      href="/app/procurement/rfqs"
+                      href={`/app/procurement/rfqs?material=${encodeURIComponent(mat.name)}`}
                       className="inline-flex items-center gap-1 rounded-xl bg-[#5D7CE6] px-3 py-2 text-xs font-semibold text-white hover:bg-[#1E2433]"
                     >
                       <ShieldCheck className="h-3.5 w-3.5 text-[#7896F6]" />

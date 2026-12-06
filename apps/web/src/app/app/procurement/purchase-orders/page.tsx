@@ -18,6 +18,8 @@ export default function PurchaseOrdersPage() {
   const [deliveryQty, setDeliveryQty] = useState<Record<string, string>>({});
   const [deliveryNote, setDeliveryNote] = useState<Record<string, string>>({});
   const [rejectedQty, setRejectedQty] = useState<Record<string, string>>({});
+  const [rejectionReasons, setRejectionReasons] = useState<Record<string, string>>({});
+  const [inspectionNotes, setInspectionNotes] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -81,7 +83,7 @@ export default function PurchaseOrdersPage() {
       apiRequest(`/orgs/${orgId}/deliveries/${delivery.id}/inspect`, {
         method: "POST",
         body: JSON.stringify({
-          notes: "Site inspection completed",
+          notes: (inspectionNotes[delivery.id] ?? "").trim() || "Site quality inspection completed",
           items: delivery.items.map((item) => {
             const rej = Number(rejectedQty[item.id] ?? "0");
             const acc = Math.max(0, item.deliveredQty - rej);
@@ -89,7 +91,7 @@ export default function PurchaseOrdersPage() {
               deliveryItemId: item.id,
               acceptedQty: acc,
               rejectedQty: rej,
-              rejectionReason: rej > 0 ? "Quality / moisture rejection" : ""
+              rejectionReason: rej > 0 ? ((rejectionReasons[item.id] ?? "").trim() || "Quality / moisture variance") : ""
             };
           })
         })
@@ -199,23 +201,41 @@ export default function PurchaseOrdersPage() {
                   <Badge tone={d.status === "INSPECTED" ? "sage" : "peach"}>{d.status}</Badge>
                 </div>
                 {d.items.map((di) => (
-                  <div key={di.id} className="flex items-center justify-between text-xs text-[#64748B]">
+                  <div key={di.id} className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#64748B]">
                     <span>{di.description}: Delivered {di.deliveredQty} {di.uomCode} (Accepted {di.acceptedQty}, Rejected {di.rejectedQty})</span>
                     {d.status === "RECORDED" && canManage && (
-                      <Input
-                        className="w-28 h-8 text-xs"
-                        type="number"
-                        placeholder="Rejected qty"
-                        value={rejectedQty[di.id] ?? "0"}
-                        onChange={(e) => setRejectedQty((r) => ({ ...r, [di.id]: e.target.value }))}
-                      />
+                      <div className="flex items-center gap-2">
+                        <Input
+                          className="w-24 h-8 text-xs"
+                          type="number"
+                          placeholder="Rej qty"
+                          value={rejectedQty[di.id] ?? "0"}
+                          onChange={(e) => setRejectedQty((r) => ({ ...r, [di.id]: e.target.value }))}
+                        />
+                        {Number(rejectedQty[di.id] ?? "0") > 0 && (
+                          <Input
+                            className="w-44 h-8 text-xs"
+                            placeholder="Rejection reason"
+                            value={rejectionReasons[di.id] ?? ""}
+                            onChange={(e) => setRejectionReasons((r) => ({ ...r, [di.id]: e.target.value }))}
+                          />
+                        )}
+                      </div>
                     )}
                   </div>
                 ))}
                 {d.status === "RECORDED" && canManage && (
-                  <Button size="sm" onClick={() => inspectMutation.mutate(d)}>
-                    Complete Site Inspection
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-2 pt-1">
+                    <Input
+                      className="max-w-sm h-8 text-xs"
+                      placeholder="Site inspection notes (optional)"
+                      value={inspectionNotes[d.id] ?? ""}
+                      onChange={(e) => setInspectionNotes((n) => ({ ...n, [d.id]: e.target.value }))}
+                    />
+                    <Button size="sm" onClick={() => inspectMutation.mutate(d)}>
+                      Complete Site Inspection
+                    </Button>
+                  </div>
                 )}
               </Card>
             ))}

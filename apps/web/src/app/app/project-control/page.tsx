@@ -182,7 +182,7 @@ export default function ProjectControlCenterPage() {
           Project Control Center
         </h1>
         <p className="text-sm text-slate-600 mt-1">
-          Master implementation governance, 230-control rebuild checklist, dependencies, QA verification, and release sign-off
+          Master implementation governance, {allTasks.length || 309}-control rebuild checklist, dependencies, QA verification, and release sign-off
         </p>
       </div>
       {authLoading ? (

@@ -20,7 +20,10 @@ public final class CatalogDtos {
             String attributesJson,
             @NotNull @DecimalMin("0.01") BigDecimal unitPrice,
             @NotNull @DecimalMin("0.0001") BigDecimal minOrderQty,
-            @Min(1) @Max(365) int leadTimeDays
+            @Min(1) @Max(365) int leadTimeDays,
+            @Size(max = 80) String gradeSpec,
+            @Size(max = 80) String sizeSpec,
+            @Min(0) @Max(240) Integer warrantyMonths
     ) {}
 
     public record CreateProductRequest(
@@ -30,6 +33,9 @@ public final class CatalogDtos {
             @Size(max = 2000) String description,
             @NotBlank String uomCode,
             @NotNull @DecimalMin("0.00") @DecimalMax("28.00") BigDecimal gstRate,
+            @Size(max = 120) String brandName,
+            @Size(max = 160) String manufacturerName,
+            @Size(max = 500) String datasheetUrl,
             @NotEmpty List<@Valid CreateVariantInput> variants
     ) {}
 
@@ -40,7 +46,10 @@ public final class CatalogDtos {
             BigDecimal unitPrice,
             BigDecimal minOrderQty,
             int leadTimeDays,
-            boolean active
+            boolean active,
+            String gradeSpec,
+            String sizeSpec,
+            Integer warrantyMonths
     ) {}
 
     public record ProductView(
@@ -55,6 +64,9 @@ public final class CatalogDtos {
             String uomCode,
             BigDecimal gstRate,
             String status,
+            String brandName,
+            String manufacturerName,
+            String datasheetUrl,
             List<ProductVariantView> variants,
             OffsetDateTime createdAt
     ) {}
@@ -68,6 +80,10 @@ public final class CatalogDtos {
 
     public record CreatePriceListRequest(
             UUID cityId,
+            @Size(max = 16) String stateCode,
+            @Size(max = 120) String localityName,
+            @DecimalMin("0.00") BigDecimal transportChargePerUnit,
+            @Min(1) @Max(90) Integer deliveryEtaDays,
             @NotBlank @Size(min = 2, max = 140) String name,
             @NotNull LocalDate validFrom,
             LocalDate validTo,
@@ -86,10 +102,42 @@ public final class CatalogDtos {
     public record PriceListView(
             UUID id,
             UUID cityId,
+            String stateCode,
+            String localityName,
+            BigDecimal transportChargePerUnit,
+            int deliveryEtaDays,
             String name,
             LocalDate validFrom,
             LocalDate validTo,
             boolean active,
             List<PriceListItemView> items
+    ) {}
+
+    public record RegionalPricingOfferView(
+            UUID priceListId,
+            UUID supplierProfileId,
+            String supplierLegalName,
+            UUID categoryId,
+            String categoryName,
+            UUID productId,
+            String productName,
+            String brandName,
+            String manufacturerName,
+            UUID variantId,
+            String variantSku,
+            String gradeSpec,
+            String sizeSpec,
+            String uomCode,
+            String stateCode,
+            UUID cityId,
+            String localityName,
+            BigDecimal unitPrice,
+            BigDecimal transportChargePerUnit,
+            BigDecimal landedUnitRate,
+            BigDecimal gstRate,
+            BigDecimal bulkThresholdQty,
+            BigDecimal bulkUnitPrice,
+            int deliveryEtaDays,
+            BigDecimal availableStockQty
     ) {}
 }

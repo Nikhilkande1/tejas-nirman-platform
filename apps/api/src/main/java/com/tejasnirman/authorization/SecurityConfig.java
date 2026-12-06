@@ -82,6 +82,7 @@ public class SecurityConfig {
                                 "/api/v1/marketplace/properties/*/enquiries",
                                 "/api/v1/marketplace/emi-calculate",
                                 "/api/v1/marketplace/loan-enquiries",
+                                "/api/v1/services/*/enquiries",
                                 "/api/v1/payments/webhook/**"
                         ).permitAll();
                         auth.requestMatchers(HttpMethod.GET,
@@ -89,6 +90,7 @@ public class SecurityConfig {
                                 "/api/v1/catalog/**",
                                 "/api/v1/suppliers/approved",
                                 "/api/v1/marketplace/**",
+                                "/api/v1/services/**",
                                 "/api/v1/boq/formulas",
                                 "/api/v1/boq/material-consumption",
                                 "/api/v1/boq/masonry-specs",

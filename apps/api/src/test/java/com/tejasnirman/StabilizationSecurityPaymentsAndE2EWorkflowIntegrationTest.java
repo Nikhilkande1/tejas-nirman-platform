@@ -331,6 +331,12 @@ class StabilizationSecurityPaymentsAndE2EWorkflowIntegrationTest extends Postgre
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.reconciliationStatus").value("APPROVED_FOR_PAYMENT"));
 
+        // SEC-04: Re-reconciling an already APPROVED_FOR_PAYMENT invoice is blocked to prevent project.actualSpend double-counting
+        mockMvc.perform(post("/api/v1/orgs/" + DEMO_BUYER_ORG_ID + "/invoices/" + invoiceId + "/reconcile")
+                        .cookie(builderCookies))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.error.code").value("INVALID_WORKFLOW_STATE"));
+
         // Server-side Payment Order creation + Idempotency + Webhook HMAC signature checks
         String idempKey = "pay-idem-" + suffix;
         MvcResult payOrderRes = mockMvc.perform(post("/api/v1/orgs/" + DEMO_BUYER_ORG_ID + "/payments/orders")
@@ -406,6 +412,273 @@ class StabilizationSecurityPaymentsAndE2EWorkflowIntegrationTest extends Postgre
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data[0].orderReference").value(orderRef))
                 .andExpect(jsonPath("$.data[0].status").value("SUCCEEDED"));
+    }
+
+    @Test
+    void p0TenantSpoofingLockedBoqAndUnassignedEnquirySecurityGuards() throws Exception {
+        String suffix = UUID.randomUUID().toString().substring(0, 8);
+        Cookie[] orgBCookies = registerUserAndCreateOrg("SecurityCheck " + suffix, "BUILDER_DEVELOPER", "seccheck." + suffix + "@tejas.in");
+        MvcResult orgBMe = mockMvc.perform(get("/api/v1/auth/me").cookie(orgBCookies))
+                .andExpect(status().isOk())
+                .andReturn();
+        String orgBId = objectMapper.readTree(orgBMe.getResponse().getContentAsString())
+                .path("data").path("activeOrganizationId").asText();
+
+        // SEC-01: Org B cannot register a business listing claiming membership in another organization
+        mockMvc.perform(post("/api/v1/business-network/register")
+                        .cookie(orgBCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.ofEntries(
+                                Map.entry("organizationId", DEMO_BUYER_ORG_ID),
+                                Map.entry("businessName", "Spoofed Deccan Partner " + suffix),
+                                Map.entry("businessCategory", "CONTRACTOR"),
+                                Map.entry("cityId", HYDERABAD_CITY_ID),
+                                Map.entry("serviceAreasText", "Hyderabad"),
+                                Map.entry("addressLine1", "Plot 9, Madhapur"),
+                                Map.entry("pincode", "500081"),
+                                Map.entry("contactName", "Spoofer"),
+                                Map.entry("contactEmail", "spoof." + suffix + "@tejas.in"),
+                                Map.entry("contactPhone", "9849011223"),
+                                Map.entry("specialties", "Civil contracting")
+                        ))))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error.code").value("TENANT_ACCESS_DENIED"));
+
+        // SEC-02: Non-intake tenant org cannot harvest or claim unassigned marketplace leads
+        MvcResult unassignedRes = mockMvc.perform(post("/api/v1/public/enquiries")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "fullName", "Unassigned Homeowner " + suffix,
+                                "email", "unassigned." + suffix + "@example.in",
+                                "phone", "9849099887",
+                                "cityName", "Hyderabad",
+                                "enquiryType", "GENERAL_ENQUIRY",
+                                "requirementsText", "General residential villa enquiry for platform intake review."
+                        ))))
+                .andExpect(status().isCreated())
+                .andReturn();
+        JsonNode unassignedEnq = objectMapper.readTree(unassignedRes.getResponse().getContentAsString()).path("data");
+        String unassignedId = unassignedEnq.path("id").asText();
+        String unassignedRef = unassignedEnq.path("referenceCode").asText();
+
+        mockMvc.perform(get("/api/v1/orgs/" + orgBId + "/enquiries").cookie(orgBCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[*].referenceCode", not(hasItem(unassignedRef))));
+
+        mockMvc.perform(patch("/api/v1/orgs/" + orgBId + "/enquiries/" + unassignedId)
+                        .cookie(orgBCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of("status", "IN_PROGRESS"))))
+                .andExpect(status().isForbidden())
+                .andExpect(jsonPath("$.error.code").value("TENANT_ACCESS_DENIED"));
+
+        // SEC-03: Within an org, passing a DRAFT boqId cannot mutate an item belonging to a LOCKED BOQ
+        MvcResult projRes = mockMvc.perform(post("/api/v1/orgs/" + orgBId + "/projects")
+                        .cookie(orgBCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "code", "SEC-" + suffix.toUpperCase(),
+                                "name", "BOQ Lock Security Test " + suffix,
+                                "cityId", HYDERABAD_CITY_ID,
+                                "siteAddress", "Plot 4, Kokapet",
+                                "totalBudget", 5000000.00
+                        ))))
+                .andExpect(status().isCreated())
+                .andReturn();
+        String projectId = objectMapper.readTree(projRes.getResponse().getContentAsString()).path("data").path("id").asText();
+
+        MvcResult boq1Res = mockMvc.perform(post("/api/v1/orgs/" + orgBId + "/projects/" + projectId + "/boqs")
+                        .cookie(orgBCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "title", "Locked BOQ v1",
+                                "sections", List.of(Map.of(
+                                        "code", "SEC-1",
+                                        "title", "Foundation",
+                                        "items", List.of(Map.of(
+                                                "itemCode", "CEM-01",
+                                                "description", "Cement Bags",
+                                                "categoryId", CEMENT_CATEGORY_ID,
+                                                "uomCode", "BAG",
+                                                "estimatedQty", 50.0,
+                                                "wastagePercent", 2.0,
+                                                "targetUnitRate", 400.0
+                                        ))
+                                ))
+                        ))))
+                .andExpect(status().isCreated())
+                .andReturn();
+        JsonNode boq1Node = objectMapper.readTree(boq1Res.getResponse().getContentAsString()).path("data");
+        String lockedBoqId = boq1Node.path("id").asText();
+        String lockedItemId = boq1Node.path("sections").get(0).path("items").get(0).path("id").asText();
+        mockMvc.perform(post("/api/v1/orgs/" + orgBId + "/boqs/" + lockedBoqId + "/lock").cookie(orgBCookies))
+                .andExpect(status().isOk());
+
+        MvcResult boq2Res = mockMvc.perform(post("/api/v1/orgs/" + orgBId + "/projects/" + projectId + "/boqs")
+                        .cookie(orgBCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "title", "Draft BOQ v2",
+                                "sections", List.of(Map.of(
+                                        "code", "SEC-2",
+                                        "title", "Walls",
+                                        "items", List.of(Map.of(
+                                                "itemCode", "CEM-02",
+                                                "description", "Wall Mortar",
+                                                "categoryId", CEMENT_CATEGORY_ID,
+                                                "uomCode", "BAG",
+                                                "estimatedQty", 25.0,
+                                                "wastagePercent", 2.0,
+                                                "targetUnitRate", 400.0
+                                        ))
+                                ))
+                        ))))
+                .andExpect(status().isCreated())
+                .andReturn();
+        String draftBoqId = objectMapper.readTree(boq2Res.getResponse().getContentAsString()).path("data").path("id").asText();
+
+        mockMvc.perform(patch("/api/v1/orgs/" + orgBId + "/boqs/" + draftBoqId + "/items/" + lockedItemId)
+                        .cookie(orgBCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "estimatedQty", 9999.0,
+                                "wastagePercent", 10.0,
+                                "targetUnitRate", 999.0
+                        ))))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.error.code").value("INVALID_WORKFLOW_STATE"));
+    }
+
+    @Test
+    void phase13EnhancementsProjectMembersHardwareCategoriesBoqCrudRegionalPricingAndOutbox() throws Exception {
+        String suffix = UUID.randomUUID().toString().substring(0, 8);
+        Cookie[] builderCookies = login("builder@deccanhomes.in", "TejasDemo@123!");
+        Cookie[] supplierCookies = login("sales@telanganacements.in", "TejasDemo@123!");
+
+        // 1. Verify V16 expanded 26+ hardware & construction material categories (including Fasteners)
+        mockMvc.perform(get("/api/v1/catalog/categories"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[*].slug", hasItems("cement-concrete", "tmt-steel", "fasteners-hardware", "hinges-handles-channels", "tools-machinery")));
+
+        // 2. Verify Project-Specific Member Roles (project_members) on pilot project
+        MvcResult projsRes = mockMvc.perform(get("/api/v1/orgs/" + DEMO_BUYER_ORG_ID + "/projects").cookie(builderCookies))
+                .andExpect(status().isOk())
+                .andReturn();
+        String projectId = objectMapper.readTree(projsRes.getResponse().getContentAsString()).path("data").get(0).path("id").asText();
+
+        String archEmail = "arch." + suffix + "@tejas.in";
+        Cookie[] archCookies = registerCustomer("Architect Priya " + suffix, archEmail);
+
+        MvcResult assignRes = mockMvc.perform(post("/api/v1/orgs/" + DEMO_BUYER_ORG_ID + "/projects/" + projectId + "/members")
+                        .cookie(builderCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "userEmail", archEmail,
+                                "projectRole", "ARCHITECT"
+                        ))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.projectRole").value("ARCHITECT"))
+                .andReturn();
+        String memberId = objectMapper.readTree(assignRes.getResponse().getContentAsString()).path("data").path("id").asText();
+
+        mockMvc.perform(get("/api/v1/orgs/" + DEMO_BUYER_ORG_ID + "/projects/" + projectId + "/members").cookie(builderCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[*].userEmail", hasItem(archEmail)));
+
+        // SEC-06 parity check: auth/me works for ACTIVE user; delete member cleanly revokes assignment
+        mockMvc.perform(get("/api/v1/auth/me").cookie(archCookies)).andExpect(status().isOk());
+        mockMvc.perform(delete("/api/v1/orgs/" + DEMO_BUYER_ORG_ID + "/projects/" + projectId + "/members/" + memberId)
+                        .cookie(builderCookies))
+                .andExpect(status().isOk());
+
+        // 3. Create Draft BOQ, append new line via POST /boqs/{id}/items, delete it cleanly, and inspect 7-state quantity ledger
+        MvcResult boqRes = mockMvc.perform(post("/api/v1/orgs/" + DEMO_BUYER_ORG_ID + "/projects/" + projectId + "/boqs")
+                        .cookie(builderCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "title", "V16 Multi-Line BOQ " + suffix,
+                                "sections", List.of(Map.of(
+                                        "code", "SEC-STR",
+                                        "title", "Structural Frame",
+                                        "items", List.of(Map.of(
+                                                "itemCode", "CEM-" + suffix.toUpperCase(),
+                                                "description", "OPC 53 Cement",
+                                                "categoryId", CEMENT_CATEGORY_ID,
+                                                "uomCode", "BAG",
+                                                "estimatedQty", 100.0,
+                                                "wastagePercent", 2.0,
+                                                "targetUnitRate", 420.0
+                                        ))
+                                ))
+                        ))))
+                .andExpect(status().isCreated())
+                .andReturn();
+        String boqId = objectMapper.readTree(boqRes.getResponse().getContentAsString()).path("data").path("id").asText();
+
+        MvcResult addedRes = mockMvc.perform(post("/api/v1/orgs/" + DEMO_BUYER_ORG_ID + "/boqs/" + boqId + "/items")
+                        .cookie(builderCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.ofEntries(
+                                Map.entry("sectionCode", "SEC-FIX"),
+                                Map.entry("sectionTitle", "Fasteners & Fixtures"),
+                                Map.entry("itemCode", "FST-" + suffix.toUpperCase()),
+                                Map.entry("description", "SS304 Anchor Bolts M12"),
+                                Map.entry("categoryId", "44444444-4444-4444-8444-444444440022"),
+                                Map.entry("uomCode", "BOX"),
+                                Map.entry("estimatedQty", 20.0),
+                                Map.entry("wastagePercent", 1.5),
+                                Map.entry("targetUnitRate", 850.0)
+                        ))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.sections", hasSize(2)))
+                .andReturn();
+        String addedItemId = objectMapper.readTree(addedRes.getResponse().getContentAsString())
+                .path("data").path("sections").get(1).path("items").get(0).path("id").asText();
+
+        mockMvc.perform(delete("/api/v1/orgs/" + DEMO_BUYER_ORG_ID + "/boqs/" + boqId + "/items/" + addedItemId)
+                        .cookie(builderCookies))
+                .andExpect(status().isOk());
+
+        mockMvc.perform(get("/api/v1/orgs/" + DEMO_BUYER_ORG_ID + "/projects/" + projectId + "/quantity-ledger")
+                        .cookie(builderCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].estimatedQty").exists())
+                .andExpect(jsonPath("$.data[0].remainingQty").exists());
+
+        // 4. Regional pricing lookup & approval workflows API
+        mockMvc.perform(get("/api/v1/catalog/regional-pricing").param("stateCode", "TG"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.success").value(true));
+
+        mockMvc.perform(get("/api/v1/orgs/" + DEMO_BUYER_ORG_ID + "/approval-workflows").cookie(builderCookies))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data", hasSize(greaterThanOrEqualTo(2))));
+
+        // Supplier price list creation with locality & transport charge works cleanly
+        MvcResult supProductsRes = mockMvc.perform(get("/api/v1/supplier/catalog/products").cookie(supplierCookies))
+                .andExpect(status().isOk())
+                .andReturn();
+        String variantId = objectMapper.readTree(supProductsRes.getResponse().getContentAsString())
+                .path("data").get(0).path("variants").get(0).path("id").asText();
+
+        mockMvc.perform(post("/api/v1/supplier/price-lists").cookie(supplierCookies)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(Map.of(
+                                "cityId", HYDERABAD_CITY_ID,
+                                "stateCode", "TG",
+                                "localityName", "Kokapet Financial District",
+                                "transportChargePerUnit", 18.00,
+                                "deliveryEtaDays", 2,
+                                "name", "Kokapet Direct Slab Rate " + suffix,
+                                "validFrom", LocalDate.now().toString(),
+                                "items", List.of(Map.of("productVariantId", variantId, "unitPrice", 405.00))
+                        ))))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.data.localityName").value("Kokapet Financial District"));
+
+        mockMvc.perform(get("/api/v1/catalog/regional-pricing").param("locality", "Kokapet"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].landedUnitRate").value(423.0));
     }
 
     private Cookie[] registerCustomer(String fullName, String email) throws Exception {

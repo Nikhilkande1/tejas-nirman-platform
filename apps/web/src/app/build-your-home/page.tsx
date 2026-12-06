@@ -14,8 +14,8 @@ import {
 } from "lucide-react";
 import {
   computeIndicativeBoq,
-  createHistory,
-  createStarterDesignModel
+  createConfiguredDesignModel,
+  createHistory
 } from "@tejas-nirman/design-engine";
 import type { CreateDesignRequest, DesignDetailView } from "@tejas-nirman/contracts";
 import { Alert, Badge, Button, Card, Input, Label, Select } from "@tejas-nirman/ui";
@@ -50,17 +50,20 @@ function BuildYourHomeContent() {
   }, [plotPreset]);
 
   const liveParametricPreview = useMemo(() => {
-    const model = createStarterDesignModel(
-      "preview-model",
-      designTitle,
-      dimsMm.width,
-      dimsMm.depth
-    );
+    const model = createConfiguredDesignModel("preview-model", designTitle, {
+      plotWidthMm: dimsMm.width,
+      plotDepthMm: dimsMm.depth,
+      homeStyle,
+      floorCount,
+      roomFocus,
+      exteriorFinish,
+      landscapePkg
+    });
     const activeFloorId = model.floors[0]?.id ?? "floor-0";
     const takeoff = computeIndicativeBoq(model);
     const indicativeCostInr = Math.round(dimsMm.sqft * floorCount * 0.65 * 2450);
     return { model, activeFloorId, takeoff, indicativeCostInr };
-  }, [designTitle, dimsMm, floorCount]);
+  }, [designTitle, dimsMm, floorCount, homeStyle, roomFocus, exteriorFinish, landscapePkg]);
 
   useEffect(() => {
     useStudioStore.setState({
@@ -75,7 +78,7 @@ function BuildYourHomeContent() {
     mutationFn: async () => {
       const orgId = user?.activeOrganizationId;
       if (!orgId) {
-        router.push("/login?redirect=/studio");
+        router.push("/login?next=/build-your-home");
         return null;
       }
       const m = liveParametricPreview.model;
@@ -110,7 +113,7 @@ function BuildYourHomeContent() {
     },
     onError: (err) => {
       if (err instanceof ApiClientError && err.status === 401) {
-        router.push("/login?redirect=/studio");
+        router.push("/login?next=/build-your-home");
       } else {
         setLaunchError(
           err instanceof Error ? err.message : "Sign in to launch the full persistent 3D Studio workspace."

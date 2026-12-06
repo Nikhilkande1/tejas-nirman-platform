@@ -14,9 +14,9 @@ export default function SupplierOrdersInvoicesPage() {
   const orgId = user?.activeOrganizationId;
   const queryClient = useQueryClient();
 
-  const [invoiceNum, setInvoiceNum] = useState("");
-  const [subtotal, setSubtotal] = useState("");
-  const [tax, setTax] = useState("");
+  const [invoiceNumByPo, setInvoiceNumByPo] = useState<Record<string, string>>({});
+  const [subtotalByPo, setSubtotalByPo] = useState<Record<string, string>>({});
+  const [taxByPo, setTaxByPo] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
 
@@ -37,16 +37,16 @@ export default function SupplierOrdersInvoicesPage() {
       (await apiRequest<SupplierInvoiceView>(`/supplier/orders/${po.id}/invoices?orgId=${orgId}`, {
         method: "POST",
         body: JSON.stringify({
-          invoiceNumber: invoiceNum || `INV-${Date.now()}`,
+          invoiceNumber: invoiceNumByPo[po.id] || `INV-${Date.now()}`,
           invoiceDate: new Date().toISOString().slice(0, 10),
-          subtotalAmount: Number(subtotal || po.subtotalAmount + po.shippingAmount),
-          taxAmount: Number(tax || po.taxAmount)
+          subtotalAmount: Number(subtotalByPo[po.id] || po.subtotalAmount + po.shippingAmount),
+          taxAmount: Number(taxByPo[po.id] || po.taxAmount)
         })
       })).data,
-    onSuccess: async (inv) => {
+    onSuccess: async (inv, po) => {
       setErr(null);
       setMsg(`Invoice ${inv.invoiceNumber} submitted for reconciliation.`);
-      setInvoiceNum("");
+      setInvoiceNumByPo((prev) => ({ ...prev, [po.id]: "" }));
       await queryClient.invalidateQueries({ queryKey: ["supplier", orgId, "invoices"] });
     },
     onError: (e) => {
@@ -85,15 +85,29 @@ export default function SupplierOrdersInvoicesPage() {
                 <div className="grid sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
                   <div>
                     <Label>Invoice Number</Label>
-                    <Input placeholder="INV-2026-001" value={invoiceNum} onChange={(e) => setInvoiceNum(e.target.value)} />
+                    <Input
+                      placeholder="INV-2026-001"
+                      value={invoiceNumByPo[po.id] ?? ""}
+                      onChange={(e) => setInvoiceNumByPo((p) => ({ ...p, [po.id]: e.target.value }))}
+                    />
                   </div>
                   <div>
                     <Label>Subtotal + Shipping (INR)</Label>
-                    <Input type="number" placeholder={String(po.subtotalAmount + po.shippingAmount)} value={subtotal} onChange={(e) => setSubtotal(e.target.value)} />
+                    <Input
+                      type="number"
+                      placeholder={String(po.subtotalAmount + po.shippingAmount)}
+                      value={subtotalByPo[po.id] ?? ""}
+                      onChange={(e) => setSubtotalByPo((p) => ({ ...p, [po.id]: e.target.value }))}
+                    />
                   </div>
                   <div>
                     <Label>Tax (INR)</Label>
-                    <Input type="number" placeholder={String(po.taxAmount)} value={tax} onChange={(e) => setTax(e.target.value)} />
+                    <Input
+                      type="number"
+                      placeholder={String(po.taxAmount)}
+                      value={taxByPo[po.id] ?? ""}
+                      onChange={(e) => setTaxByPo((p) => ({ ...p, [po.id]: e.target.value }))}
+                    />
                   </div>
                 </div>
                 <Button size="sm" onClick={() => submitInvoiceMutation.mutate(po)} loading={submitInvoiceMutation.isPending}>

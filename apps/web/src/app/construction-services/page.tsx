@@ -39,9 +39,26 @@ export default function ConstructionServicesPage() {
             { label: "Turnkey Specs", value: "From ₹1,950" },
             { label: "Warranty Track", value: "Site QA Ready" }
           ]}
-          primaryCta={{ label: "Browse Service Providers", href: "/business-network" }}
-          secondaryCta={{ label: "Request Custom Quote", href: "#service-enquiry" }}
+          primaryCta={{ label: "Explore All 24 Service Categories", href: "/services" }}
+          secondaryCta={{ label: "Customise Your Home", href: "/customise-home" }}
         />
+
+        <Card tone="sky" className="p-5 flex flex-wrap items-center justify-between gap-4 tn-glass">
+          <div>
+            <h2 className="font-display text-base font-bold text-[#1E2433]">
+              Looking for Elevators, Swimming Pools, Home Theatres, Vastu Planning, Smart Home or Solar?
+            </h2>
+            <p className="text-xs text-[#636E85]">
+              Explore our full 24-category, 520+ service directory aligned with Vastu Shastra &amp; Vedic architectural craft.
+            </p>
+          </div>
+          <Link
+            href="/services"
+            className="inline-flex items-center gap-1.5 rounded-full bg-gradient-to-r from-[#7896F6] to-[#5D7CE6] px-4 py-2 text-xs font-semibold text-white"
+          >
+            Browse Full 24-Category Directory <ArrowRight className="h-3.5 w-3.5" />
+          </Link>
+        </Card>
 
         {servicesQuery.isError && <Alert tone="error">Unable to load construction services.</Alert>}
 

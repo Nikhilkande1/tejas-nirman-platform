@@ -359,3 +359,120 @@ export function createStarterDesignModel(id: string, title: string, plotWidthMm 
     ]
   };
 }
+
+export interface HomeWizardConfig {
+  plotWidthMm?: number;
+  plotDepthMm?: number;
+  homeStyle?: string;
+  floorCount?: number;
+  roomFocus?: string;
+  exteriorFinish?: string;
+  landscapePkg?: string;
+}
+
+export function createConfiguredDesignModel(
+  id: string,
+  title: string,
+  config: HomeWizardConfig
+): DesignModel {
+  const plotW = config.plotWidthMm ?? 12192;
+  const plotD = config.plotDepthMm ?? 18288;
+  const floorCount = Math.max(1, Math.min(3, config.floorCount ?? 1));
+  const base = createStarterDesignModel(id, title, plotW, plotD);
+
+  const finishLower = (config.exteriorFinish ?? "").toLowerCase();
+  const wallMat = finishLower.includes("terracotta") || finishLower.includes("brick")
+    ? "mat_red_brick"
+    : finishLower.includes("stone") || finishLower.includes("limestone")
+      ? "mat_exterior_stucco"
+      : "mat_aac_block";
+
+  base.components = base.components.map((c) =>
+    c.componentType === "WALL" && c.layerKey === "external_walls"
+      ? { ...c, materialId: wallMat, name: `${c.name} (${config.homeStyle || "Configured"})` }
+      : c
+  );
+
+  for (let idx = 1; idx < floorCount; idx++) {
+    const floorId = `floor-upper-${idx}`;
+    const elev = idx * 3200;
+    base.floors.push({
+      id: floorId,
+      name: idx === 1 ? "First Floor" : `Floor ${idx + 1}`,
+      levelIndex: idx,
+      elevationMm: elev,
+      floorToFloorHeightMm: 3200,
+      slabThicknessMm: 150
+    });
+    base.components.push(
+      {
+        id: `slab-upper-${idx}`,
+        name: `Upper Slab Level ${idx}`,
+        componentType: "SLAB",
+        layerKey: "slabs",
+        floorId,
+        positionMm: { x: 0, y: elev - 150, z: 0 },
+        rotationDeg: { x: 0, y: 0, z: 0 },
+        dimensionsMm: { width: 8000, height: 150, depth: 9000 },
+        materialId: "mat_concrete_m25",
+        visible: true,
+        locked: false,
+        constraints: { attachedToFloorElevation: true },
+        schemaVersion: 1,
+        quantityMetadata: { wastagePercent: 3 }
+      },
+      {
+        id: `wall-upper-front-${idx}`,
+        name: `Level ${idx} Front Elevation Wall`,
+        componentType: "WALL",
+        layerKey: "external_walls",
+        floorId,
+        positionMm: { x: 0, y: elev, z: 4500 },
+        rotationDeg: { x: 0, y: 0, z: 0 },
+        dimensionsMm: { width: 8000, height: 3050, depth: 230 },
+        materialId: wallMat,
+        visible: true,
+        locked: false,
+        constraints: { attachedToFloorElevation: true },
+        schemaVersion: 1,
+        quantityMetadata: { wastagePercent: 5 }
+      }
+    );
+    base.rooms.push({
+      id: `room-upper-bed-${idx}`,
+      floorId,
+      name: config.roomFocus ? `${config.roomFocus} Suite L${idx}` : `Upper Bedroom L${idx}`,
+      roomType: "BEDROOM",
+      xMm: 0,
+      zMm: 0,
+      widthMm: 7600,
+      depthMm: 8600,
+      areaSqMm: 7600 * 8600,
+      floorMaterialId: "mat_vitrified_tile",
+      wallFinishMaterialId: wallMat
+    });
+  }
+
+  const landscapeLower = (config.landscapePkg ?? "").toLowerCase();
+  const topFloorId = base.floors[base.floors.length - 1]?.id ?? base.floors[0]?.id ?? "floor-ground-0";
+  if (landscapeLower.includes("solar")) {
+    base.components.push({
+      id: "solar-wizard-01",
+      name: "Rooftop Solar Array (Wizard)",
+      componentType: "SOLAR_PANEL",
+      layerKey: "solar",
+      floorId: topFloorId,
+      positionMm: { x: 0, y: floorCount * 3200 + 80, z: 0 },
+      rotationDeg: { x: 0, y: 0, z: 0 },
+      dimensionsMm: { width: 3200, height: 80, depth: 2000 },
+      materialId: "mat_solar_pv",
+      visible: true,
+      locked: false,
+      constraints: {},
+      schemaVersion: 1,
+      quantityMetadata: { wastagePercent: 0 }
+    });
+  }
+
+  return base;
+}

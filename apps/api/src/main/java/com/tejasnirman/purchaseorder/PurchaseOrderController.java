@@ -64,6 +64,26 @@ public class PurchaseOrderController {
         return ApiResponse.ok(poService.listApprovalRequests(user.userId(), orgId));
     }
 
+    @GetMapping("/orgs/{orgId}/approval-workflows")
+    public ApiResponse<List<PurchaseOrderDtos.ApprovalWorkflowView>> listWorkflows(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @PathVariable UUID orgId
+    ) {
+        return ApiResponse.ok(poService.listApprovalWorkflows(user.userId(), orgId));
+    }
+
+    @PostMapping("/orgs/{orgId}/approval-workflows")
+    public ResponseEntity<ApiResponse<PurchaseOrderDtos.ApprovalWorkflowView>> createWorkflow(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @PathVariable UUID orgId,
+            @Valid @RequestBody PurchaseOrderDtos.CreateApprovalWorkflowRequest req,
+            HttpServletRequest httpReq
+    ) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(
+                poService.createApprovalWorkflow(user.userId(), user.email(), orgId, req, httpReq.getRemoteAddr())
+        ));
+    }
+
     @PostMapping("/orgs/{orgId}/approvals/{approvalRequestId}/decide")
     public ApiResponse<PurchaseOrderDtos.ApprovalRequestView> decideApproval(
             @AuthenticationPrincipal AuthenticatedUser user,

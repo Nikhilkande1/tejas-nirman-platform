@@ -2,6 +2,8 @@ package com.tejasnirman.construction;
 
 import com.tejasnirman.audit.AuditService;
 import com.tejasnirman.authorization.TenantAuthorizationService;
+import com.tejasnirman.identity.UserEntity;
+import com.tejasnirman.identity.UserRepository;
 import com.tejasnirman.organization.CityEntity;
 import com.tejasnirman.organization.CityRepository;
 import com.tejasnirman.organization.OrganizationEntity;
@@ -10,10 +12,7 @@ import com.tejasnirman.purchaseorder.PurchaseOrderEntity;
 import com.tejasnirman.purchaseorder.PurchaseOrderRepository;
 import com.tejasnirman.shared.DomainException;
 import com.tejasnirman.shared.ErrorCode;
-import jakarta.validation.constraints.DecimalMin;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
-import jakarta.validation.constraints.Size;
+import jakarta.validation.constraints.*;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -21,12 +20,20 @@ import java.math.BigDecimal;
 import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
 @Service
 public class ProjectService {
+    private static final Set<String> ALLOWED_PROJECT_ROLES = Set.of(
+            "PROJECT_DIRECTOR", "ARCHITECT", "STRUCTURAL_ENGINEER",
+            "QUANTITY_SURVEYOR", "CONTRACTOR", "SITE_ENGINEER", "VIEWER"
+    );
+
     private final ProjectRepository projectRepository;
+    private final ProjectMemberRepository projectMemberRepository;
+    private final UserRepository userRepository;
     private final CityRepository cityRepository;
     private final OrganizationRepository organizationRepository;
     private final PurchaseOrderRepository purchaseOrderRepository;
@@ -35,6 +42,8 @@ public class ProjectService {
 
     public ProjectService(
             ProjectRepository projectRepository,
+            ProjectMemberRepository projectMemberRepository,
+            UserRepository userRepository,
             CityRepository cityRepository,
             OrganizationRepository organizationRepository,
             PurchaseOrderRepository purchaseOrderRepository,
@@ -42,6 +51,8 @@ public class ProjectService {
             AuditService auditService
     ) {
         this.projectRepository = projectRepository;
+        this.projectMemberRepository = projectMemberRepository;
+        this.userRepository = userRepository;
         this.cityRepository = cityRepository;
         this.organizationRepository = organizationRepository;
         this.purchaseOrderRepository = purchaseOrderRepository;
@@ -209,4 +220,111 @@ public class ProjectService {
             OffsetDateTime createdAt,
             OffsetDateTime updatedAt
     ) {}
+
+    public record AssignProjectMemberRequest(
+            @NotBlank @Email String userEmail,
+            @NotBlank String projectRole
+    ) {}
+
+    public record ProjectMemberView(
+            UUID id,
+            UUID projectId,
+            UUID userId,
+            String userFullName,
+            String userEmail,
+            String projectRole,
+            String status,
+            OffsetDateTime createdAt
+    ) {}
+
+    @Transactional(readOnly = true)
+    public List<ProjectMemberView> listProjectMembers(UUID actorUserId, UUID orgId, UUID projectId) {
+        tenantAuth.requirePermission(actorUserId, orgId, "project:read");
+        projectRepository.findByIdAndOrganizationId(projectId, orgId)
+                .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "Project not found in organization"));
+        List<ProjectMemberEntity> members = projectMemberRepository
+                .findByProjectIdAndOrganizationIdAndStatusOrderByCreatedAtAsc(projectId, orgId, "ACTIVE");
+        if (members.isEmpty()) {
+            return List.of();
+        }
+        Map<UUID, UserEntity> users = userRepository
+                .findAllById(members.stream().map(ProjectMemberEntity::getUserId).collect(Collectors.toSet()))
+                .stream()
+                .collect(Collectors.toMap(UserEntity::getId, u -> u));
+        return members.stream().map(m -> toMemberView(m, users.get(m.getUserId()))).toList();
+    }
+
+    @Transactional
+    public ProjectMemberView assignProjectMember(
+            UUID actorUserId,
+            String actorEmail,
+            UUID orgId,
+            UUID projectId,
+            AssignProjectMemberRequest req,
+            String ipAddress
+    ) {
+        tenantAuth.requirePermission(actorUserId, orgId, "project:manage");
+        projectRepository.findByIdAndOrganizationId(projectId, orgId)
+                .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "Project not found in organization"));
+        String role = req.projectRole().trim().toUpperCase();
+        if (!ALLOWED_PROJECT_ROLES.contains(role)) {
+            throw new DomainException(ErrorCode.VALIDATION_FAILED, "Unsupported project role: " + role);
+        }
+        UserEntity target = userRepository.findByEmailIgnoreCase(req.userEmail().trim())
+                .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "No registered user found with email " + req.userEmail()));
+        if (!"ACTIVE".equals(target.getStatus())) {
+            throw new DomainException(ErrorCode.INVALID_WORKFLOW_STATE, "Target user account is not active");
+        }
+
+        ProjectMemberEntity member = projectMemberRepository
+                .findByProjectIdAndOrganizationIdAndUserId(projectId, orgId, target.getId())
+                .orElseGet(() -> {
+                    ProjectMemberEntity m = new ProjectMemberEntity();
+                    m.setId(UUID.randomUUID());
+                    m.setOrganizationId(orgId);
+                    m.setProjectId(projectId);
+                    m.setUserId(target.getId());
+                    m.setCreatedAt(OffsetDateTime.now());
+                    return m;
+                });
+        member.setProjectRole(role);
+        member.setAssignedByUserId(actorUserId);
+        member.setStatus("ACTIVE");
+        projectMemberRepository.save(member);
+
+        auditService.record(
+                orgId, actorUserId, actorEmail, "PROJECT_MEMBER_ASSIGNED", "PROJECT_MEMBER", member.getId().toString(),
+                ipAddress, Map.of("projectId", projectId.toString(), "userEmail", target.getEmail(), "projectRole", role)
+        );
+        return toMemberView(member, target);
+    }
+
+    @Transactional
+    public void removeProjectMember(
+            UUID actorUserId,
+            String actorEmail,
+            UUID orgId,
+            UUID projectId,
+            UUID memberId,
+            String ipAddress
+    ) {
+        tenantAuth.requirePermission(actorUserId, orgId, "project:manage");
+        ProjectMemberEntity member = projectMemberRepository.findByIdAndProjectIdAndOrganizationId(memberId, projectId, orgId)
+                .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "Project member not found"));
+        member.setStatus("REVOKED");
+        projectMemberRepository.save(member);
+        auditService.record(
+                orgId, actorUserId, actorEmail, "PROJECT_MEMBER_REVOKED", "PROJECT_MEMBER", member.getId().toString(),
+                ipAddress, Map.of("projectId", projectId.toString(), "userId", member.getUserId().toString())
+        );
+    }
+
+    private ProjectMemberView toMemberView(ProjectMemberEntity m, UserEntity u) {
+        return new ProjectMemberView(
+                m.getId(), m.getProjectId(), m.getUserId(),
+                u != null ? u.getFullName() : "Member",
+                u != null ? u.getEmail() : "",
+                m.getProjectRole(), m.getStatus(), m.getCreatedAt()
+        );
+    }
 }

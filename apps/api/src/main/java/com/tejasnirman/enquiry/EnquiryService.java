@@ -1,6 +1,7 @@
 package com.tejasnirman.enquiry;
 
 import com.tejasnirman.audit.AuditService;
+import com.tejasnirman.authorization.PlatformAuthorizationService;
 import com.tejasnirman.authorization.TenantAuthorizationService;
 import com.tejasnirman.construction.ProjectService;
 import com.tejasnirman.organization.OrganizationRepository;
@@ -17,6 +18,7 @@ import java.util.UUID;
 
 @Service
 public class EnquiryService {
+    private static final UUID PILOT_INTAKE_ORG_ID = UUID.fromString("91000000-0000-4000-8000-000000000001");
     private static final Set<String> VALID_TYPES = Set.of(
             "B2B_PROCUREMENT",
             "DESIGN_3D_CONSULTATION",
@@ -29,6 +31,7 @@ public class EnquiryService {
     private final OrganizationRepository organizationRepository;
     private final ProjectService projectService;
     private final TenantAuthorizationService tenantAuth;
+    private final PlatformAuthorizationService platformAuth;
     private final AuditService auditService;
 
     public EnquiryService(
@@ -36,12 +39,14 @@ public class EnquiryService {
             OrganizationRepository organizationRepository,
             ProjectService projectService,
             TenantAuthorizationService tenantAuth,
+            PlatformAuthorizationService platformAuth,
             AuditService auditService
     ) {
         this.enquiryRepository = enquiryRepository;
         this.organizationRepository = organizationRepository;
         this.projectService = projectService;
         this.tenantAuth = tenantAuth;
+        this.platformAuth = platformAuth;
         this.auditService = auditService;
     }
 
@@ -88,11 +93,10 @@ public class EnquiryService {
     @Transactional(readOnly = true)
     public List<EnquiryDtos.EnquiryView> listEnquiries(UUID actorUserId, UUID orgId) {
         tenantAuth.requirePermission(actorUserId, orgId, "org:read");
-        return enquiryRepository
-                .findByAssignedOrganizationIdOrAssignedOrganizationIdIsNullOrderByCreatedAtDesc(orgId)
-                .stream()
-                .map(this::toView)
-                .toList();
+        List<EnquiryEntity> rows = canManageUnassignedPool(actorUserId, orgId)
+                ? enquiryRepository.findByAssignedOrganizationIdOrAssignedOrganizationIdIsNullOrderByCreatedAtDesc(orgId)
+                : enquiryRepository.findByAssignedOrganizationIdOrderByCreatedAtDesc(orgId);
+        return rows.stream().map(this::toView).toList();
     }
 
     @Transactional
@@ -107,7 +111,7 @@ public class EnquiryService {
         tenantAuth.requirePermission(actorUserId, orgId, "org:update");
         EnquiryEntity entity = enquiryRepository.findById(enquiryId)
                 .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "Enquiry not found"));
-        enforceOrgClaimOrOwnership(entity, orgId);
+        enforceOrgClaimOrOwnership(entity, actorUserId, orgId);
 
         if (entity.getAssignedOrganizationId() == null) {
             entity.setAssignedOrganizationId(orgId);
@@ -136,7 +140,7 @@ public class EnquiryService {
         tenantAuth.requirePermission(actorUserId, orgId, "project:manage");
         EnquiryEntity entity = enquiryRepository.findById(enquiryId)
                 .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "Enquiry not found"));
-        enforceOrgClaimOrOwnership(entity, orgId);
+        enforceOrgClaimOrOwnership(entity, actorUserId, orgId);
         if (entity.getLinkedProjectId() != null) {
             throw new DomainException(ErrorCode.INVALID_WORKFLOW_STATE, "A construction project is already linked to this enquiry");
         }
@@ -179,13 +183,26 @@ public class EnquiryService {
         return new EnquiryDtos.AcceptEnquiryAsProjectResponse(toView(entity), createdProject);
     }
 
-    private void enforceOrgClaimOrOwnership(EnquiryEntity entity, UUID orgId) {
-        if (entity.getAssignedOrganizationId() != null && !entity.getAssignedOrganizationId().equals(orgId)) {
+    private void enforceOrgClaimOrOwnership(EnquiryEntity entity, UUID actorUserId, UUID orgId) {
+        if (entity.getAssignedOrganizationId() == null) {
+            if (!canManageUnassignedPool(actorUserId, orgId)) {
+                throw new DomainException(
+                        ErrorCode.TENANT_ACCESS_DENIED,
+                        "Unassigned marketplace enquiries can only be claimed by the platform intake desk or targeted directly to your organization"
+                );
+            }
+            return;
+        }
+        if (!entity.getAssignedOrganizationId().equals(orgId)) {
             throw new DomainException(
                     ErrorCode.TENANT_ACCESS_DENIED,
                     "This customer requirement is already assigned to another organization"
             );
         }
+    }
+
+    private boolean canManageUnassignedPool(UUID actorUserId, UUID orgId) {
+        return PILOT_INTAKE_ORG_ID.equals(orgId) || platformAuth.hasAnyRole(actorUserId, "PLATFORM_ADMIN", "PLATFORM_SUPER_ADMIN");
     }
 
     private EnquiryDtos.EnquiryView toView(EnquiryEntity e) {

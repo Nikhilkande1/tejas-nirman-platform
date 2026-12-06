@@ -7,5 +7,6 @@ import java.util.UUID;
 
 public interface EnquiryRepository extends JpaRepository<EnquiryEntity, UUID> {
     List<EnquiryEntity> findByAssignedOrganizationIdOrAssignedOrganizationIdIsNullOrderByCreatedAtDesc(UUID assignedOrganizationId);
+    List<EnquiryEntity> findByAssignedOrganizationIdOrderByCreatedAtDesc(UUID assignedOrganizationId);
     List<EnquiryEntity> findByRequesterUserIdOrderByCreatedAtDesc(UUID requesterUserId);
 }

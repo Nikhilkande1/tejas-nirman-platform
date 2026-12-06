@@ -1,0 +1,65 @@
+# Tejas Nirman — Master Ecosystem Module Catalog
+
+This catalog maps every required ecosystem capability to the existing Spring Boot package(s), PostgreSQL tables, Next.js route(s), target enhancements (avoiding duplicate modules), and Project Control Center module keys.
+
+---
+
+## Canonical Design Rule: Enhance Before Adding
+- Never create parallel tables for `users`, `organizations`, `files`, `projects`, `boqs`, `services`, or `audit_events`.
+- Anchor all operational modules cleanly to `organization_id` (B2B multi-tenancy) and/or `project_id` / `customer_user_id` (homeowner ownership).
+
+---
+
+## 1. Platform Core & Governance Modules
+
+| Module Code | Domain & Capabilities | Existing Backend (`com.tejasnirman.*`) | Existing Tables (`V1`–`V15`) | Existing Frontend Routes | Status & Expansion Target |
+|---|---|---|---|---|---|
+| `IDENTITY` | Auth (JWT HttpOnly cookies, refresh session validation), user profiles, session management, org onboarding, RBAC roles/permissions, teams, branches, cities | `identity`, `authorization`, `organization`, `audit`, `notification` | `cities`, `users`, `user_profiles`, `user_sessions`, `password_reset_tokens`, `user_platform_roles`, `organizations`, `organization_branches`, `roles`, `permissions`, `role_permissions`, `organization_memberships`, `organization_teams`, `team_memberships`, `organization_invitations`, `audit_events`, `notifications` | `/login`, `/register`, `/forgot-password`, `/accept-invitation`, `/app/onboarding`, `/app/settings`, `/app/members`, `/app/roles`, `/app/teams`, `/app/profile`, `/app/activity`, `/app/dashboard` | **Implemented.** Expose all 13 `OrgTypes` in onboarding/settings; fix session check on suspended users & `dev` email verification; activate unused `outbox_events`. |
+| `DOCUMENT` | Polymorphic document upload/download with SHA-256 checksum & visibility ACL | `document` | `files` | Embedded uploaders across `/app/project-control`, `/supplier/onboarding`, `/business-network` | **Implemented (Storage Core).** Upgrade with S3/object-storage adapter, magic-byte MIME validation, and link target for Legal Contracts & Engineering Drawings. |
+| `PROJECT_CONTROL` | Founder/Admin SDLC Roadmap, 10 phases, checklist, Kanban sprint board, dependencies, blockers, risks, milestones, QA test results, release gates | `projectcontrol` | `implementation_*` (`17` tables in `V10`) | `/app/project-control` | **Implemented.** Add Phases A–F ecosystem backlog (`V16+`) and remove GET-request DB mutation side-effect. |
+| `GOVERNANCE` | Platform admin reviews (suppliers, businesses, services), review moderation, fraud reports, disputes, refunds, DPDP consent/privacy, RERA/GST checks | `supplier` (admin), `marketplace` (admin), `services` (admin), `finance` (`customer_consents`) | `supplier_reviews`, `business_verification_documents`, `customer_consents`, `service_reviews` | `/admin/suppliers`, `/admin/businesses`, `/admin/services` | **Partially implemented.** Fix cross-tenant business orgId spoofing & role inconsistencies; add disputes, refunds, fraud reports, review moderation UI, and DPDP data export/erasure. |
+
+---
+
+## 2. Discovery, B2C Marketplace & Home Customization Modules
+
+| Module Code | Domain & Capabilities | Existing Backend | Existing Tables | Existing Frontend Routes | Status & Expansion Target |
+|---|---|---|---|---|---|
+| `B2C_DISCOVERY` | Public Home, Home Styles, Home Designs, Construction Services showcase, Business Network directory, Hot Deals | `marketplace` | `home_design_styles`, `home_designs`, `business_categories`, `business_profiles`, `construction_service_offerings` | `/`, `/explore-homes/**`, `/construction-services`, `/business-network`, `/materials`, `/contact` | **Partially implemented.** Wire `/` showcase to live APIs; add context handoffs from `/materials` -> RFQ and `/business-network` -> direct enquiry. |
+| `SERVICES_CUSTOMISATION` | 24-category, 528-service Vastu & Luxury Catalogue, BOM templates, supplier landed comparison, `Core` vs `Luxury` project selections & BOQ sync | `services` | `service_categories`, `service_subcategories`, `services`, `service_variants`, `service_bom_templates`, `service_suppliers`, `service_enquiries`, `project_service_selections`, `service_reviews` | `/services`, `/services/category/[slug]`, `/services/[slug]`, `/customise-home`, `/admin/services` | **Implemented (Core & Catalog).** Expand `/admin/services` with edit/BOM/supplier/review moderation; connect selections to 3D Studio placement. |
+
+---
+
+## 3. Design, Engineering & Construction Execution Modules
+
+| Module Code | Domain & Capabilities | Existing Backend | Existing Tables | Existing Frontend Routes | Status & Expansion Target |
+|---|---|---|---|---|---|
+| `DESIGN_3D` | Parametric 3D Studio, 31 layers, 2D floor plan, version history, `/build-your-home` wizard, Design -> BOQ takeoff sync | `design` | `design_projects`, `design_floors`, `design_layers`, `design_components`, `design_rooms`, `design_versions`, `design_boq_sync_logs` | `/build-your-home`, `/studio`, `/studio/[designId]` | **Partially implemented.** Add `BEAM`, `STAIR`, `FURNITURE`, `POOL`, `COMPOUND_WALL`, `GATE` presets; extrude rooms & cutouts in R3F; wire `/build-your-home` choices & `/customise-home` selections; add walkthrough/DXF summary export. |
+| `ENGINEERING` *(New Package)* | Land/plot survey, soil tests, architectural/structural/MEP/HVAC drawings, revisions, permit submissions (`Draft -> Archived`), completion certificates | None (`files` exists) | Planned `project_sites`, `soil_surveys`, `engineering_drawings`, `drawing_revisions`, `municipal_permits` | Planned `/app/projects/[id]/engineering` | **Missing (Phase B/C).** Enforce non-certified disclaimer until licensed engineer / statutory approval recorded. |
+| `CONSTRUCTION` | Client residential projects master, site execution, WBS, Gantt/Kanban tasks, daily site diary, progress photos, change requests, customer progress reports, handover | `construction` (master project only) | `projects` | `/app/projects`, `/app/customer` | **Partially implemented (Project Master).** Expand with WBS, schedules, site diary, change requests, customer progress reports, and handover pack. |
+| `WORKFORCE_SAFETY` *(New Package)* | Contractor workforce registry, skill trades, attendance, wage rates, equipment allocation, PPE, safety checklists, training, incident reports | None (`organization_teams` is org-staff only) | Planned `workforce_profiles`, `labour_attendance`, `equipment_assets`, `equipment_allocations`, `safety_checklists`, `safety_incidents` | Planned `/app/projects/[id]/workforce` & `/app/safety` | **Missing (Phase B/E).** Role-restrict PII (emergency contacts, wages). |
+| `QUALITY_WARRANTY` *(New Package)* | Site/material quality checklists, NCRs, defect snag lists, inspection photos, warranty certificates, expiry alerts, AMC repair dispatches, handover pack | `fulfilment` (`inspections` for deliveries only) | `inspections` (delivery-level) | `/app/procurement/purchase-orders` (basic inspection button) | **Partially implemented.** Add site QA checklists, snag lists, warranties, AMC contracts, and service dispatch workflows. |
+
+---
+
+## 4. BOQ, Procurement & Supply Chain Modules
+
+| Module Code | Domain & Capabilities | Existing Backend | Existing Tables | Existing Frontend Routes | Status & Expansion Target |
+|---|---|---|---|---|---|
+| `BOQ_CALCULATOR` | Engineering formulas, UOM conversion, excavation, concrete mix, masonry, steel BBS, finishing calculations | `calculation` | `conversion_units`, `boq_formula_versions`, `material_consumption_rules`, `masonry_unit_specs`, `units_of_measure` | `/app/boq-calculator` | **Implemented (Core Engine).** Add MEP/waterproofing/door-window/labour/contingency rules, multi-bar Steel BBS UI, interactive excavation inputs, regional pricing lookup, and save-to-BOQ. |
+| `SUPPLIER_CATALOG` | Supplier KYC onboarding, product catalog, variants, city price lists, approved supplier listing | `supplier`, `catalog` | `supplier_profiles`, `supplier_applications`, `supplier_documents`, `supplier_reviews`, `categories`, `products`, `product_variants`, `price_lists`, `price_list_items` | `/supplier/onboarding`, `/supplier/catalog`, `/admin/suppliers` | **Implemented.** Add State/City/Locality/Brand/Grade pricing dimensions, editable price list & variant CRUD UI, and unhide `leadTimeDays`. |
+| `PROCUREMENT` | BOQs, RFQs, multi-supplier invitations, quotations, weighted quote comparison, approvals, POs & revisions, 3-way invoice reconciliation | `procurement`, `quotation`, `purchaseorder`, `fulfilment` | `boqs`, `boq_sections`, `boq_items`, `rfqs`, `rfq_items`, `rfq_invitations`, `quotations`, `quotation_items`, `approval_workflows`, `approval_requests`, `approval_steps`, `purchase_orders`, `purchase_order_items`, `supplier_invoices` | `/app/procurement/{boqs,rfqs,approvals,purchase-orders,invoices}`, `/supplier/{rfqs,orders}` | **Implemented (Core E2E).** Fix `updateBoqItem` IDOR & `reconcileInvoice` double-spend; activate `approval_workflows`; add multi-line BOQ editor, multi-supplier RFQ invite UI, and weighted reliability/stock comparison scoring. |
+| `SUPPLY_CHAIN_LOGISTICS` | Warehouses, stock balances/reservations, dispatch planning, shipment tracking (`Pending -> Accepted`), POD, damaged goods, returns, credit notes, delivery disputes | `inventory`, `fulfilment` (delivery receipt only) | `warehouses`, `inventory_balances`, `deliveries`, `delivery_items`, `inspections` | `/supplier/catalog` (warehouse/inventory), `/app/procurement/purchase-orders` (receipt) | **Partially implemented.** Build shipment tracking state machine, transport partners, reorder thresholds, POD photo capture, return/credit-note & delivery dispute workflows. |
+
+---
+
+## 5. Property, Leasing, Finance, Legal & CRM Modules
+
+| Module Code | Domain & Capabilities | Existing Backend | Existing Tables | Existing Frontend Routes | Status & Expansion Target |
+|---|---|---|---|---|---|
+| `PROPERTY_RENTAL` | Buy/Rent/Plot/Commercial listings, verification, owner portfolio dashboard, rental leases, security deposits, rent schedules/tracking, renewals, move-in/out inspections | `marketplace` (listings + enquiries) | `properties`, `property_enquiries` | `/properties`, `/properties/[slug]` | **Partially implemented (Listings only).** Build Owner Portal (`/app/properties`), listing onboarding, lease/rent/deposit/inspection lifecycle. |
+| `FINANCE_BANKING` | 9 loan categories, EMI & affordability calculators, consent-based partner referral, partner workbench, disbursements, insurance referrals, payment gateway/ledger | `finance`, `payment` | `finance_partners`, `finance_products`, `customer_consents`, `loan_enquiries`, `loan_enquiry_status_history`, `finance_partner_assignments`, `loan_calculator_scenarios`, `payment_orders`, `payment_transactions` | `/home-loans`, `/portal/finance`, `/app/payments`, `/app/customer` | **Partially implemented.** Add insurance referrals, stage disbursement tracking, loan doc checklist request/upload flow; purge plaintext PII columns in `loan_enquiries`; integrate live payment/bank APIs separately (`Requires external integration`). |
+| `LEGAL_CONTRACTS` *(New Package)* | Construction/contractor/supplier/lease contracts, checklists, version history, expiry reminders, download audit, e-sign integration | None (`files` & `audit_events` exist) | Planned `contracts`, `contract_versions`, `contract_parties`, `contract_checklists`, `signature_requests` | Planned `/app/contracts` & `/app/documents` | **Missing (Phase B/D).** Anchor contracts to `projects`, `purchase_orders`, `properties`, and `organizations`. |
+| `CRM_COMMUNICATION` | Unified customer/business enquiries, messaging threads, support tickets, site visit/consultation appointments, timeline, Email/SMS/WhatsApp hooks | `enquiry`, `notification`, `marketplace` (`property_enquiries`), `services` (`service_enquiries`) | `customer_enquiries`, `property_enquiries`, `service_enquiries`, `loan_enquiries`, `notifications` | `/contact`, `/app/enquiries`, `/app/customer` | **Partially implemented.** Fix `EnquiryService` unassigned leak; build unified CRM interaction timeline, threads, tickets, and appointment scheduler (`/app/messages`, `/app/support`). |
+| `ANALYTICS_BI` | Persisted dashboards for Founder, Builder (cost variance), Supplier (sales/SLA), and Property Owner (occupancy/yield) | Distributed (`OrganizationService.getDashboard`, `ProjectControlService`, `FinanceService`) | Queries across `projects`, `boqs`, `purchase_orders`, `payment_orders`, `properties`, `organizations` | `/app/dashboard` | **Partially implemented.** Build dedicated read-optimized BI aggregation endpoints & Recharts/visual dashboard views per persona. |
+| `COMMUNITY_LIFESTYLE` *(Future Module)* | Gated-community residents, announcements, clubhouse/amenity reservations, security gate requests, common-area maintenance | None | Feature-flagged future schema (`community_*`) | Future `/community` | **Future phase.** Activate post-Hyderabad construction & property pilot. |

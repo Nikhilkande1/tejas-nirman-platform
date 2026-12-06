@@ -46,7 +46,7 @@ function LoginContent() {
       });
       queryClient.setQueryData(AUTH_QUERY_KEY, res.data);
       const next = searchParams.get("next");
-      if (next && next.startsWith("/")) {
+      if (next && next.startsWith("/") && !next.startsWith("//")) {
         router.push(next);
         return;
       }

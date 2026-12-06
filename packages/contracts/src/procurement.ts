@@ -86,6 +86,9 @@ export interface ProductVariantView {
   minOrderQty: number;
   leadTimeDays: number;
   active: boolean;
+  gradeSpec?: string | null;
+  sizeSpec?: string | null;
+  warrantyMonths?: number | null;
 }
 
 export interface ProductView {
@@ -100,6 +103,9 @@ export interface ProductView {
   uomCode: string;
   gstRate: number;
   status: string;
+  brandName?: string | null;
+  manufacturerName?: string | null;
+  datasheetUrl?: string | null;
   variants: ProductVariantView[];
   createdAt: string;
 }
@@ -116,11 +122,72 @@ export interface PriceListItemView {
 export interface PriceListView {
   id: string;
   cityId: string | null;
+  stateCode?: string;
+  localityName?: string | null;
+  transportChargePerUnit?: number;
+  deliveryEtaDays?: number;
   name: string;
   validFrom: string;
   validTo: string | null;
   active: boolean;
   items: PriceListItemView[];
+}
+
+export interface RegionalPricingOfferView {
+  priceListId: string;
+  supplierProfileId: string;
+  supplierLegalName: string;
+  categoryId: string;
+  categoryName: string;
+  productId: string;
+  productName: string;
+  brandName: string | null;
+  manufacturerName: string | null;
+  variantId: string;
+  variantSku: string;
+  gradeSpec: string | null;
+  sizeSpec: string | null;
+  uomCode: string;
+  stateCode: string;
+  cityId: string | null;
+  localityName: string | null;
+  unitPrice: number;
+  transportChargePerUnit: number;
+  landedUnitRate: number;
+  gstRate: number;
+  bulkThresholdQty: number | null;
+  bulkUnitPrice: number | null;
+  deliveryEtaDays: number;
+  availableStockQty: number;
+}
+
+export interface QuantityLedgerRow {
+  boqId: string;
+  boqTitle: string;
+  boqStatus: string;
+  boqItemId: string;
+  itemCode: string;
+  description: string;
+  uomCode: string;
+  estimatedQty: number;
+  approvedQty: number;
+  orderedQty: number;
+  deliveredQty: number;
+  consumedQty: number;
+  wastedQty: number;
+  remainingQty: number;
+  targetUnitRate: number;
+}
+
+export interface ProjectMemberView {
+  id: string;
+  projectId: string;
+  userId: string;
+  userFullName: string;
+  userEmail: string;
+  projectRole: string;
+  status: string;
+  createdAt: string;
 }
 
 export interface WarehouseView {
@@ -291,6 +358,10 @@ export interface QuotationView {
   status: string;
   submittedAt: string;
   items: QuotationItemView[];
+  availableStockQty?: number;
+  fulfilmentScore?: number;
+  weightedScore?: number;
+  recommendationTag?: string;
 }
 
 export interface PoItemView {

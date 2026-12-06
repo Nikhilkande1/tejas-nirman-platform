@@ -42,6 +42,15 @@ public class ProductEntity {
     @Column(name = "is_demo", nullable = false)
     private boolean demo;
 
+    @Column(name = "brand_name", length = 120)
+    private String brandName;
+
+    @Column(name = "manufacturer_name", length = 160)
+    private String manufacturerName;
+
+    @Column(name = "datasheet_url", length = 500)
+    private String datasheetUrl;
+
     @Version
     @Column(nullable = false)
     private long version;
@@ -74,6 +83,12 @@ public class ProductEntity {
     public void setImageUrl(String imageUrl) { this.imageUrl = imageUrl; }
     public boolean isDemo() { return demo; }
     public void setDemo(boolean demo) { this.demo = demo; }
+    public String getBrandName() { return brandName; }
+    public void setBrandName(String brandName) { this.brandName = brandName; }
+    public String getManufacturerName() { return manufacturerName; }
+    public void setManufacturerName(String manufacturerName) { this.manufacturerName = manufacturerName; }
+    public String getDatasheetUrl() { return datasheetUrl; }
+    public void setDatasheetUrl(String datasheetUrl) { this.datasheetUrl = datasheetUrl; }
     public long getVersion() { return version; }
     public void setVersion(long version) { this.version = version; }
     public OffsetDateTime getCreatedAt() { return createdAt; }

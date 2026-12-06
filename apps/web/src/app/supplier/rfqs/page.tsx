@@ -15,6 +15,8 @@ export default function SupplierRfqsPage() {
   const queryClient = useQueryClient();
 
   const [prices, setPrices] = useState<Record<string, string>>({});
+  const [taxRates, setTaxRates] = useState<Record<string, string>>({});
+  const [itemRemarks, setItemRemarks] = useState<Record<string, string>>({});
   const [leadDays, setLeadDays] = useState("3");
   const [shipping, setShipping] = useState("1500");
   const [validUntil, setValidUntil] = useState(() => {
@@ -48,8 +50,9 @@ export default function SupplierRfqsPage() {
           items: rfq.items.map((item) => ({
             rfqItemId: item.id,
             unitPrice: Number(prices[item.id] ?? "400"),
-            taxRate: 18,
-            quotedQty: item.requestedQty
+            taxRate: Number(taxRates[item.id] ?? "18"),
+            quotedQty: item.requestedQty,
+            remarks: itemRemarks[item.id] || undefined
           }))
         })
       })).data,
@@ -101,17 +104,37 @@ export default function SupplierRfqsPage() {
                 <div className="space-y-2">
                   {rfq.items.map((item) => (
                     <div key={item.id} className="grid sm:grid-cols-12 gap-3 items-center rounded-xl bg-[#F8FAFC] p-3 text-sm">
-                      <div className="sm:col-span-6">
+                      <div className="sm:col-span-4">
                         <div className="font-medium text-[#172033]">{item.description}</div>
                         <div className="text-xs text-[#64748B]">Requested: {item.requestedQty} {item.uomCode}</div>
                       </div>
-                      <div className="sm:col-span-6">
-                        <Label htmlFor={`price-${item.id}`}>Unit Price (INR, excl. 18% GST)</Label>
+                      <div className="sm:col-span-3">
+                        <Label htmlFor={`price-${item.id}`}>Unit Price (INR)</Label>
                         <Input
                           id={`price-${item.id}`}
                           type="number"
                           value={prices[item.id] ?? "400"}
                           onChange={(e) => setPrices((p) => ({ ...p, [item.id]: e.target.value }))}
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <Label htmlFor={`gst-${item.id}`}>GST %</Label>
+                        <Input
+                          id={`gst-${item.id}`}
+                          type="number"
+                          min="0"
+                          max="28"
+                          value={taxRates[item.id] ?? "18"}
+                          onChange={(e) => setTaxRates((t) => ({ ...t, [item.id]: e.target.value }))}
+                        />
+                      </div>
+                      <div className="sm:col-span-3">
+                        <Label htmlFor={`rem-${item.id}`}>Spec / Remarks</Label>
+                        <Input
+                          id={`rem-${item.id}`}
+                          placeholder="Grade / Delivery note"
+                          value={itemRemarks[item.id] ?? ""}
+                          onChange={(e) => setItemRemarks((r) => ({ ...r, [item.id]: e.target.value }))}
                         />
                       </div>
                     </div>

@@ -4,6 +4,7 @@ import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tejasnirman.audit.AuditService;
 import com.tejasnirman.authorization.PlatformAuthorizationService;
+import com.tejasnirman.authorization.TenantAuthorizationService;
 import com.tejasnirman.catalog.*;
 import com.tejasnirman.document.FileEntity;
 import com.tejasnirman.document.FileRepository;
@@ -40,6 +41,7 @@ public class MarketplaceService {
     private final FileRepository fileRepo;
     private final AuditService auditService;
     private final PlatformAuthorizationService platformAuth;
+    private final TenantAuthorizationService tenantAuth;
     private final ObjectMapper objectMapper;
 
     public MarketplaceService(
@@ -59,6 +61,7 @@ public class MarketplaceService {
             FileRepository fileRepo,
             AuditService auditService,
             PlatformAuthorizationService platformAuth,
+            TenantAuthorizationService tenantAuth,
             ObjectMapper objectMapper
     ) {
         this.styleRepo = styleRepo;
@@ -77,6 +80,7 @@ public class MarketplaceService {
         this.fileRepo = fileRepo;
         this.auditService = auditService;
         this.platformAuth = platformAuth;
+        this.tenantAuth = tenantAuth;
         this.objectMapper = objectMapper;
     }
 
@@ -332,6 +336,9 @@ public class MarketplaceService {
             MarketplaceDtos.RegisterBusinessRequest req,
             String ipAddress
     ) {
+        if (req.organizationId() != null) {
+            tenantAuth.requireMembership(userId, req.organizationId());
+        }
         if (!businessCategoryRepo.existsById(req.businessCategory().trim().toUpperCase())) {
             throw new DomainException(ErrorCode.VALIDATION_FAILED, "Unsupported business category");
         }

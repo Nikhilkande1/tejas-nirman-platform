@@ -38,6 +38,15 @@ public class ProductVariantEntity {
     @Column(name = "is_active", nullable = false)
     private boolean active;
 
+    @Column(name = "grade_spec", length = 80)
+    private String gradeSpec;
+
+    @Column(name = "size_spec", length = 80)
+    private String sizeSpec;
+
+    @Column(name = "warranty_months")
+    private Integer warrantyMonths;
+
     public UUID getId() { return id; }
     public void setId(UUID id) { this.id = id; }
     public UUID getProductId() { return productId; }
@@ -54,4 +63,10 @@ public class ProductVariantEntity {
     public void setLeadTimeDays(int leadTimeDays) { this.leadTimeDays = leadTimeDays; }
     public boolean isActive() { return active; }
     public void setActive(boolean active) { this.active = active; }
+    public String getGradeSpec() { return gradeSpec; }
+    public void setGradeSpec(String gradeSpec) { this.gradeSpec = gradeSpec; }
+    public String getSizeSpec() { return sizeSpec; }
+    public void setSizeSpec(String sizeSpec) { this.sizeSpec = sizeSpec; }
+    public Integer getWarrantyMonths() { return warrantyMonths; }
+    public void setWarrantyMonths(Integer warrantyMonths) { this.warrantyMonths = warrantyMonths; }
 }

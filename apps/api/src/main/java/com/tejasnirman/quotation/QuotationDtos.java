@@ -57,6 +57,10 @@ public final class QuotationDtos {
             BigDecimal totalAmount,
             String status,
             OffsetDateTime submittedAt,
-            List<QuotationItemView> items
+            List<QuotationItemView> items,
+            BigDecimal availableStockQty,
+            int fulfilmentScore,
+            int weightedScore,
+            String recommendationTag
     ) {}
 }

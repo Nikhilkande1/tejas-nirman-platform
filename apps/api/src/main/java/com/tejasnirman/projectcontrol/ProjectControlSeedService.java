@@ -83,11 +83,15 @@ public class ProjectControlSeedService {
     public void seedPilotWorkspacesOnStartup() {
         transactionTemplate.executeWithoutResult(status -> {
             for (UUID orgId : PILOT_ORG_IDS) {
-                if (organizationRepository.existsById(orgId)
-                        && projectRepository.findByOrganizationIdOrderByCreatedAtAsc(orgId).isEmpty()) {
+                if (organizationRepository.existsById(orgId)) {
+                    List<ImplProjectEntity> existing = projectRepository.findByOrganizationIdOrderByCreatedAtAsc(orgId);
                     var members = membershipRepository.findByOrganizationIdAndStatusOrderByJoinedAtAsc(orgId, "ACTIVE");
-                    if (!members.isEmpty()) {
-                        ensureProvisioned(orgId, members.get(0).getUserId(), "system@tejasnirman.in");
+                    UUID ownerUserId = !members.isEmpty() ? members.get(0).getUserId() : null;
+                    if (existing.isEmpty() && ownerUserId != null) {
+                        ensureProvisioned(orgId, ownerUserId, "system@tejasnirman.in");
+                    } else if (!existing.isEmpty()) {
+                        UUID effectiveOwner = ownerUserId != null ? ownerUserId : existing.get(0).getOwnerUserId();
+                        reconcileCatalogIntoProject(existing.get(0), effectiveOwner);
                     }
                 }
             }
@@ -98,7 +102,9 @@ public class ProjectControlSeedService {
     public ImplProjectEntity ensureProvisioned(UUID orgId, UUID ownerUserId, String actorEmail) {
         List<ImplProjectEntity> existing = projectRepository.findByOrganizationIdOrderByCreatedAtAsc(orgId);
         if (!existing.isEmpty()) {
-            return existing.get(0);
+            ImplProjectEntity proj = existing.get(0);
+            reconcileCatalogIntoProject(proj, ownerUserId != null ? ownerUserId : proj.getOwnerUserId());
+            return proj;
         }
 
         OffsetDateTime now = OffsetDateTime.now();
@@ -424,5 +430,135 @@ public class ProjectControlSeedService {
         g.setNotes(notes);
         g.setUpdatedAt(now);
         return g;
+    }
+
+    @Transactional
+    public void reconcileCatalogIntoProject(ImplProjectEntity project, UUID ownerUserId) {
+        OffsetDateTime now = OffsetDateTime.now();
+        LocalDate today = LocalDate.now();
+        UUID projectId = project.getId();
+
+        Map<Integer, ImplPhaseEntity> phaseMap = new LinkedHashMap<>();
+        for (ImplPhaseEntity existingPhase : phaseRepository.findByImplementationProjectIdOrderBySortOrderAsc(projectId)) {
+            phaseMap.put(existingPhase.getPhaseNumber(), existingPhase);
+        }
+        List<ImplPhaseEntity> newPhases = new ArrayList<>();
+        for (ProjectControlCatalog.PhaseSeed ps : ProjectControlCatalog.phases()) {
+            if (!phaseMap.containsKey(ps.phaseNumber())) {
+                ImplPhaseEntity pe = new ImplPhaseEntity();
+                pe.setId(UUID.randomUUID());
+                pe.setImplementationProjectId(projectId);
+                pe.setPhaseNumber(ps.phaseNumber());
+                pe.setCode(ps.code());
+                pe.setName(ps.name());
+                pe.setDescription(ps.description());
+                pe.setOwnerUserId(ownerUserId);
+                pe.setTargetDate(today.plusDays(ps.dueDaysOffset()));
+                pe.setSortOrder(ps.phaseNumber() + 1);
+                pe.setCreatedAt(now);
+                pe.setUpdatedAt(now);
+                newPhases.add(pe);
+                phaseMap.put(ps.phaseNumber(), pe);
+            }
+        }
+        if (!newPhases.isEmpty()) {
+            phaseRepository.saveAll(newPhases);
+        }
+
+        Map<String, ImplModuleEntity> moduleMap = new LinkedHashMap<>();
+        for (ImplModuleEntity existingMod : moduleRepository.findByImplementationProjectIdOrderByCodeAsc(projectId)) {
+            moduleMap.put(existingMod.getCode(), existingMod);
+        }
+        List<ImplModuleEntity> newModules = new ArrayList<>();
+        for (ProjectControlCatalog.ModuleSeed ms : ProjectControlCatalog.modules()) {
+            if (!moduleMap.containsKey(ms.code())) {
+                ImplModuleEntity me = new ImplModuleEntity();
+                me.setId(UUID.randomUUID());
+                me.setImplementationProjectId(projectId);
+                me.setCode(ms.code());
+                me.setName(ms.name());
+                me.setDescription(ms.description());
+                me.setCreatedAt(now);
+                newModules.add(me);
+                moduleMap.put(ms.code(), me);
+            }
+        }
+        if (!newModules.isEmpty()) {
+            moduleRepository.saveAll(newModules);
+        }
+
+        Map<String, ImplTaskEntity> existingTasksByCode = new HashMap<>();
+        for (ImplTaskEntity existingTask : taskRepository.findByImplementationProjectIdOrderByTaskCodeAsc(projectId)) {
+            existingTasksByCode.put(existingTask.getTaskCode(), existingTask);
+        }
+
+        List<ImplTaskEntity> updatedTasks = new ArrayList<>();
+        List<ImplTaskEntity> newTasks = new ArrayList<>();
+        List<ImplTaskChecklistEntity> newCriteria = new ArrayList<>();
+        for (ProjectControlCatalog.TaskSeed ts : ProjectControlCatalog.tasks()) {
+            ImplTaskEntity existing = existingTasksByCode.get(ts.taskCode());
+            if (existing != null) {
+                if ("NOT_STARTED".equals(existing.getStatus()) && !"NOT_STARTED".equals(ts.status())) {
+                    existing.setStatus(ts.status());
+                    existing.setCompletionNotes(ts.completionNotes());
+                    if ("COMPLETED".equals(ts.status())) {
+                        existing.setCompletedAt(now);
+                        existing.setCompletedBy(ownerUserId);
+                        existing.setActualHours(existing.getEstimatedHours());
+                    }
+                    existing.setUpdatedAt(now);
+                    updatedTasks.add(existing);
+                }
+                continue;
+            }
+            ImplPhaseEntity phase = phaseMap.get(ts.phaseNumber());
+            ImplModuleEntity mod = moduleMap.get(ts.moduleCode());
+            if (phase == null || mod == null) {
+                continue;
+            }
+            boolean completed = "COMPLETED".equals(ts.status());
+            ImplTaskEntity t = new ImplTaskEntity();
+            t.setId(UUID.randomUUID());
+            t.setImplementationProjectId(projectId);
+            t.setOrganizationId(project.getOrganizationId());
+            t.setPhaseId(phase.getId());
+            t.setModuleId(mod.getId());
+            t.setTaskCode(ts.taskCode());
+            t.setTitle(ts.title());
+            t.setDescription(ts.description());
+            t.setPriority(ts.priority());
+            t.setStatus(ts.status());
+            t.setStartDate(today.plusDays(ts.dueDaysOffset() - 5));
+            t.setDueDate(today.plusDays(ts.dueDaysOffset()));
+            BigDecimal est = ProjectControlCatalog.defaultEstimatedHours(ts.priority());
+            t.setEstimatedHours(est);
+            t.setActualHours(completed ? est : BigDecimal.ZERO);
+            t.setEvidenceRequired(ts.evidenceRequired());
+            t.setCompletionNotes(ts.completionNotes());
+            t.setCompletedAt(completed ? now : null);
+            t.setCompletedBy(completed ? ownerUserId : null);
+            t.setCreatedBy(ownerUserId);
+            t.setUpdatedBy(ownerUserId);
+            t.setCreatedAt(now);
+            t.setUpdatedAt(now);
+            newTasks.add(t);
+
+            ImplTaskChecklistEntity c1 = new ImplTaskChecklistEntity();
+            c1.setId(UUID.randomUUID());
+            c1.setTaskId(t.getId());
+            c1.setLabel("Backend validation, authorization & PostgreSQL persistence verified");
+            c1.setCompleted(completed);
+            c1.setCompletedBy(completed ? ownerUserId : null);
+            c1.setCompletedAt(completed ? now : null);
+            c1.setSortOrder(1);
+            newCriteria.add(c1);
+        }
+        if (!updatedTasks.isEmpty()) {
+            taskRepository.saveAll(updatedTasks);
+        }
+        if (!newTasks.isEmpty()) {
+            taskRepository.saveAll(newTasks);
+            checklistRepository.saveAll(newCriteria);
+        }
     }
 }

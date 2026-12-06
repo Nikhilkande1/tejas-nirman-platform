@@ -3,6 +3,7 @@ package com.tejasnirman;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tejasnirman.authorization.PlatformAuthorizationService;
+import com.tejasnirman.projectcontrol.ProjectControlCatalog;
 import jakarta.servlet.http.Cookie;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -56,12 +57,14 @@ class ProjectControlWorkflowIntegrationTest extends PostgresTestBase {
                 .andExpect(status().isForbidden())
                 .andExpect(jsonPath("$.error.code").value("PERMISSION_DENIED"));
 
-        // 2. Owner A loads overview -> auto-provisions all 10 phases, 230 checklist tasks, blockers, overdue count, QA & gates
+        // 2. Owner A loads overview -> auto-provisions all 10 phases, master checklist tasks, blockers, overdue count, QA & gates
+        int expectedCatalogCount = ProjectControlCatalog.tasks().size();
         MvcResult overviewRes = mockMvc.perform(get("/api/v1/orgs/" + ownerA.orgId() + "/project-control/overview")
                         .cookie(ownerA.cookies()))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.phases", hasSize(10)))
-                .andExpect(jsonPath("$.data.totalTasks").value(230))
+                .andExpect(jsonPath("$.data.modules", hasSize(ProjectControlCatalog.modules().size())))
+                .andExpect(jsonPath("$.data.totalTasks").value(expectedCatalogCount))
                 .andExpect(jsonPath("$.data.blockedTasks", greaterThanOrEqualTo(2)))
                 .andExpect(jsonPath("$.data.overdueTasks", greaterThanOrEqualTo(1)))
                 .andExpect(jsonPath("$.data.openBlockersCount", greaterThanOrEqualTo(2)))
@@ -76,7 +79,8 @@ class ProjectControlWorkflowIntegrationTest extends PostgresTestBase {
         MvcResult tasksRes = mockMvc.perform(get("/api/v1/orgs/" + ownerA.orgId() + "/project-control/tasks")
                         .cookie(ownerA.cookies()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data", hasSize(230)))
+                .andExpect(jsonPath("$.data", hasSize(expectedCatalogCount)))
+                .andExpect(jsonPath("$.data[*].taskCode", hasItems("TN-P4-19", "TN-P6-31", "TN-P9-24")))
                 .andReturn();
         JsonNode tasksArray = objectMapper.readTree(tasksRes.getResponse().getContentAsString()).path("data");
         String deployTaskId = null;
@@ -206,7 +210,7 @@ class ProjectControlWorkflowIntegrationTest extends PostgresTestBase {
         mockMvc.perform(get("/api/v1/orgs/" + ownerA.orgId() + "/project-control/overview")
                         .cookie(ownerA.cookies()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.totalTasks").value(231))
+                .andExpect(jsonPath("$.data.totalTasks").value(expectedCatalogCount + 1))
                 .andExpect(jsonPath("$.data.completedTasks").value(initialCompleted + 1))
                 .andExpect(jsonPath("$.data.openBlockersCount", greaterThanOrEqualTo(3)))
                 .andExpect(jsonPath("$.data.recentActivity", hasSize(greaterThanOrEqualTo(4))));
@@ -221,7 +225,7 @@ class ProjectControlWorkflowIntegrationTest extends PostgresTestBase {
         platformAuthorizationService.grantRole(platformAdmin.userId(), "PLATFORM_ADMIN");
         mockMvc.perform(get("/api/v1/orgs/" + ownerA.orgId() + "/project-control/overview").cookie(platformAdmin.cookies()))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.totalTasks").value(231));
+                .andExpect(jsonPath("$.data.totalTasks").value(expectedCatalogCount + 1));
     }
 
     private void inviteAndAcceptViewer(RegisteredOrg owner, RegisteredUser viewer) throws Exception {

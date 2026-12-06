@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import type { BoqView, CategoryView, ProjectView, UomView } from "@tejas-nirman/contracts";
+import type { BoqView, CategoryView, ProjectView, QuantityLedgerRow, UomView } from "@tejas-nirman/contracts";
 import { Alert, Badge, Button, Card, EmptyState, Input, Label, Select, Skeleton } from "@tejas-nirman/ui";
 import { FileSpreadsheet, Lock } from "lucide-react";
 import { EnterpriseShell } from "@/components/AppShell";
@@ -26,6 +26,12 @@ export default function BoqsPage() {
   const [targetRate, setTargetRate] = useState("420");
   const [err, setErr] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
+  const [addBoqId, setAddBoqId] = useState<string | null>(null);
+  const [addItemCode, setAddItemCode] = useState("STL-002");
+  const [addItemDesc, setAddItemDesc] = useState("Fe 550D TMT Reinforcement");
+  const [addItemQty, setAddItemQty] = useState("5");
+  const [addItemUom, setAddItemUom] = useState("TON");
+  const [addItemRate, setAddItemRate] = useState("64000");
 
   const projectsQuery = useQuery({
     queryKey: ["org", orgId, "projects"],
@@ -44,6 +50,11 @@ export default function BoqsPage() {
   const uomsQuery = useQuery({
     queryKey: ["catalog", "uoms"],
     queryFn: async () => (await apiRequest<UomView[]>("/catalog/uoms")).data
+  });
+  const ledgerQuery = useQuery({
+    queryKey: ["org", orgId, "project", projectId, "quantity-ledger"],
+    enabled: Boolean(orgId && projectId),
+    queryFn: async () => (await apiRequest<QuantityLedgerRow[]>(`/orgs/${orgId}/projects/${projectId}/quantity-ledger`)).data
   });
 
   useEffect(() => {
@@ -94,7 +105,43 @@ export default function BoqsPage() {
     onSuccess: async () => {
       setMsg("BOQ locked for RFQ issuance.");
       await queryClient.invalidateQueries({ queryKey: ["org", orgId, "boqs"] });
+      await queryClient.invalidateQueries({ queryKey: ["org", orgId, "project", projectId, "quantity-ledger"] });
     }
+  });
+
+  const addItemMutation = useMutation({
+    mutationFn: async (boqId: string) =>
+      apiRequest(`/orgs/${orgId}/boqs/${boqId}/items`, {
+        method: "POST",
+        body: JSON.stringify({
+          sectionCode: "SEC-01",
+          sectionTitle,
+          itemCode: addItemCode,
+          description: addItemDesc,
+          categoryId,
+          uomCode: addItemUom,
+          estimatedQty: Number(addItemQty),
+          wastagePercent: 2,
+          targetUnitRate: Number(addItemRate)
+        })
+      }),
+    onSuccess: async () => {
+      setErr(null);
+      setMsg("BOQ line item added cleanly.");
+      setAddBoqId(null);
+      await queryClient.invalidateQueries({ queryKey: ["org", orgId, "boqs"] });
+    },
+    onError: (e) => setErr(e instanceof ApiClientError ? e.message : "Failed to add BOQ item.")
+  });
+
+  const deleteItemMutation = useMutation({
+    mutationFn: async ({ boqId, delItemId }: { boqId: string; delItemId: string }) =>
+      apiRequest(`/orgs/${orgId}/boqs/${boqId}/items/${delItemId}`, { method: "DELETE" }),
+    onSuccess: async () => {
+      setMsg("BOQ line item removed.");
+      await queryClient.invalidateQueries({ queryKey: ["org", orgId, "boqs"] });
+    },
+    onError: (e) => setErr(e instanceof ApiClientError ? e.message : "Failed to delete BOQ item.")
   });
 
   return (
@@ -144,13 +191,47 @@ export default function BoqsPage() {
                     <div key={sec.id} className="rounded-xl bg-[#F8FAFC] p-3 space-y-1.5">
                       <div className="text-xs font-semibold text-[#172033]">{sec.code} — {sec.title}</div>
                       {sec.items.map((item) => (
-                        <div key={item.id} className="flex justify-between text-xs text-[#64748B]">
+                        <div key={item.id} className="flex items-center justify-between gap-2 text-xs text-[#64748B]">
                           <span>{item.itemCode}: {item.description}</span>
-                          <span>{item.estimatedQty} {item.uomCode} @ INR {item.targetUnitRate}</span>
+                          <div className="flex items-center gap-2">
+                            <span>{item.estimatedQty} {item.uomCode} @ INR {item.targetUnitRate}</span>
+                            {canManage && boq.status === "DRAFT" && (
+                              <Button
+                                size="sm"
+                                variant="ghost"
+                                onClick={() => deleteItemMutation.mutate({ boqId: boq.id, delItemId: item.id })}
+                              >
+                                Remove
+                              </Button>
+                            )}
+                          </div>
                         </div>
                       ))}
                     </div>
                   ))}
+                  {canManage && boq.status === "DRAFT" && (
+                    <div className="pt-2 border-t border-slate-100">
+                      {addBoqId === boq.id ? (
+                        <div className="grid sm:grid-cols-7 gap-2 items-center">
+                          <Input placeholder="Code" value={addItemCode} onChange={(e) => setAddItemCode(e.target.value)} />
+                          <Input className="sm:col-span-2" placeholder="Description" value={addItemDesc} onChange={(e) => setAddItemDesc(e.target.value)} />
+                          <Input type="number" placeholder="Qty" value={addItemQty} onChange={(e) => setAddItemQty(e.target.value)} />
+                          <Select value={addItemUom} onChange={(e) => setAddItemUom(e.target.value)}>
+                            {uomsQuery.data?.map((u) => <option key={u.code} value={u.code}>{u.code}</option>)}
+                          </Select>
+                          <Input type="number" placeholder="Rate" value={addItemRate} onChange={(e) => setAddItemRate(e.target.value)} />
+                          <div className="flex gap-1">
+                            <Button size="sm" onClick={() => addItemMutation.mutate(boq.id)} loading={addItemMutation.isPending}>Add</Button>
+                            <Button size="sm" variant="ghost" onClick={() => setAddBoqId(null)}>Cancel</Button>
+                          </div>
+                        </div>
+                      ) : (
+                        <Button size="sm" variant="outline" onClick={() => setAddBoqId(boq.id)}>
+                          + Add Line Item to Draft BOQ
+                        </Button>
+                      )}
+                    </div>
+                  )}
                 </Card>
               ))
             )}
@@ -211,6 +292,43 @@ export default function BoqsPage() {
             </Card>
           )}
         </div>
+
+        {(ledgerQuery.data?.length ?? 0) > 0 && (
+          <Card className="p-6 space-y-3">
+            <h2 className="font-display text-lg font-bold text-[#172033]">7-State Project Quantity Ledger</h2>
+            <p className="text-xs text-[#64748B]">Tracks Estimated vs Approved vs Ordered vs Delivered vs Consumed vs Wasted vs Remaining quantities per BOQ line.</p>
+            <div className="overflow-x-auto">
+              <table className="w-full text-xs text-left">
+                <thead className="border-b border-slate-200 text-[#64748B]">
+                  <tr>
+                    <th className="py-2 pr-3">Item</th>
+                    <th className="py-2 pr-3">UOM</th>
+                    <th className="py-2 pr-3">Estimated</th>
+                    <th className="py-2 pr-3">Approved</th>
+                    <th className="py-2 pr-3">Ordered</th>
+                    <th className="py-2 pr-3">Delivered</th>
+                    <th className="py-2 pr-3">Wasted Allow.</th>
+                    <th className="py-2">Remaining</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {ledgerQuery.data?.map((row) => (
+                    <tr key={row.boqItemId} className="border-b border-slate-100">
+                      <td className="py-2 pr-3 font-medium text-[#172033]">{row.itemCode} — {row.description}</td>
+                      <td className="py-2 pr-3">{row.uomCode}</td>
+                      <td className="py-2 pr-3">{row.estimatedQty}</td>
+                      <td className="py-2 pr-3">{row.approvedQty}</td>
+                      <td className="py-2 pr-3">{row.orderedQty}</td>
+                      <td className="py-2 pr-3">{row.deliveredQty}</td>
+                      <td className="py-2 pr-3">{row.wastedQty}</td>
+                      <td className="py-2 font-semibold text-[#172033]">{row.remainingQty}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </Card>
+        )}
       </div>
     </EnterpriseShell>
   );

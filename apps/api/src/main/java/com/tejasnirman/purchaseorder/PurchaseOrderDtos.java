@@ -68,6 +68,22 @@ public final class PurchaseOrderDtos {
             List<ApprovalStepView> steps
     ) {}
 
+    public record ApprovalWorkflowView(
+            UUID id,
+            String name,
+            BigDecimal minAmount,
+            BigDecimal maxAmount,
+            String requiredPermission,
+            boolean active
+    ) {}
+
+    public record CreateApprovalWorkflowRequest(
+            @NotBlank @Size(min = 2, max = 120) String name,
+            @NotNull @DecimalMin("0.00") BigDecimal minAmount,
+            @DecimalMin("0.01") BigDecimal maxAmount,
+            @NotBlank @Size(max = 80) String requiredPermission
+    ) {}
+
     public record PurchaseOrderView(
             UUID id,
             UUID organizationId,

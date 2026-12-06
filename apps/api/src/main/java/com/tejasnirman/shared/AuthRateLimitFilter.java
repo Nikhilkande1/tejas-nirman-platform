@@ -88,7 +88,8 @@ public class AuthRateLimitFilter extends OncePerRequestFilter {
     private boolean isPublicIntakeEndpoint(String path) {
         return path.equals("/api/v1/public/enquiries")
                 || path.equals("/api/v1/marketplace/loan-enquiries")
-                || (path.startsWith("/api/v1/marketplace/properties/") && path.endsWith("/enquiries"));
+                || (path.startsWith("/api/v1/marketplace/properties/") && path.endsWith("/enquiries"))
+                || (path.startsWith("/api/v1/services/") && path.endsWith("/enquiries"));
     }
 
     private String extractClientIp(HttpServletRequest request) {

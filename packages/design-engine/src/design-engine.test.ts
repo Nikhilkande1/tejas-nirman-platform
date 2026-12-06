@@ -5,6 +5,7 @@ import {
   convertFromMm,
   convertLength,
   convertToMm,
+  createConfiguredDesignModel,
   createHistory,
   createStarterDesignModel,
   cumToCft,
@@ -21,6 +22,21 @@ import {
 describe("@tejas-nirman/design-engine parametric core", () => {
   it("validates starter model with zero errors", () => {
     const model = createStarterDesignModel("design-1", "Hyderabad Villa");
+    expect(validateDesignModel(model)).toEqual([]);
+  });
+
+  it("builds multi-floor configured wizard model with solar array and validates zero errors", () => {
+    const model = createConfiguredDesignModel("design-cfg", "Kokapet Duplex", {
+      plotWidthMm: 12192,
+      plotDepthMm: 18288,
+      homeStyle: "modern-contemporary",
+      floorCount: 3,
+      roomFocus: "4BHK",
+      exteriorFinish: "Warm Ivory Limestone",
+      landscapePkg: "Solar Pergola + Courtyard Lawn"
+    });
+    expect(model.floors.length).toBe(3);
+    expect(model.components.some((c) => c.componentType === "SOLAR_PANEL")).toBe(true);
     expect(validateDesignModel(model)).toEqual([]);
   });
 

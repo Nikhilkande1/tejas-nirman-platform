@@ -17,7 +17,8 @@ export default function RfqsAndComparePage() {
 
   const [boqId, setBoqId] = useState("");
   const [title, setTitle] = useState("");
-  const [supplierId, setSupplierId] = useState("");
+  const [selectedSupplierIds, setSelectedSupplierIds] = useState<string[]>([]);
+  const [selectedItemIds, setSelectedItemIds] = useState<string[]>([]);
   const [compareRfqId, setCompareRfqId] = useState<string | null>(null);
   const [msg, setMsg] = useState<string | null>(null);
   const [err, setErr] = useState<string | null>(null);
@@ -43,16 +44,30 @@ export default function RfqsAndComparePage() {
   });
 
   useEffect(() => {
+    const q = new URLSearchParams(window.location.search).get("material");
+    if (q) setTitle((prev) => prev || `${q} RFQ Tender`);
+  }, []);
+
+  useEffect(() => {
     if (boqsQuery.data?.[0] && !boqId) setBoqId(boqsQuery.data[0].id);
-    if (approvedSuppliersQuery.data?.[0] && !supplierId) setSupplierId(approvedSuppliersQuery.data[0].id);
-  }, [boqsQuery.data, approvedSuppliersQuery.data, boqId, supplierId]);
+    if (approvedSuppliersQuery.data?.[0] && selectedSupplierIds.length === 0) {
+      setSelectedSupplierIds([approvedSuppliersQuery.data[0].id]);
+    }
+  }, [boqsQuery.data, approvedSuppliersQuery.data, boqId, selectedSupplierIds.length]);
 
   const selectedBoq = boqsQuery.data?.find((b) => b.id === boqId);
+  const allBoqItems = selectedBoq?.sections.flatMap((s) => s.items) ?? [];
+
+  useEffect(() => {
+    if (selectedBoq) {
+      setSelectedItemIds(selectedBoq.sections.flatMap((s) => s.items.map((i) => i.id)));
+    }
+  }, [boqId, selectedBoq]);
 
   const createRfqMutation = useMutation({
     mutationFn: async () => {
       if (!selectedBoq) throw new Error("Select a BOQ first");
-      const itemIds = selectedBoq.sections.flatMap((s) => s.items.map((i) => i.id));
+      const itemIds = selectedItemIds.length > 0 ? selectedItemIds : allBoqItems.map((i) => i.id);
       const deadline = new Date(Date.now() + 7 * 86400_000).toISOString();
       return (await apiRequest<RfqView>(`/orgs/${orgId}/rfqs`, {
         method: "POST",
@@ -62,13 +77,13 @@ export default function RfqsAndComparePage() {
           title,
           submissionDeadline: deadline,
           boqItemIds: itemIds,
-          supplierProfileIds: [supplierId]
+          supplierProfileIds: selectedSupplierIds
         })
       })).data;
     },
     onSuccess: async (created) => {
       setErr(null);
-      setMsg(`RFQ ${created.rfqNumber} issued to approved supplier.`);
+      setMsg(`RFQ ${created.rfqNumber} issued to ${created.invitations.length} approved supplier(s).`);
       setTitle("");
       await queryClient.invalidateQueries({ queryKey: ["org", orgId, "rfqs"] });
     },
@@ -126,7 +141,9 @@ export default function RfqsAndComparePage() {
 
             {compareRfqId && (
               <Card tone="sky" className="p-6 space-y-3">
-                <h2 className="font-display text-lg font-bold text-[#172033]">Quote Comparison Matrix (Ranked by Landed Cost)</h2>
+                <h2 className="font-display text-lg font-bold text-[#172033]">
+                  Quote Comparison Matrix (Weighted Score: Landed Cost, Stock & Delivery SLA)
+                </h2>
                 {compareQuery.isLoading ? (
                   <Skeleton className="h-24 w-full" />
                 ) : (compareQuery.data?.length ?? 0) === 0 ? (
@@ -135,13 +152,21 @@ export default function RfqsAndComparePage() {
                   compareQuery.data?.map((q, idx) => (
                     <div key={q.id} className="rounded-xl bg-white p-4 flex flex-wrap items-center justify-between gap-3">
                       <div>
-                        <div className="flex items-center gap-2">
+                        <div className="flex flex-wrap items-center gap-2">
                           <Badge tone={idx === 0 ? "sage" : "neutral"}>Rank #{idx + 1}</Badge>
                           <span className="font-semibold text-[#172033]">{q.supplierLegalName}</span>
                           <span className="text-xs text-[#64748B]">({q.quoteNumber})</span>
+                          {q.recommendationTag && (
+                            <Badge tone={q.recommendationTag.includes("BALANCED") ? "sage" : "sky"}>
+                              {q.recommendationTag.replaceAll("_", " ")}
+                            </Badge>
+                          )}
                         </div>
                         <p className="text-xs text-[#64748B] mt-1">
                           Total: <strong>INR {q.totalAmount}</strong> (Subtotal {q.subtotalAmount} + Tax {q.taxAmount} + Shipping {q.shippingAmount}) • Lead time: {q.leadTimeDays} days
+                          {typeof q.weightedScore === "number" && ` • Weighted Score: ${q.weightedScore}/100`}
+                          {typeof q.fulfilmentScore === "number" && ` • Reliability: ${q.fulfilmentScore}%`}
+                          {typeof q.availableStockQty === "number" && ` • Stock: ${q.availableStockQty}`}
                         </p>
                       </div>
                       {canManage && q.status === "SUBMITTED" && (
@@ -171,21 +196,53 @@ export default function RfqsAndComparePage() {
                 <Label>RFQ Title</Label>
                 <Input placeholder="Cement & Steel Tender Batch 1" value={title} onChange={(e) => setTitle(e.target.value)} />
               </div>
+              {allBoqItems.length > 0 && (
+                <div>
+                  <Label>Select BOQ Line Items ({selectedItemIds.length}/{allBoqItems.length})</Label>
+                  <div className="max-h-36 overflow-y-auto space-y-1 rounded-xl border border-slate-200 bg-white/80 p-2 text-xs">
+                    {allBoqItems.map((it) => (
+                      <label key={it.id} className="flex items-center gap-2 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          checked={selectedItemIds.includes(it.id)}
+                          onChange={() =>
+                            setSelectedItemIds((prev) =>
+                              prev.includes(it.id) ? prev.filter((id) => id !== it.id) : [...prev, it.id]
+                            )
+                          }
+                        />
+                        <span>{it.itemCode}: {it.description} ({it.estimatedQty} {it.uomCode})</span>
+                      </label>
+                    ))}
+                  </div>
+                </div>
+              )}
               <div>
-                <Label>Invite Approved Supplier</Label>
-                <Select value={supplierId} onChange={(e) => setSupplierId(e.target.value)}>
+                <Label>Invite Approved Suppliers ({selectedSupplierIds.length} selected)</Label>
+                <div className="max-h-36 overflow-y-auto space-y-1 rounded-xl border border-slate-200 bg-white/80 p-2 text-xs">
                   {approvedSuppliersQuery.data?.map((s) => (
-                    <option key={s.id} value={s.id}>{s.legalName} ({s.primaryCityName})</option>
+                    <label key={s.id} className="flex items-center gap-2 cursor-pointer">
+                      <input
+                        type="checkbox"
+                        checked={selectedSupplierIds.includes(s.id)}
+                        onChange={() =>
+                          setSelectedSupplierIds((prev) =>
+                            prev.includes(s.id) ? prev.filter((id) => id !== s.id) : [...prev, s.id]
+                          )
+                        }
+                      />
+                      <span>{s.legalName} ({s.primaryCityName})</span>
+                    </label>
                   ))}
-                </Select>
+                </div>
               </div>
               <Button
                 className="w-full"
-                disabled={!boqId || !supplierId || !title}
+                disabled={!boqId || selectedSupplierIds.length === 0 || !title}
                 onClick={() => createRfqMutation.mutate()}
                 loading={createRfqMutation.isPending}
               >
-                Issue RFQ & Invite Supplier
+                Issue RFQ & Invite Selected Suppliers
               </Button>
             </Card>
           )}

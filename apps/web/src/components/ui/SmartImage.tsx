@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 
 interface SmartImageProps {
   src: string;
@@ -23,6 +23,21 @@ export function SmartImage({
 }: SmartImageProps) {
   const [currentSrc, setCurrentSrc] = useState(src || FALLBACK_SRC);
   const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef<HTMLImageElement | null>(null);
+
+  useEffect(() => {
+    const next = src || FALLBACK_SRC;
+    setCurrentSrc(next);
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [src]);
+
+  useEffect(() => {
+    if (imgRef.current?.complete && imgRef.current.naturalWidth > 0) {
+      setLoaded(true);
+    }
+  }, [currentSrc]);
 
   return (
     <div
@@ -36,6 +51,7 @@ export function SmartImage({
       )}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
+        ref={imgRef}
         src={currentSrc}
         alt={alt}
         loading={priority ? "eager" : "lazy"}

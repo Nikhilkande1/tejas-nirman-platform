@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useState } from "react";
+import Link from "next/link";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import type { CitySummary, ProjectView } from "@tejas-nirman/contracts";
 import { Alert, Badge, Button, Card, EmptyState, Input, Label, Select, Skeleton } from "@tejas-nirman/ui";
@@ -83,9 +84,14 @@ export default function ProjectsPage() {
                     <Badge tone="sage">{p.status}</Badge>
                   </div>
                   <p className="text-xs text-[#64748B]">{p.siteAddress} • {p.cityName}</p>
-                  <div className="flex gap-6 pt-2 border-t border-slate-100 text-xs">
-                    <span>Budget: <strong>INR {p.totalBudget.toLocaleString()}</strong></span>
-                    <span>Actual Spend: <strong>INR {p.actualSpend.toLocaleString()}</strong></span>
+                  <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-slate-100 text-xs">
+                    <div className="flex gap-6">
+                      <span>Budget: <strong>INR {p.totalBudget.toLocaleString()}</strong></span>
+                      <span>Actual Spend: <strong>INR {p.actualSpend.toLocaleString()}</strong></span>
+                    </div>
+                    <Link href={`/app/construction?projectId=${p.id}`} className="font-semibold text-[#5D7CE6] hover:underline">
+                      Open Execution &amp; Billing →
+                    </Link>
                   </div>
                 </Card>
               ))

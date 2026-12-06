@@ -10,6 +10,10 @@ import com.tejasnirman.construction.ProjectRepository;
 import com.tejasnirman.notification.NotificationService;
 import com.tejasnirman.organization.OrganizationMembershipEntity;
 import com.tejasnirman.organization.OrganizationMembershipRepository;
+import com.tejasnirman.purchaseorder.PurchaseOrderEntity;
+import com.tejasnirman.purchaseorder.PurchaseOrderItemEntity;
+import com.tejasnirman.purchaseorder.PurchaseOrderItemRepository;
+import com.tejasnirman.purchaseorder.PurchaseOrderRepository;
 import com.tejasnirman.shared.DomainException;
 import com.tejasnirman.shared.ErrorCode;
 import com.tejasnirman.supplier.SupplierProfileEntity;
@@ -18,6 +22,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.OffsetDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
@@ -31,6 +36,8 @@ public class ProcurementService {
     private final RfqItemRepository rfqItemRepository;
     private final RfqInvitationRepository rfqInvitationRepository;
     private final ProjectRepository projectRepository;
+    private final PurchaseOrderRepository purchaseOrderRepository;
+    private final PurchaseOrderItemRepository purchaseOrderItemRepository;
     private final CategoryRepository categoryRepository;
     private final UnitOfMeasureRepository uomRepository;
     private final SupplierProfileRepository supplierProfileRepository;
@@ -47,6 +54,8 @@ public class ProcurementService {
             RfqItemRepository rfqItemRepository,
             RfqInvitationRepository rfqInvitationRepository,
             ProjectRepository projectRepository,
+            PurchaseOrderRepository purchaseOrderRepository,
+            PurchaseOrderItemRepository purchaseOrderItemRepository,
             CategoryRepository categoryRepository,
             UnitOfMeasureRepository uomRepository,
             SupplierProfileRepository supplierProfileRepository,
@@ -62,6 +71,8 @@ public class ProcurementService {
         this.rfqItemRepository = rfqItemRepository;
         this.rfqInvitationRepository = rfqInvitationRepository;
         this.projectRepository = projectRepository;
+        this.purchaseOrderRepository = purchaseOrderRepository;
+        this.purchaseOrderItemRepository = purchaseOrderItemRepository;
         this.categoryRepository = categoryRepository;
         this.uomRepository = uomRepository;
         this.supplierProfileRepository = supplierProfileRepository;
@@ -173,6 +184,11 @@ public class ProcurementService {
         }
         BoqItemEntity item = boqItemRepository.findByIdAndOrganizationId(itemId, orgId)
                 .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "BOQ item not found"));
+        BoqSectionEntity section = sectionRepository.findById(item.getBoqSectionId())
+                .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "BOQ section not found"));
+        if (!section.getBoqId().equals(boq.getId())) {
+            throw new DomainException(ErrorCode.INVALID_WORKFLOW_STATE, "BOQ item does not belong to the specified draft BOQ");
+        }
 
         BigDecimal previousQty = item.getEstimatedQty();
         BigDecimal previousRate = item.getTargetUnitRate();
@@ -197,6 +213,148 @@ public class ProcurementService {
                 item.getUomCode(), item.getEstimatedQty(), item.getWastagePercent(), item.getTargetUnitRate(),
                 item.isEstimate(), item.getSourceComponentKey(), item.getMappedProductId()
         );
+    }
+
+    @Transactional
+    public ProcurementDtos.BoqView addBoqItem(
+            UUID actorUserId,
+            String actorEmail,
+            UUID orgId,
+            UUID boqId,
+            ProcurementDtos.AddBoqItemRequest req,
+            String ipAddress
+    ) {
+        tenantAuth.requirePermission(actorUserId, orgId, "procurement:manage");
+        BoqEntity boq = boqRepository.findByIdAndOrganizationId(boqId, orgId)
+                .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "BOQ not found"));
+        if (!"DRAFT".equals(boq.getStatus())) {
+            throw new DomainException(ErrorCode.INVALID_WORKFLOW_STATE, "Locked BOQ cannot receive new lines; create a new BOQ version");
+        }
+        if (!categoryRepository.existsById(req.categoryId())) {
+            throw new DomainException(ErrorCode.VALIDATION_FAILED, "Invalid BOQ item category");
+        }
+        String uomCode = req.uomCode().trim().toUpperCase();
+        if (!uomRepository.existsById(uomCode)) {
+            throw new DomainException(ErrorCode.VALIDATION_FAILED, "Invalid unit of measure: " + uomCode);
+        }
+
+        String secCode = req.sectionCode().trim().toUpperCase();
+        BoqSectionEntity section = sectionRepository.findByBoqIdAndCodeIgnoreCase(boq.getId(), secCode)
+                .orElseGet(() -> {
+                    int nextOrder = sectionRepository.findByBoqIdOrderBySortOrderAsc(boq.getId()).size() + 1;
+                    BoqSectionEntity createdSec = new BoqSectionEntity();
+                    createdSec.setId(UUID.randomUUID());
+                    createdSec.setBoqId(boq.getId());
+                    createdSec.setOrganizationId(orgId);
+                    createdSec.setCode(secCode);
+                    createdSec.setTitle(req.sectionTitle().trim());
+                    createdSec.setSortOrder(nextOrder);
+                    return sectionRepository.save(createdSec);
+                });
+
+        BoqItemEntity item = new BoqItemEntity();
+        item.setId(UUID.randomUUID());
+        item.setBoqSectionId(section.getId());
+        item.setOrganizationId(orgId);
+        item.setItemCode(req.itemCode().trim().toUpperCase());
+        item.setDescription(req.description().trim());
+        item.setCategoryId(req.categoryId());
+        item.setUomCode(uomCode);
+        item.setEstimatedQty(req.estimatedQty());
+        item.setWastagePercent(req.wastagePercent());
+        item.setTargetUnitRate(req.targetUnitRate());
+        item.setEstimate(true);
+        boqItemRepository.save(item);
+
+        boq.setUpdatedAt(OffsetDateTime.now());
+        boqRepository.save(boq);
+
+        auditService.record(
+                orgId, actorUserId, actorEmail, "BOQ_ITEM_ADDED", "BOQ_ITEM", item.getId().toString(),
+                ipAddress, Map.of("boqId", boqId.toString(), "itemCode", item.getItemCode(), "qty", req.estimatedQty())
+        );
+        return toBoqView(boq);
+    }
+
+    @Transactional
+    public void deleteBoqItem(
+            UUID actorUserId,
+            String actorEmail,
+            UUID orgId,
+            UUID boqId,
+            UUID itemId,
+            String ipAddress
+    ) {
+        tenantAuth.requirePermission(actorUserId, orgId, "procurement:manage");
+        BoqEntity boq = boqRepository.findByIdAndOrganizationId(boqId, orgId)
+                .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "BOQ not found"));
+        if (!"DRAFT".equals(boq.getStatus())) {
+            throw new DomainException(ErrorCode.INVALID_WORKFLOW_STATE, "Locked BOQ items cannot be deleted; create a new BOQ version");
+        }
+        BoqItemEntity item = boqItemRepository.findByIdAndOrganizationId(itemId, orgId)
+                .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "BOQ item not found"));
+        BoqSectionEntity section = sectionRepository.findById(item.getBoqSectionId())
+                .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "BOQ section not found"));
+        if (!section.getBoqId().equals(boq.getId())) {
+            throw new DomainException(ErrorCode.INVALID_WORKFLOW_STATE, "BOQ item does not belong to the specified draft BOQ");
+        }
+        boqItemRepository.delete(item);
+        auditService.record(
+                orgId, actorUserId, actorEmail, "BOQ_ITEM_DELETED", "BOQ_ITEM", item.getId().toString(),
+                ipAddress, Map.of("boqId", boqId.toString(), "itemCode", item.getItemCode())
+        );
+    }
+
+    @Transactional(readOnly = true)
+    public List<ProcurementDtos.QuantityLedgerRow> getProjectQuantityLedger(UUID actorUserId, UUID orgId, UUID projectId) {
+        tenantAuth.requirePermission(actorUserId, orgId, "procurement:read");
+        projectRepository.findByIdAndOrganizationId(projectId, orgId)
+                .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "Project not found"));
+
+        List<BoqEntity> boqs = boqRepository.findByOrganizationIdAndProjectIdOrderByVersionNumberDesc(orgId, projectId);
+        if (boqs.isEmpty()) return List.of();
+
+        List<PurchaseOrderEntity> pos = purchaseOrderRepository.findByOrganizationIdAndProjectIdOrderByCreatedAtDesc(orgId, projectId);
+        List<PurchaseOrderItemEntity> poItems = pos.isEmpty()
+                ? List.of()
+                : purchaseOrderItemRepository.findByPurchaseOrderIdIn(pos.stream().map(PurchaseOrderEntity::getId).toList());
+
+        Map<UUID, BigDecimal> orderedByBoqItem = new HashMap<>();
+        Map<UUID, BigDecimal> deliveredByBoqItem = new HashMap<>();
+        Map<UUID, BigDecimal> rejectedByBoqItem = new HashMap<>();
+        for (PurchaseOrderItemEntity poi : poItems) {
+            if (poi.getBoqItemId() != null) {
+                orderedByBoqItem.merge(poi.getBoqItemId(), poi.getOrderedQty(), BigDecimal::add);
+                deliveredByBoqItem.merge(poi.getBoqItemId(), poi.getReceivedQty(), BigDecimal::add);
+                rejectedByBoqItem.merge(poi.getBoqItemId(), poi.getRejectedQty(), BigDecimal::add);
+            }
+        }
+
+        List<ProcurementDtos.QuantityLedgerRow> rows = new ArrayList<>();
+        for (BoqEntity boq : boqs) {
+            List<BoqSectionEntity> sections = sectionRepository.findByBoqIdOrderBySortOrderAsc(boq.getId());
+            if (sections.isEmpty()) continue;
+            List<BoqItemEntity> items = boqItemRepository.findByBoqSectionIdIn(sections.stream().map(BoqSectionEntity::getId).toList());
+            for (BoqItemEntity item : items) {
+                BigDecimal estimated = item.getEstimatedQty();
+                BigDecimal approved = "LOCKED".equals(boq.getStatus()) ? estimated : BigDecimal.ZERO;
+                BigDecimal ordered = orderedByBoqItem.getOrDefault(item.getId(), BigDecimal.ZERO);
+                BigDecimal delivered = deliveredByBoqItem.getOrDefault(item.getId(), BigDecimal.ZERO);
+                BigDecimal wastedAllowance = estimated.multiply(item.getWastagePercent())
+                        .divide(BigDecimal.valueOf(100), 4, RoundingMode.HALF_UP);
+                BigDecimal rejected = rejectedByBoqItem.getOrDefault(item.getId(), BigDecimal.ZERO);
+                BigDecimal wasted = wastedAllowance.add(rejected);
+                BigDecimal consumed = BigDecimal.ZERO; // Populated once site daily consumption log increments are added
+                BigDecimal baseline = approved.compareTo(BigDecimal.ZERO) > 0 ? approved : estimated;
+                BigDecimal remaining = baseline.subtract(ordered).max(BigDecimal.ZERO);
+                rows.add(new ProcurementDtos.QuantityLedgerRow(
+                        boq.getId(), boq.getTitle(), boq.getStatus(),
+                        item.getId(), item.getItemCode(), item.getDescription(), item.getUomCode(),
+                        estimated, approved, ordered, delivered, consumed, wasted, remaining, item.getTargetUnitRate()
+                ));
+            }
+        }
+        return rows;
     }
 
     @Transactional

@@ -1,5 +1,6 @@
 package com.tejasnirman.notification;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.tejasnirman.shared.DomainException;
 import com.tejasnirman.shared.ErrorCode;
 import org.springframework.stereotype.Service;
@@ -7,14 +8,43 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.time.OffsetDateTime;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
 
 @Service
 public class NotificationService {
     private final NotificationRepository notificationRepository;
+    private final OutboxEventRepository outboxEventRepository;
+    private final ObjectMapper objectMapper;
 
-    public NotificationService(NotificationRepository notificationRepository) {
+    public NotificationService(
+            NotificationRepository notificationRepository,
+            OutboxEventRepository outboxEventRepository,
+            ObjectMapper objectMapper
+    ) {
         this.notificationRepository = notificationRepository;
+        this.outboxEventRepository = outboxEventRepository;
+        this.objectMapper = objectMapper;
+    }
+
+    @Transactional
+    public void enqueueOutboxEvent(String aggregateType, UUID aggregateId, String eventType, Map<String, Object> payload) {
+        OffsetDateTime now = OffsetDateTime.now();
+        OutboxEventEntity evt = new OutboxEventEntity();
+        evt.setId(UUID.randomUUID());
+        evt.setAggregateType(aggregateType);
+        evt.setAggregateId(aggregateId);
+        evt.setEventType(eventType);
+        try {
+            evt.setPayloadJson(objectMapper.writeValueAsString(payload != null ? payload : Map.of()));
+        } catch (Exception ignored) {
+            evt.setPayloadJson("{}");
+        }
+        evt.setStatus("PENDING");
+        evt.setRetryCount(0);
+        evt.setNextAttemptAt(now);
+        evt.setCreatedAt(now);
+        outboxEventRepository.save(evt);
     }
 
     @Transactional

@@ -36,6 +36,7 @@ public class PurchaseOrderService {
 
     private final PurchaseOrderRepository poRepository;
     private final PurchaseOrderItemRepository poItemRepository;
+    private final ApprovalWorkflowRepository approvalWorkflowRepository;
     private final ApprovalRequestRepository approvalRequestRepository;
     private final ApprovalStepRepository approvalStepRepository;
     private final QuotationRepository quotationRepository;
@@ -53,6 +54,7 @@ public class PurchaseOrderService {
     public PurchaseOrderService(
             PurchaseOrderRepository poRepository,
             PurchaseOrderItemRepository poItemRepository,
+            ApprovalWorkflowRepository approvalWorkflowRepository,
             ApprovalRequestRepository approvalRequestRepository,
             ApprovalStepRepository approvalStepRepository,
             QuotationRepository quotationRepository,
@@ -69,6 +71,7 @@ public class PurchaseOrderService {
     ) {
         this.poRepository = poRepository;
         this.poItemRepository = poItemRepository;
+        this.approvalWorkflowRepository = approvalWorkflowRepository;
         this.approvalRequestRepository = approvalRequestRepository;
         this.approvalStepRepository = approvalStepRepository;
         this.quotationRepository = quotationRepository;
@@ -185,22 +188,72 @@ public class PurchaseOrderService {
         ar.setCreatedAt(now);
         approvalRequestRepository.save(ar);
 
-        ApprovalStepEntity step = new ApprovalStepEntity();
-        step.setId(UUID.randomUUID());
-        step.setApprovalRequestId(ar.getId());
-        step.setStepOrder(1);
-        step.setDecision("PENDING");
-        approvalStepRepository.save(step);
+        List<ApprovalWorkflowEntity> matchingRules = approvalWorkflowRepository
+                .findByOrganizationIdAndActiveTrueOrderByMinAmountAsc(orgId)
+                .stream()
+                .filter(w -> po.getTotalAmount().compareTo(w.getMinAmount()) >= 0
+                        && (w.getMaxAmount() == null || po.getTotalAmount().compareTo(w.getMaxAmount()) <= 0))
+                .toList();
+
+        int totalSteps = Math.max(1, matchingRules.size());
+        for (int idx = 1; idx <= totalSteps; idx++) {
+            ApprovalStepEntity step = new ApprovalStepEntity();
+            step.setId(UUID.randomUUID());
+            step.setApprovalRequestId(ar.getId());
+            step.setStepOrder(idx);
+            step.setDecision("PENDING");
+            approvalStepRepository.save(step);
+        }
 
         po.setApprovalRequestId(ar.getId());
         po.setStatus("PENDING_APPROVAL");
         poRepository.save(po);
 
+        notificationService.enqueueOutboxEvent("PURCHASE_ORDER", po.getId(), "PO_SUBMITTED_FOR_APPROVAL", Map.of(
+                "organizationId", orgId.toString(),
+                "poNumber", po.getPoNumber(),
+                "totalAmount", po.getTotalAmount().toPlainString(),
+                "stepsCount", totalSteps
+        ));
+
         auditService.record(
                 orgId, actorUserId, actorEmail, "PO_SUBMITTED_FOR_APPROVAL", "PURCHASE_ORDER", po.getId().toString(),
-                ipAddress, Map.of("approvalRequestId", ar.getId().toString(), "amount", po.getTotalAmount())
+                ipAddress, Map.of("approvalRequestId", ar.getId().toString(), "amount", po.getTotalAmount(), "steps", totalSteps)
         );
         return mapPoViews(List.of(po)).get(0);
+    }
+
+    @Transactional(readOnly = true)
+    public List<PurchaseOrderDtos.ApprovalWorkflowView> listApprovalWorkflows(UUID actorUserId, UUID orgId) {
+        tenantAuth.requirePermission(actorUserId, orgId, "procurement:read");
+        return approvalWorkflowRepository.findByOrganizationIdAndActiveTrueOrderByMinAmountAsc(orgId).stream()
+                .map(w -> new PurchaseOrderDtos.ApprovalWorkflowView(
+                        w.getId(), w.getName(), w.getMinAmount(), w.getMaxAmount(), w.getRequiredPermission(), w.isActive()))
+                .toList();
+    }
+
+    @Transactional
+    public PurchaseOrderDtos.ApprovalWorkflowView createApprovalWorkflow(
+            UUID actorUserId,
+            String actorEmail,
+            UUID orgId,
+            PurchaseOrderDtos.CreateApprovalWorkflowRequest req,
+            String ipAddress
+    ) {
+        tenantAuth.requirePermission(actorUserId, orgId, "po:approve");
+        ApprovalWorkflowEntity wf = new ApprovalWorkflowEntity();
+        wf.setId(UUID.randomUUID());
+        wf.setOrganizationId(orgId);
+        wf.setName(req.name().trim());
+        wf.setMinAmount(req.minAmount());
+        wf.setMaxAmount(req.maxAmount());
+        wf.setRequiredPermission(req.requiredPermission().trim());
+        wf.setActive(true);
+        approvalWorkflowRepository.save(wf);
+        auditService.record(orgId, actorUserId, actorEmail, "APPROVAL_WORKFLOW_CREATED", "APPROVAL_WORKFLOW",
+                wf.getId().toString(), ipAddress, Map.of("name", wf.getName(), "minAmount", wf.getMinAmount()));
+        return new PurchaseOrderDtos.ApprovalWorkflowView(
+                wf.getId(), wf.getName(), wf.getMinAmount(), wf.getMaxAmount(), wf.getRequiredPermission(), wf.isActive());
     }
 
     @Transactional(readOnly = true)
@@ -241,26 +294,34 @@ public class PurchaseOrderService {
         }
 
         OffsetDateTime now = OffsetDateTime.now();
-        String newApprovalStatus = "APPROVE".equals(req.decision()) ? "APPROVED" : "REJECTED";
-        ar.setStatus(newApprovalStatus);
-        ar.setDecidedAt(now);
-        approvalRequestRepository.save(ar);
-
+        String decisionStatus = "APPROVE".equals(req.decision()) ? "APPROVED" : "REJECTED";
         List<ApprovalStepEntity> steps = approvalStepRepository.findByApprovalRequestIdOrderByStepOrderAsc(ar.getId());
         for (ApprovalStepEntity s : steps) {
             if ("PENDING".equals(s.getDecision())) {
                 s.setApproverUserId(actorUserId);
                 s.setDelegatedFromUserId(req.delegatedFromUserId());
-                s.setDecision(newApprovalStatus);
+                s.setDecision(decisionStatus);
                 s.setComments(req.comments() != null ? req.comments().trim() : null);
                 s.setDecidedAt(now);
                 approvalStepRepository.save(s);
+                break;
             }
         }
 
+        boolean anyPending = steps.stream().anyMatch(s -> "PENDING".equals(s.getDecision()));
         PurchaseOrderEntity po = poRepository.findByIdAndOrganizationId(ar.getResourceId(), orgId)
                 .orElseThrow(() -> new DomainException(ErrorCode.RESOURCE_NOT_FOUND, "Linked purchase order not found"));
-        po.setStatus("APPROVE".equals(req.decision()) ? "APPROVED" : "DRAFT");
+
+        if ("REJECT".equals(req.decision())) {
+            ar.setStatus("REJECTED");
+            ar.setDecidedAt(now);
+            po.setStatus("DRAFT");
+        } else if (!anyPending) {
+            ar.setStatus("APPROVED");
+            ar.setDecidedAt(now);
+            po.setStatus("APPROVED");
+        }
+        approvalRequestRepository.save(ar);
         poRepository.save(po);
 
         auditService.record(
@@ -338,6 +399,13 @@ public class PurchaseOrderService {
                 );
             }
         });
+
+        notificationService.enqueueOutboxEvent("PURCHASE_ORDER", po.getId(), "PO_ISSUED", Map.of(
+                "organizationId", orgId.toString(),
+                "poNumber", po.getPoNumber(),
+                "supplierProfileId", po.getSupplierProfileId().toString(),
+                "totalAmount", po.getTotalAmount().toPlainString()
+        ));
 
         auditService.record(
                 orgId, actorUserId, actorEmail, "PO_ISSUED", "PURCHASE_ORDER", po.getId().toString(),

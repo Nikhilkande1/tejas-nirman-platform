@@ -38,6 +38,17 @@ public class CatalogController {
         return ApiResponse.ok(catalogService.listPublishedCatalogProducts());
     }
 
+    @GetMapping("/catalog/regional-pricing")
+    public ApiResponse<List<CatalogDtos.RegionalPricingOfferView>> listRegionalPricing(
+            @RequestParam(required = false) UUID categoryId,
+            @RequestParam(required = false) UUID cityId,
+            @RequestParam(required = false) String stateCode,
+            @RequestParam(required = false) String locality,
+            @RequestParam(required = false) String q
+    ) {
+        return ApiResponse.ok(catalogService.findRegionalPricing(categoryId, cityId, stateCode, locality, q));
+    }
+
     @GetMapping("/supplier/catalog/products")
     public ApiResponse<List<CatalogDtos.ProductView>> listMyProducts(
             @AuthenticationPrincipal AuthenticatedUser user,

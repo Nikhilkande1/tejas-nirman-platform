@@ -115,8 +115,16 @@ export default function OrganizationOnboardingPage() {
                     <option value="BUILDER_DEVELOPER">Builder / Developer</option>
                     <option value="CONTRACTOR">General Contractor</option>
                     <option value="ARCHITECT_FIRM">Architecture & Design Firm</option>
+                    <option value="STRUCTURAL_ENGINEER">Structural Engineering Practice</option>
+                    <option value="INTERIOR_DESIGNER">Interior Design Studio</option>
+                    <option value="CONSTRUCTION_SERVICE">Construction & Maintenance Service Provider</option>
+                    <option value="PROPERTY_DEVELOPER">Property Developer & Leasing Operator</option>
                     <option value="ENTERPRISE_BUYER">Enterprise Buyer</option>
                     <option value="SUPPLIER">Material Supplier</option>
+                    <option value="MANUFACTURER">Building Material Manufacturer</option>
+                    <option value="MATERIAL_DEALER">Authorized Material Dealer</option>
+                    <option value="DISTRIBUTOR">Regional Distributor</option>
+                    <option value="FINANCE_PARTNER">Banking & Finance Partner</option>
                   </Select>
                 </div>
 

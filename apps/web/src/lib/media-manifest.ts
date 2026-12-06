@@ -151,6 +151,38 @@ export const MEDIA_MANIFEST = {
     category: "HERO",
     aspectRatio: "16:9",
     attribution: "Tejas Nirman Finance Showcase Archive (Local Asset)"
+  },
+  privateHomeSpaStudio: {
+    id: "private-home-spa-studio",
+    src: "/images/services/private-home-spa-studio.jpg",
+    alt: "Serene luxury home spa and wellness studio featuring cedarwood sauna, cold plunge deck, and sunlit yoga sanctuary",
+    category: "INTERIOR",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Luxury Wellness Archive (Local Asset)"
+  },
+  vastuMasterBedroom: {
+    id: "vastu-master-bedroom",
+    src: "/images/services/vastu-master-bedroom.jpg",
+    alt: "Vastu South-West master bedroom interior with teakwood headboard, lime-plaster walls, and fluted-oak walk-in wardrobe",
+    category: "INTERIOR",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Vastu Interior Archive (Local Asset)"
+  },
+  luxuryTravertineBathroom: {
+    id: "luxury-travertine-bathroom",
+    src: "/images/services/luxury-travertine-bathroom.jpg",
+    alt: "Honed travertine residential bathroom featuring freestanding stone bathtub, rain shower enclosure, and backlit mirror",
+    category: "INTERIOR",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Sanitary Studio Archive (Local Asset)"
+  },
+  vedicVastuCourtyardHome: {
+    id: "vedic-vastu-courtyard-home",
+    src: "/images/services/vedic-vastu-courtyard-home.jpg",
+    alt: "Heritage Vedic Vastu-Shastra Manduva courtyard home with sculpted stone pillars and open-to-sky sunlit Brahmasthan",
+    category: "EXTERIOR",
+    aspectRatio: "16:9",
+    attribution: "Tejas Nirman Vedic Architecture Archive (Local Asset)"
   }
 } as const satisfies Record<string, MediaAsset>;
 

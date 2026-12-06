@@ -2,7 +2,15 @@ package com.tejasnirman.quotation;
 
 import com.tejasnirman.audit.AuditService;
 import com.tejasnirman.authorization.TenantAuthorizationService;
+import com.tejasnirman.inventory.InventoryBalanceEntity;
+import com.tejasnirman.inventory.InventoryBalanceRepository;
+import com.tejasnirman.inventory.WarehouseEntity;
+import com.tejasnirman.inventory.WarehouseRepository;
 import com.tejasnirman.procurement.*;
+import com.tejasnirman.purchaseorder.PurchaseOrderEntity;
+import com.tejasnirman.purchaseorder.PurchaseOrderItemEntity;
+import com.tejasnirman.purchaseorder.PurchaseOrderItemRepository;
+import com.tejasnirman.purchaseorder.PurchaseOrderRepository;
 import com.tejasnirman.shared.DomainException;
 import com.tejasnirman.shared.ErrorCode;
 import com.tejasnirman.supplier.SupplierProfileEntity;
@@ -26,6 +34,10 @@ public class QuotationService {
     private final RfqItemRepository rfqItemRepository;
     private final RfqInvitationRepository invitationRepository;
     private final SupplierProfileRepository supplierProfileRepository;
+    private final WarehouseRepository warehouseRepository;
+    private final InventoryBalanceRepository inventoryBalanceRepository;
+    private final PurchaseOrderRepository purchaseOrderRepository;
+    private final PurchaseOrderItemRepository purchaseOrderItemRepository;
     private final SupplierService supplierService;
     private final ProcurementService procurementService;
     private final TenantAuthorizationService tenantAuth;
@@ -38,6 +50,10 @@ public class QuotationService {
             RfqItemRepository rfqItemRepository,
             RfqInvitationRepository invitationRepository,
             SupplierProfileRepository supplierProfileRepository,
+            WarehouseRepository warehouseRepository,
+            InventoryBalanceRepository inventoryBalanceRepository,
+            PurchaseOrderRepository purchaseOrderRepository,
+            PurchaseOrderItemRepository purchaseOrderItemRepository,
             SupplierService supplierService,
             ProcurementService procurementService,
             TenantAuthorizationService tenantAuth,
@@ -49,6 +65,10 @@ public class QuotationService {
         this.rfqItemRepository = rfqItemRepository;
         this.invitationRepository = invitationRepository;
         this.supplierProfileRepository = supplierProfileRepository;
+        this.warehouseRepository = warehouseRepository;
+        this.inventoryBalanceRepository = inventoryBalanceRepository;
+        this.purchaseOrderRepository = purchaseOrderRepository;
+        this.purchaseOrderItemRepository = purchaseOrderItemRepository;
         this.supplierService = supplierService;
         this.procurementService = procurementService;
         this.tenantAuth = tenantAuth;
@@ -233,9 +253,63 @@ public class QuotationService {
                     ));
         }
 
-        return quotes.stream().map(q -> {
+        BigDecimal minTotal = quotes.stream().map(QuotationEntity::getTotalAmount).min(Comparator.naturalOrder()).orElse(BigDecimal.ONE);
+        int minLead = quotes.stream().mapToInt(QuotationEntity::getLeadTimeDays).min().orElse(1);
+        Set<UUID> supplierIds = quotes.stream().map(QuotationEntity::getSupplierProfileId).collect(Collectors.toSet());
+
+        Map<UUID, BigDecimal> stockBySupplier = new HashMap<>();
+        Map<UUID, Integer> reliabilityBySupplier = new HashMap<>();
+        for (UUID supId : supplierIds) {
+            List<WarehouseEntity> whs = warehouseRepository.findBySupplierProfileIdOrderByNameAsc(supId);
+            BigDecimal totalAvail = BigDecimal.ZERO;
+            if (!whs.isEmpty()) {
+                for (InventoryBalanceEntity ib : inventoryBalanceRepository.findByWarehouseIdIn(whs.stream().map(WarehouseEntity::getId).toList())) {
+                    totalAvail = totalAvail.add(ib.getAvailableQty());
+                }
+            }
+            stockBySupplier.put(supId, totalAvail);
+
+            List<PurchaseOrderEntity> supPos = purchaseOrderRepository.findBySupplierProfileIdAndStatusInOrderByCreatedAtDesc(
+                    supId, List.of("ISSUED", "PARTIALLY_DELIVERED", "COMPLETED"));
+            if (supPos.isEmpty()) {
+                reliabilityBySupplier.put(supId, 80); // Baseline score for newly onboarded verified suppliers
+            } else {
+                List<PurchaseOrderItemEntity> items = purchaseOrderItemRepository.findByPurchaseOrderIdIn(
+                        supPos.stream().map(PurchaseOrderEntity::getId).toList());
+                BigDecimal rec = items.stream().map(PurchaseOrderItemEntity::getReceivedQty).reduce(BigDecimal.ZERO, BigDecimal::add);
+                BigDecimal rej = items.stream().map(PurchaseOrderItemEntity::getRejectedQty).reduce(BigDecimal.ZERO, BigDecimal::add);
+                BigDecimal denom = rec.add(rej);
+                int score = denom.compareTo(BigDecimal.ZERO) > 0
+                        ? rec.multiply(BigDecimal.valueOf(100)).divide(denom, 0, RoundingMode.HALF_UP).intValue()
+                        : 85;
+                reliabilityBySupplier.put(supId, Math.max(40, Math.min(100, score)));
+            }
+        }
+
+        List<QuotationDtos.QuotationView> scored = new ArrayList<>();
+        for (QuotationEntity q : quotes) {
             RfqEntity rfq = rfqs.get(q.getRfqId());
-            return new QuotationDtos.QuotationView(
+            BigDecimal availStock = stockBySupplier.getOrDefault(q.getSupplierProfileId(), BigDecimal.ZERO);
+            int relScore = reliabilityBySupplier.getOrDefault(q.getSupplierProfileId(), 80);
+            double priceRatio = q.getTotalAmount().compareTo(BigDecimal.ZERO) > 0
+                    ? minTotal.divide(q.getTotalAmount(), 4, RoundingMode.HALF_UP).doubleValue()
+                    : 1.0;
+            double leadRatio = q.getLeadTimeDays() > 0 ? Math.min(1.0, (double) minLead / q.getLeadTimeDays()) : 1.0;
+            double stockRatio = availStock.compareTo(BigDecimal.ZERO) > 0 ? 1.0 : 0.4;
+            int weightedScore = (int) Math.round(priceRatio * 50.0 + leadRatio * 20.0 + (relScore / 100.0) * 20.0 + stockRatio * 10.0);
+
+            String tag;
+            if (weightedScore >= 85 && q.getTotalAmount().compareTo(minTotal) == 0) {
+                tag = "BALANCED_AND_LOWEST";
+            } else if (q.getTotalAmount().compareTo(minTotal) == 0) {
+                tag = "LOWEST_LANDED_COST";
+            } else if (q.getLeadTimeDays() == minLead) {
+                tag = "FASTEST_DELIVERY";
+            } else {
+                tag = weightedScore >= 75 ? "BALANCED_RECOMMENDATION" : "ALTERNATIVE";
+            }
+
+            scored.add(new QuotationDtos.QuotationView(
                     q.getId(),
                     q.getRfqId(),
                     rfq != null ? rfq.getRfqNumber() : "RFQ",
@@ -251,8 +325,15 @@ public class QuotationService {
                     q.getTotalAmount(),
                     q.getStatus(),
                     q.getSubmittedAt(),
-                    itemsByQuote.getOrDefault(q.getId(), List.of())
-            );
-        }).toList();
+                    itemsByQuote.getOrDefault(q.getId(), List.of()),
+                    availStock,
+                    relScore,
+                    weightedScore,
+                    tag
+            ));
+        }
+        scored.sort(Comparator.comparingInt(QuotationDtos.QuotationView::weightedScore).reversed()
+                .thenComparing(QuotationDtos.QuotationView::totalAmount));
+        return scored;
     }
 }

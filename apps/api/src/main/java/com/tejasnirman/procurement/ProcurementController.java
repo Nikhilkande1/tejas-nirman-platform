@@ -44,6 +44,40 @@ public class ProcurementController {
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(created));
     }
 
+    @PostMapping("/boqs/{boqId}/items")
+    public ResponseEntity<ApiResponse<ProcurementDtos.BoqView>> addBoqItem(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @PathVariable UUID orgId,
+            @PathVariable UUID boqId,
+            @Valid @RequestBody ProcurementDtos.AddBoqItemRequest req,
+            HttpServletRequest httpReq
+    ) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(
+                procurementService.addBoqItem(user.userId(), user.email(), orgId, boqId, req, httpReq.getRemoteAddr())
+        ));
+    }
+
+    @DeleteMapping("/boqs/{boqId}/items/{itemId}")
+    public ApiResponse<Void> deleteBoqItem(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @PathVariable UUID orgId,
+            @PathVariable UUID boqId,
+            @PathVariable UUID itemId,
+            HttpServletRequest httpReq
+    ) {
+        procurementService.deleteBoqItem(user.userId(), user.email(), orgId, boqId, itemId, httpReq.getRemoteAddr());
+        return ApiResponse.ok(null);
+    }
+
+    @GetMapping("/projects/{projectId}/quantity-ledger")
+    public ApiResponse<List<ProcurementDtos.QuantityLedgerRow>> getQuantityLedger(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @PathVariable UUID orgId,
+            @PathVariable UUID projectId
+    ) {
+        return ApiResponse.ok(procurementService.getProjectQuantityLedger(user.userId(), orgId, projectId));
+    }
+
     @PatchMapping("/boqs/{boqId}/items/{itemId}")
     public ApiResponse<ProcurementDtos.BoqItemView> updateBoqItem(
             @AuthenticationPrincipal AuthenticatedUser user,

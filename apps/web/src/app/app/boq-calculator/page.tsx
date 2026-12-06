@@ -1,8 +1,10 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import type {
+  BoqView,
+  CategoryView,
   ConcreteMixResult,
   ExcavationResult,
   FinishingResult,
@@ -25,10 +27,23 @@ import {
 import { Calculator, Layers, Ruler } from "lucide-react";
 import { EnterpriseShell } from "@/components/AppShell";
 import { ApiClientError, apiRequest } from "@/lib/api-client";
+import { useAuth } from "@/lib/auth-provider";
+
+interface BbsBarRow {
+  barMark: string;
+  elementName: string;
+  diameterMm: string;
+  cuttingLengthM: string;
+  barCount: string;
+}
 
 export default function BoqCalculatorPage() {
+  const { user } = useAuth();
+  const orgId = user?.activeOrganizationId;
   const [activeTab, setActiveTab] = useState<"masonry" | "concrete" | "steel" | "finishing" | "formulas">("masonry");
   const [err, setErr] = useState<string | null>(null);
+  const [saveMsg, setSaveMsg] = useState<string | null>(null);
+  const [selectedBoqId, setSelectedBoqId] = useState("");
 
   // Masonry inputs
   const [wallLength, setWallLength] = useState("10");
@@ -48,18 +63,75 @@ export default function BoqCalculatorPage() {
   const [concGrade, setConcGrade] = useState("M20");
   const [concResult, setConcResult] = useState<ConcreteMixResult | null>(null);
 
-  // Steel BBS inputs
+  // Steel BBS inputs (multi-row schedule)
   const [bbsDia, setBbsDia] = useState("12");
   const [bbsLenM, setBbsLenM] = useState("10");
   const [bbsCount, setBbsCount] = useState("40");
+  const [bbsRows, setBbsRows] = useState<BbsBarRow[]>([
+    { barMark: "BM-01", elementName: "Primary Slab / Beam Bars", diameterMm: "12", cuttingLengthM: "10", barCount: "40" }
+  ]);
   const [bbsResult, setBbsResult] = useState<SteelBbsResult | null>(null);
 
-  // Finishing + Excavation inputs
+  // Finishing + Editable Excavation inputs
   const [finArea, setFinArea] = useState("1500");
   const [finUnit, setFinUnit] = useState("SQFT");
   const [tileSizeMm, setTileSizeMm] = useState("600");
+  const [excLen, setExcLen] = useState("1.5");
+  const [excWidth, setExcWidth] = useState("1.5");
+  const [excDepth, setExcDepth] = useState("1.8");
+  const [excCount, setExcCount] = useState("12");
+  const [excOccupiedVol, setExcOccupiedVol] = useState("10.5");
+  const [excBulkingPct, setExcBulkingPct] = useState("20");
   const [finResult, setFinResult] = useState<FinishingResult | null>(null);
   const [excResult, setExcResult] = useState<ExcavationResult | null>(null);
+
+  const boqsQuery = useQuery({
+    queryKey: ["org", orgId, "boqs"],
+    enabled: Boolean(orgId),
+    queryFn: async () => (await apiRequest<BoqView[]>(`/orgs/${orgId}/boqs`)).data
+  });
+
+  const categoriesQuery = useQuery({
+    queryKey: ["catalog", "categories"],
+    enabled: Boolean(orgId),
+    queryFn: async () => (await apiRequest<CategoryView[]>("/catalog/categories")).data
+  });
+
+  const draftBoqs = (boqsQuery.data ?? []).filter((b) => b.status === "DRAFT");
+
+  useEffect(() => {
+    if (draftBoqs[0] && !selectedBoqId) {
+      setSelectedBoqId(draftBoqs[0].id);
+    }
+  }, [draftBoqs, selectedBoqId]);
+
+  const saveToBoqMutation = useMutation({
+    mutationFn: async (payload: { itemCode: string; description: string; uomCode: string; qty: number; rate: number; categorySlugHint: string }) => {
+      if (!orgId || !selectedBoqId) throw new Error("Select an active Draft BOQ first");
+      const cats = categoriesQuery.data ?? [];
+      const cat = cats.find((c) => c.slug.includes(payload.categorySlugHint)) ?? cats[0];
+      if (!cat) throw new Error("No catalog categories available");
+      return (await apiRequest<BoqView>(`/orgs/${orgId}/boqs/${selectedBoqId}/items`, {
+        method: "POST",
+        body: JSON.stringify({
+          sectionCode: "CALC-TAKEOFF",
+          sectionTitle: "Calculated Engineering Quantities",
+          itemCode: payload.itemCode,
+          description: payload.description,
+          categoryId: cat.id,
+          uomCode: payload.uomCode,
+          estimatedQty: payload.qty,
+          wastagePercent: 2,
+          targetUnitRate: payload.rate
+        })
+      })).data;
+    },
+    onSuccess: (updated, vars) => {
+      setErr(null);
+      setSaveMsg(`Saved "${vars.description}" (${vars.qty} ${vars.uomCode}) to BOQ "${updated.title}".`);
+    },
+    onError: (e) => setErr(e instanceof ApiClientError ? e.message : (e instanceof Error ? e.message : "Failed to save to BOQ."))
+  });
 
   const formulasQuery = useQuery({
     queryKey: ["boq", "formulas"],
@@ -138,16 +210,14 @@ export default function BoqCalculatorPage() {
           body: JSON.stringify({
             engineerApprovedBbs: false,
             bindingWirePercent: 1.0,
-            bars: [
-              {
-                barMark: "BM-01",
-                elementName: "Primary Slab / Beam Bars",
-                diameterMm: Number(bbsDia),
-                cuttingLengthM: Number(bbsLenM),
-                barCount: Number(bbsCount),
-                wastagePercent: 3.0
-              }
-            ]
+            bars: (bbsRows.length > 0 ? bbsRows : [{ barMark: "BM-01", elementName: "Primary Bars", diameterMm: bbsDia, cuttingLengthM: bbsLenM, barCount: bbsCount }]).map((row) => ({
+              barMark: row.barMark,
+              elementName: row.elementName,
+              diameterMm: Number(row.diameterMm),
+              cuttingLengthM: Number(row.cuttingLengthM),
+              barCount: Number(row.barCount),
+              wastagePercent: 3.0
+            }))
           })
         })
       ).data,
@@ -184,13 +254,13 @@ export default function BoqCalculatorPage() {
         await apiRequest<ExcavationResult>("/calculations/excavation", {
           method: "POST",
           body: JSON.stringify({
-            length: 1.5,
-            width: 1.5,
-            depth: 1.8,
+            length: Number(excLen),
+            width: Number(excWidth),
+            depth: Number(excDepth),
             dimensionUnit: "M",
-            count: 12,
-            permanentOccupiedVolumeCum: 10.5,
-            soilBulkingPercent: 20.0
+            count: Number(excCount),
+            permanentOccupiedVolumeCum: Number(excOccupiedVol),
+            soilBulkingPercent: Number(excBulkingPct)
           })
         })
       ).data;
@@ -244,7 +314,25 @@ export default function BoqCalculatorPage() {
           <strong>indicative calculations only</strong> until verified against engineer-approved structural drawings and vendor technical datasheets.
         </Alert>
 
+        {orgId && draftBoqs.length > 0 && (
+          <Card className="p-4 flex flex-wrap items-center justify-between gap-3 bg-[#F8FAFC]">
+            <div className="text-xs text-[#172033]">
+              <strong>Save Output Directly to Draft Project BOQ:</strong> Select target draft BOQ below to append calculated quantities.
+            </div>
+            <div className="w-full sm:w-80">
+              <Select aria-label="Target Draft BOQ" value={selectedBoqId} onChange={(e) => setSelectedBoqId(e.target.value)}>
+                {draftBoqs.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.projectName} — {b.title} (v{b.versionNumber})
+                  </option>
+                ))}
+              </Select>
+            </div>
+          </Card>
+        )}
+
         {err && <Alert tone="error">{err}</Alert>}
+        {saveMsg && <Alert tone="success">{saveMsg}</Alert>}
 
         {activeTab === "masonry" && (
           <div className="grid gap-6 lg:grid-cols-12">
@@ -321,22 +409,43 @@ export default function BoqCalculatorPage() {
                   Enter wall measurements and click Calculate to compute net masonry volume, exact brick count, wastage purchase quantity, cement bags, and sand CFT.
                 </p>
               ) : (
-                <div className="grid gap-4 sm:grid-cols-3 text-sm">
-                  <div className="rounded-xl bg-[#F5F8FF] p-3.5">
-                    <span className="text-xs text-[#64748B]">Net Wall Area / Volume</span>
-                    <p className="font-bold text-[#172033]">{masonryResult.netWallAreaSqM} m²</p>
-                    <p className="text-xs text-[#64748B]">{masonryResult.netMasonryVolumeCum} m³ (deducted {masonryResult.openingDeductionAreaSqM} m²)</p>
+                <div className="space-y-3">
+                  <div className="grid gap-4 sm:grid-cols-3 text-sm">
+                    <div className="rounded-xl bg-[#F5F8FF] p-3.5">
+                      <span className="text-xs text-[#64748B]">Net Wall Area / Volume</span>
+                      <p className="font-bold text-[#172033]">{masonryResult.netWallAreaSqM} m²</p>
+                      <p className="text-xs text-[#64748B]">{masonryResult.netMasonryVolumeCum} m³ (deducted {masonryResult.openingDeductionAreaSqM} m²)</p>
+                    </div>
+                    <div className="rounded-xl bg-[#EDFDF3] p-3.5">
+                      <span className="text-xs text-[#1D6B42]">Purchase Bricks / Blocks</span>
+                      <p className="font-display text-xl font-bold text-[#172033]">{masonryResult.purchaseBrickCount.toLocaleString()}</p>
+                      <p className="text-xs text-[#64748B]">Net: {masonryResult.exactBrickCount} ({masonryResult.bricksPerCubicMetre}/m³)</p>
+                    </div>
+                    <div className="rounded-xl bg-[#FFF8EB] p-3.5">
+                      <span className="text-xs text-[#9A5B13]">Mortar ({masonryResult.mortarRatio})</span>
+                      <p className="font-bold text-[#172033]">{masonryResult.purchaseCementBags50Kg} Bags Cement</p>
+                      <p className="text-xs text-[#64748B]">Sand: {masonryResult.sandVolumeCft} CFT ({masonryResult.wetMortarVolumeCum} m³ wet)</p>
+                    </div>
                   </div>
-                  <div className="rounded-xl bg-[#EDFDF3] p-3.5">
-                    <span className="text-xs text-[#1D6B42]">Purchase Bricks / Blocks</span>
-                    <p className="font-display text-xl font-bold text-[#172033]">{masonryResult.purchaseBrickCount.toLocaleString()}</p>
-                    <p className="text-xs text-[#64748B]">Net: {masonryResult.exactBrickCount} ({masonryResult.bricksPerCubicMetre}/m³)</p>
-                  </div>
-                  <div className="rounded-xl bg-[#FFF8EB] p-3.5">
-                    <span className="text-xs text-[#9A5B13]">Mortar ({masonryResult.mortarRatio})</span>
-                    <p className="font-bold text-[#172033]">{masonryResult.purchaseCementBags50Kg} Bags Cement</p>
-                    <p className="text-xs text-[#64748B]">Sand: {masonryResult.sandVolumeCft} CFT ({masonryResult.wetMortarVolumeCum} m³ wet)</p>
-                  </div>
+                  {selectedBoqId && (
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      loading={saveToBoqMutation.isPending}
+                      onClick={() =>
+                        saveToBoqMutation.mutate({
+                          itemCode: `MSN-${specCode.slice(0, 6)}`,
+                          description: `Masonry Units (${specCode}) — Net ${masonryResult.netWallAreaSqM} m²`,
+                          uomCode: "UNIT",
+                          qty: masonryResult.purchaseBrickCount,
+                          rate: 12,
+                          categorySlugHint: "masonry"
+                        })
+                      }
+                    >
+                      Save Brick Qty to Selected Draft BOQ
+                    </Button>
+                  )}
                 </div>
               )}
             </Card>
@@ -407,8 +516,16 @@ export default function BoqCalculatorPage() {
             <Card tone="sky" className="lg:col-span-5 p-6 space-y-4">
               <h2 className="font-display text-lg font-bold text-[#172033]">Reinforcement BBS (D² / 162)</h2>
               <div>
-                <Label htmlFor="s-dia" required>Bar Diameter (mm)</Label>
-                <Select id="s-dia" value={bbsDia} onChange={(e) => setBbsDia(e.target.value)}>
+                <Label htmlFor="s-dia" required>Quick Dia (mm)</Label>
+                <Select
+                  id="s-dia"
+                  value={bbsDia}
+                  onChange={(e) => {
+                    const val = e.target.value;
+                    setBbsDia(val);
+                    setBbsRows((rows) => rows.map((row, idx) => (idx === 0 ? { ...row, diameterMm: val } : row)));
+                  }}
+                >
                   {["6", "8", "10", "12", "16", "20", "25"].map((d) => (
                     <option key={d} value={d}>{d} mm TMT Bar</option>
                   ))}
@@ -417,13 +534,61 @@ export default function BoqCalculatorPage() {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <Label htmlFor="s-len" required>Cutting Length (m)</Label>
-                  <Input id="s-len" type="number" step="0.1" value={bbsLenM} onChange={(e) => setBbsLenM(e.target.value)} />
+                  <Input
+                    id="s-len"
+                    type="number"
+                    step="0.1"
+                    value={bbsLenM}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setBbsLenM(val);
+                      setBbsRows((rows) => rows.map((row, idx) => (idx === 0 ? { ...row, cuttingLengthM: val } : row)));
+                    }}
+                  />
                 </div>
                 <div>
                   <Label htmlFor="s-cnt" required>Bar Count</Label>
-                  <Input id="s-cnt" type="number" min="1" value={bbsCount} onChange={(e) => setBbsCount(e.target.value)} />
+                  <Input
+                    id="s-cnt"
+                    type="number"
+                    min="1"
+                    value={bbsCount}
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      setBbsCount(val);
+                      setBbsRows((rows) => rows.map((row, idx) => (idx === 0 ? { ...row, barCount: val } : row)));
+                    }}
+                  />
                 </div>
               </div>
+              {bbsRows.length > 1 && (
+                <div className="space-y-1.5 border-t border-slate-100 pt-2">
+                  {bbsRows.slice(1).map((row, idx) => (
+                    <div key={row.barMark} className="grid grid-cols-4 gap-1.5 text-xs items-center">
+                      <span className="font-mono">{row.barMark}</span>
+                      <Input type="number" value={row.diameterMm} onChange={(e) => setBbsRows((rs) => rs.map((x, i) => (i === idx + 1 ? { ...x, diameterMm: e.target.value } : x)))} />
+                      <Input type="number" step="0.1" value={row.cuttingLengthM} onChange={(e) => setBbsRows((rs) => rs.map((x, i) => (i === idx + 1 ? { ...x, cuttingLengthM: e.target.value } : x)))} />
+                      <div className="flex gap-1">
+                        <Input type="number" value={row.barCount} onChange={(e) => setBbsRows((rs) => rs.map((x, i) => (i === idx + 1 ? { ...x, barCount: e.target.value } : x)))} />
+                        <Button size="sm" variant="ghost" onClick={() => setBbsRows((rs) => rs.filter((_, i) => i !== idx + 1))}>×</Button>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
+                onClick={() =>
+                  setBbsRows((rs) => [
+                    ...rs,
+                    { barMark: `BM-0${rs.length + 1}`, elementName: "Secondary Distribution", diameterMm: "8", cuttingLengthM: "6", barCount: "20" }
+                  ])
+                }
+              >
+                + Add Bar Mark Row
+              </Button>
               <Button className="w-full" loading={steelMutation.isPending} onClick={() => steelMutation.mutate()}>
                 Calculate BBS Steel Weight
               </Button>
@@ -459,7 +624,7 @@ export default function BoqCalculatorPage() {
         {activeTab === "finishing" && (
           <div className="grid gap-6 lg:grid-cols-12">
             <Card tone="sky" className="lg:col-span-5 p-6 space-y-4">
-              <h2 className="font-display text-lg font-bold text-[#172033]">Finishing & 12-Pit Earthwork Sample</h2>
+              <h2 className="font-display text-lg font-bold text-[#172033]">Finishing & Pit Earthwork</h2>
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <Label htmlFor="f-area" required>Floor / Wall Area</Label>
@@ -481,6 +646,32 @@ export default function BoqCalculatorPage() {
                   <option value="800">800 x 800 mm</option>
                   <option value="1200">1200 x 1200 mm</option>
                 </Select>
+              </div>
+              <div className="border-t border-slate-100 pt-2 grid grid-cols-3 gap-2">
+                <div>
+                  <Label htmlFor="e-len">Pit L (m)</Label>
+                  <Input id="e-len" type="number" step="0.1" value={excLen} onChange={(e) => setExcLen(e.target.value)} />
+                </div>
+                <div>
+                  <Label htmlFor="e-wid">Pit W (m)</Label>
+                  <Input id="e-wid" type="number" step="0.1" value={excWidth} onChange={(e) => setExcWidth(e.target.value)} />
+                </div>
+                <div>
+                  <Label htmlFor="e-dep">Depth (m)</Label>
+                  <Input id="e-dep" type="number" step="0.1" value={excDepth} onChange={(e) => setExcDepth(e.target.value)} />
+                </div>
+                <div>
+                  <Label htmlFor="e-cnt">Pits</Label>
+                  <Input id="e-cnt" type="number" value={excCount} onChange={(e) => setExcCount(e.target.value)} />
+                </div>
+                <div>
+                  <Label htmlFor="e-occ">Footings m³</Label>
+                  <Input id="e-occ" type="number" step="0.1" value={excOccupiedVol} onChange={(e) => setExcOccupiedVol(e.target.value)} />
+                </div>
+                <div>
+                  <Label htmlFor="e-blk">Swell %</Label>
+                  <Input id="e-blk" type="number" value={excBulkingPct} onChange={(e) => setExcBulkingPct(e.target.value)} />
+                </div>
               </div>
               <Button
                 className="w-full"

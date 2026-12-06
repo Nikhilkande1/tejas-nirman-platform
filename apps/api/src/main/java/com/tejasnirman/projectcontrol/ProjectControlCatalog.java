@@ -34,7 +34,15 @@ public final class ProjectControlCatalog {
                 new ModuleSeed("DESIGN_3D", "3D Parametric Studio", "Three.js/R3F viewport, 2D plan, layers, versions, constraints"),
                 new ModuleSeed("BOQ_SYNC", "3D-to-BOQ Takeoff", "Quantities, unit/wastage rules, catalog/BOQ mapping, RFQ push"),
                 new ModuleSeed("B2C_PROPERTY", "Property & Leasing", "Listings, verification, tenant apps, leases, finance partners"),
-                new ModuleSeed("QA_SECURITY", "QA, Security & Pilot", "Security audit, load tests, backups, runbooks, Hyderabad pilot")
+                new ModuleSeed("QA_SECURITY", "QA, Security & Pilot", "Security audit, load tests, backups, runbooks, Hyderabad pilot"),
+                new ModuleSeed("LAND_ENGINEERING", "Land & Engineering", "Plot discovery, surveys, soil tests, CAD/MEP drawing revisions, municipal permits"),
+                new ModuleSeed("LUXURY_SERVICES", "Home Customisation & Vastu", "24-category, 528-service Vastu catalogue, BOM templates, Core vs Luxury split"),
+                new ModuleSeed("LOGISTICS", "Supply Chain & Logistics", "Dispatches, shipment tracking, POD, returns, credit notes, delivery disputes"),
+                new ModuleSeed("WORKFORCE", "Workforce & Site Safety", "Worker trades, labour attendance, wages, equipment rental, PPE, safety incidents"),
+                new ModuleSeed("FINANCE", "Banking, Loans & Insurance", "Home/construction loans, affordability, bank project reports, tranches, insurance"),
+                new ModuleSeed("LEGAL_CRM", "Legal, Contracts & CRM", "Contracts vault, e-sign hooks, in-app chat, tickets, consultations, WhatsApp/SMS"),
+                new ModuleSeed("QUALITY", "Quality, Warranty & AMC", "Site QA checklists, NCR/snag lists, handover pack, warranties, AMC contracts"),
+                new ModuleSeed("ANALYTICS_COMM", "BI Analytics & Community", "Founder/Builder/Supplier/Owner dashboards, GST reports & gated community")
         );
     }
 
@@ -388,7 +396,123 @@ public final class ProjectControlCatalog {
                     st.equals("COMPLETED") ? "Verified in CI/Maven suite." : null));
         }
 
+        // MASTER SPEC EXPANSION BACKLOG (Phase 2..9) — synced cleanly into existing Phases 2..9
+        // Phase 2 expansion: Supplier Marketplace & Catalog Specs
+        addSeedTask(all, 2, "CATALOG", 19, "Material brand, grade, manufacturer & datasheet attributes", "HIGH", "COMPLETED", 0, "Added brandName, manufacturerName, datasheetUrl, gradeSpec, sizeSpec & warrantyMonths in V16 + CatalogService.");
+        addSeedTask(all, 2, "CATALOG", 20, "26-category marketplace hardware (fasteners, hinges, tools, safety gear)", "HIGH", "COMPLETED", 0, "Seeded full 26+ category taxonomy including Fasteners, Hinges, Adhesives, Tools, PPE, Solar, Elevators & HVAC in V16.");
+        addSeedTask(all, 2, "SUPPLIER", 21, "Supplier returns, credit-notes & delivery dispute console", "MEDIUM", "NOT_STARTED", 18, null);
+        addSeedTask(all, 2, "ANALYTICS_COMM", 22, "Supplier BI analytics dashboard (sales, enquiries, fill-rate)", "MEDIUM", "NOT_STARTED", 24, null);
+
+        // Phase 3 expansion: 37-Stage BOQ, Regional Pricing & Logistics
+        addSeedTask(all, 3, "PROCUREMENT", 34, "37-stage lifecycle BOQ calculation rules (PCC, DPC, MEP, contingency)", "CRITICAL", "NOT_STARTED", 14, null);
+        addSeedTask(all, 3, "CATALOG", 35, "State/City/Locality regional pricing & transport tariff matrix", "CRITICAL", "COMPLETED", 0, "Delivered regional price_lists extensions + GET /api/v1/catalog/regional-pricing + Supplier regional rate UI.");
+        addSeedTask(all, 3, "PROCUREMENT", 36, "Weighted multi-supplier RFQ comparison (stock, reliability, delivery SLA)", "CRITICAL", "COMPLETED", 0, "QuotationService scores stock, SLA reliability, lead time & landed cost; /app/procurement/rfqs multi-supplier picker.");
+        addSeedTask(all, 3, "PROCUREMENT", 37, "BOQ calculator Save-to-BOQ & multi-line BOQ draft editor UI", "HIGH", "COMPLETED", 0, "Added POST/DELETE /boqs/{id}/items, Save-to-BOQ bridge & editable excavation/multi-row BBS in /app/boq-calculator.");
+        addSeedTask(all, 3, "PROCUREMENT", 38, "Threshold-based approval_workflows rules & outbox_events notifications", "HIGH", "COMPLETED", 0, "Wired ApprovalWorkflowRepository multi-step PO rules & OutboxEventRepository event persistence in NotificationService.");
+        addSeedTask(all, 3, "LOGISTICS", 39, "Outbound shipment state machine (Pending through Inspected & Accepted)", "HIGH", "NOT_STARTED", 20, null);
+        addSeedTask(all, 3, "LOGISTICS", 40, "Proof-of-delivery photo capture, damaged goods & excess material returns", "HIGH", "NOT_STARTED", 22, null);
+        addSeedTask(all, 3, "LOGISTICS", 41, "Warehouse reorder thresholds & automatic PO stock reservation", "MEDIUM", "NOT_STARTED", 22, null);
+        addSeedTask(all, 3, "FINANCE", 42, "GST CGST/SGST/IGST breakdown, credit notes & accounting export", "HIGH", "NOT_STARTED", 24, null);
+
+        // Phase 4 expansion: Land, Engineering, Construction Execution, Workforce, Legal & Quality
+        addSeedTask(all, 4, "LAND_ENGINEERING", 19, "Land discovery, plot registration & ownership verification workflow", "HIGH", "COMPLETED", 0, "Delivered project_land_records table, /execution/land-records & /verify endpoints + Land tab UI.");
+        addSeedTask(all, 4, "LAND_ENGINEERING", 20, "Site feasibility, borewell, water/power/road/drainage & flood check", "HIGH", "COMPLETED", 0, "Delivered borewell depth, water/power/drainage, road width & flood risk registry in V17.");
+        addSeedTask(all, 4, "LAND_ENGINEERING", 21, "Vastu consultation, zoning/FSI & statutory setback verification", "HIGH", "COMPLETED", 0, "Delivered zoning, FSI, front/side setbacks, Vastu notes & GHMC/HMDA permit status in V17.");
+        addSeedTask(all, 4, "LAND_ENGINEERING", 22, "Soil testing records & topographic survey upload register", "HIGH", "COMPLETED", 0, "Delivered soil_type & bearing_capacity_kpa feasibility register in ExecutionService & UI.");
+        addSeedTask(all, 4, "LAND_ENGINEERING", 23, "Architectural/structural/MEP/HVAC/fire drawing register & revisions", "CRITICAL", "COMPLETED", 0, "Delivered engineering_drawings multi-discipline revision register (R0/R1/R2) in V17.");
+        addSeedTask(all, 4, "LAND_ENGINEERING", 24, "Engineering drawing approval workflow (Draft to Approved) & permits", "CRITICAL", "COMPLETED", 0, "Delivered GFC sign-off state machine & outbox event emission in ExecutionService.");
+        addSeedTask(all, 4, "CONSTRUCTION", 25, "Construction WBS hierarchy, Gantt timeline & Kanban site execution board", "CRITICAL", "IN_PROGRESS", 20, "Delivered construction_wbs_tasks timeline/progress %/delay APIs & WBS UI; visual Gantt drag pending.");
+        addSeedTask(all, 4, "CONSTRUCTION", 26, "Material consumption logs, contractor delay tracking & change orders", "HIGH", "IN_PROGRESS", 22, "Delivered site_daily_logs consumption & delay hours tracking; formal variation change orders next.");
+        addSeedTask(all, 4, "ANALYTICS_COMM", 27, "Customer site progress reports & builder cost-variance BI dashboard", "HIGH", "IN_PROGRESS", 24, "Delivered CostVarianceSummary API & KPI strip + /app/customer view; printable PDF report next.");
+        addSeedTask(all, 4, "WORKFORCE", 28, "Workforce trade profiles, daily labour attendance & wage rate cards", "HIGH", "COMPLETED", 0, "Delivered workforce_logs trade muster & shift wage cost calculation in V17 + UI.");
+        addSeedTask(all, 4, "WORKFORCE", 29, "Equipment inventory, machinery rental & site safety/PPE checklists", "MEDIUM", "IN_PROGRESS", 26, "Delivered site_safety_records PPE & equipment inspection logs; dedicated rental fleet ledger next.");
+        addSeedTask(all, 4, "WORKFORCE", 30, "Safety training records, incident reporting & emergency contacts", "HIGH", "COMPLETED", 0, "Delivered site_safety_records toolbox talks, incident severity & emergency contacts in V17.");
+        addSeedTask(all, 4, "QUALITY", 31, "Site quality checklists, inspection photos & NCR/defect snag lists", "HIGH", "COMPLETED", 0, "Delivered quality_inspections checklists, cube tests & snag rectification FSM in V17.");
+        addSeedTask(all, 4, "QUALITY", 32, "Formal home handover pack & completion documentation workflow", "HIGH", "IN_PROGRESS", 28, "FINAL_HANDOVER inspection type seeded; downloadable handover certificate pack next.");
+        addSeedTask(all, 4, "LEGAL_CRM", 33, "Legal contracts vault (builder/contractor/supplier) & expiry alerts", "HIGH", "COMPLETED", 0, "Delivered project_contracts vault with credit days, EXPIRING_SOON detection & UI in V17.");
+        addSeedTask(all, 4, "LEGAL_CRM", 34, "E-signature provider adapter & authorized legal document checklists", "MEDIUM", "IN_PROGRESS", 28, "esign_status tracking added on project_contracts; external Aadhaar/Leegality webhook pending.");
+
+        // Phase 6 expansion: 24-Category Customization, Safety & Advanced 3D Builder
+        addSeedTask(all, 6, "LUXURY_SERVICES", 31, "24-category, 528-service Vastu & Luxury Catalogue (/services)", "CRITICAL", "COMPLETED", 0, "Delivered via V15 migration, ServiceCatalogController, and /services/** UI.");
+        addSeedTask(all, 6, "LUXURY_SERVICES", 32, "Customise Your Home workflow (Core vs Luxury cost split & BOQ sync)", "CRITICAL", "COMPLETED", 0, "Delivered via /customise-home and ProjectServiceSelection APIs.");
+        addSeedTask(all, 6, "LUXURY_SERVICES", 33, "Full /admin/services edit, BOM template & review moderation CRUD UI", "MEDIUM", "IN_PROGRESS", 12, "Create service API & page live; edit/BOM/moderation UI pending.");
+        addSeedTask(all, 6, "DESIGN_3D", 34, "Missing COMPONENT_LIBRARY presets (BEAM, STAIR, FURNITURE, POOL, WALL, GATE)", "HIGH", "NOT_STARTED", 16, null);
+        addSeedTask(all, 6, "DESIGN_3D", 35, "Boolean door/window cutouts, extruded rooms & roof/stair 3D geometry", "HIGH", "NOT_STARTED", 18, null);
+        addSeedTask(all, 6, "LUXURY_SERVICES", 36, "Safety & accessibility customization (ramps, handrails, anti-skid, lightning)", "MEDIUM", "NOT_STARTED", 20, null);
+        addSeedTask(all, 6, "DESIGN_3D", 37, "Interactive 2D floor plan drag-and-drop & 3D walkthrough camera", "MEDIUM", "NOT_STARTED", 22, null);
+        addSeedTask(all, 6, "DESIGN_3D", 38, "Expand Home Design gallery to all 28 residential & commercial building types", "MEDIUM", "IN_PROGRESS", 20, "20 styles seeded in V11; commercial/office/retail/warehouse/industrial pending.");
+        addSeedTask(all, 6, "DESIGN_3D", 39, "Wire /build-your-home configurator selections into starter DesignModel", "HIGH", "COMPLETED", 0, "Delivered createConfiguredDesignModel in @tejas-nirman/design-engine and wired /build-your-home + ?next= login flow.");
+        addSeedTask(all, 6, "DESIGN_3D", 40, "Shareable read-only 3D design links & certified drawing disclaimers", "MEDIUM", "NOT_STARTED", 22, null);
+
+        // Phase 7 expansion: Bidirectional Customisation & Finance Estimate Dossier
+        addSeedTask(all, 7, "BOQ_SYNC", 20, "Bidirectional /customise-home to 3D Studio component spawn sync", "HIGH", "NOT_STARTED", 18, null);
+        addSeedTask(all, 7, "BOQ_SYNC", 21, "Engineering BOQ Formula Engine (V14) & Calculation API", "CRITICAL", "COMPLETED", 0, "Verified by ConstructionCalculationEngineTest & BoqCalculationApiIntegrationTest.");
+        addSeedTask(all, 7, "FINANCE", 22, "Bank-ready project estimate dossier (Plot + 3D + BOQ + Quotes + Schedule)", "HIGH", "NOT_STARTED", 22, null);
+        addSeedTask(all, 7, "FINANCE", 23, "Affordability calculator UI scenarios & home/construction insurance referrals", "HIGH", "NOT_STARTED", 24, null);
+        addSeedTask(all, 7, "FINANCE", 24, "Construction-stage loan disbursement tranches & lender document requests", "HIGH", "NOT_STARTED", 26, null);
+
+        // Phase 8 expansion: Live Marketplace, Leasing, Maintenance, CRM & Community
+        addSeedTask(all, 8, "B2C_PROPERTY", 20, "Wire Homepage (/) showcases & hot deals to live /marketplace/* APIs", "HIGH", "COMPLETED", 0, "HomePageClient fetches live /marketplace/styles, /properties, /businesses & /catalog/categories.");
+        addSeedTask(all, 8, "B2C_PROPERTY", 21, "Homeowner favorites shortlist, comparisons & verified review ratings", "MEDIUM", "NOT_STARTED", 22, null);
+        addSeedTask(all, 8, "B2C_PROPERTY", 22, "Rental security deposits, recurring rent schedules & rent collection ledger", "HIGH", "NOT_STARTED", 26, null);
+        addSeedTask(all, 8, "B2C_PROPERTY", 23, "Move-in / move-out property inspections & lease renewal alerts", "MEDIUM", "NOT_STARTED", 28, null);
+        addSeedTask(all, 8, "ANALYTICS_COMM", 24, "Property owner & agent BI portfolio dashboards (occupancy, yield, renewals)", "MEDIUM", "NOT_STARTED", 28, null);
+        addSeedTask(all, 8, "B2C_PROPERTY", 25, "Short-stay / holiday rental & senior-living / old-age-home discovery", "LOW", "NOT_STARTED", 32, null);
+        addSeedTask(all, 8, "B2C_PROPERTY", 26, "Old-home renovation & resale property discovery workflow", "LOW", "NOT_STARTED", 32, null);
+        addSeedTask(all, 8, "QUALITY", 27, "Renovation, maintenance & emergency repair booking + provider dispatch", "MEDIUM", "NOT_STARTED", 28, null);
+        addSeedTask(all, 8, "QUALITY", 28, "Warranty certificate vault, expiry reminders & Annual Maintenance Contracts", "MEDIUM", "NOT_STARTED", 28, null);
+        addSeedTask(all, 8, "LEGAL_CRM", 29, "Unified customer CRM interaction timeline across all enquiry channels", "HIGH", "NOT_STARTED", 26, null);
+        addSeedTask(all, 8, "LEGAL_CRM", 30, "Org-isolated in-app messaging threads, support tickets & appointment booking", "HIGH", "NOT_STARTED", 28, null);
+        addSeedTask(all, 8, "LEGAL_CRM", 31, "Email (SMTP/SES), SMS & authorized WhatsApp notification adapters", "HIGH", "NOT_STARTED", 30, null);
+        addSeedTask(all, 8, "ANALYTICS_COMM", 32, "Gated community residents, announcements & clubhouse bookings (Feature Flag)", "LOW", "NOT_STARTED", 40, null);
+
+        // Phase 9 expansion: Security Patching, Compliance, BI & External Adapters
+        addSeedTask(all, 9, "QA_SECURITY", 24, "Fix SEC-01..SEC-04 tenant spoofing, enquiry PII & BOQ/invoice integrity", "CRITICAL", "COMPLETED", 0, "Verified cross-tenant/IDOR/idempotency fixes in stabilization regression suite.");
+        addSeedTask(all, 9, "QA_SECURITY", 25, "Enforce active-user check on refresh & verified-email loan lookup gate (SEC-06/07)", "HIGH", "IN_PROGRESS", 12, "SEC-06 active user session/refresh enforcement completed; SEC-07 email verification flow pending SMTP integration.");
+        addSeedTask(all, 9, "QA_SECURITY", 26, "Purge duplicated plaintext PII in loan_enquiries & rate-limit tracker (SEC-08)", "HIGH", "NOT_STARTED", 24, null);
+        addSeedTask(all, 9, "QA_SECURITY", 27, "CSRF token verification & upload magic-byte MIME inspection (SEC-09/12)", "HIGH", "NOT_STARTED", 26, null);
+        addSeedTask(all, 9, "QA_SECURITY", 28, "Upgrade Next.js 15.3.3 to patched 15.x release (CVE-2025-66478)", "CRITICAL", "NOT_STARTED", 14, null);
+        addSeedTask(all, 9, "ANALYTICS_COMM", 29, "Founder BI platform dashboard (revenue, active orgs, GMV, risks, disputes)", "HIGH", "NOT_STARTED", 28, null);
+        addSeedTask(all, 9, "QA_SECURITY", 30, "Review moderation, fraud reports, dispute resolution & refund ledger", "HIGH", "NOT_STARTED", 28, null);
+        addSeedTask(all, 9, "QA_SECURITY", 31, "DPDP privacy controls, self-service data export & erasure/retention jobs", "HIGH", "NOT_STARTED", 30, null);
+        addSeedTask(all, 9, "QA_SECURITY", 32, "RERA registration numbers, GSTN checksums & compliance audit workflows", "HIGH", "NOT_STARTED", 30, null);
+        addSeedTask(all, 9, "QA_SECURITY", 33, "S3/GCS storage, Redis distributed rate limiter & Razorpay SDK adapters", "CRITICAL", "NOT_STARTED", 32, null);
+        addSeedTask(all, 9, "QA_SECURITY", 34, "Live Playwright browser E2E suite covering full 14-stage customer journey", "CRITICAL", "NOT_STARTED", 34, null);
+
+        // DAY-ONE MASTER ARCHITECTURE ADDITIONS (Project-scoped RBAC, 7-qty BOQ, MB/RA Bills, Accounting, MFA, SaaS)
+        addSeedTask(all, 1, "IDENTITY", 21, "Project-specific member roles (project_members), org departments & CIN", "CRITICAL", "IN_PROGRESS", 8, "V16 project_members RBAC & /projects/{id}/members API + organizations.cin completed; org department tier UI pending.");
+        addSeedTask(all, 3, "PROCUREMENT", 43, "7-state BOQ quantity ledger, escalation rules & substitution approvals", "CRITICAL", "IN_PROGRESS", 10, "GET /projects/{id}/quantity-ledger API & 7-state table live in /app/procurement/boqs; escalation & substitution rules next.");
+        addSeedTask(all, 3, "PROCUREMENT", 44, "Supplier rate contracts, credit terms & conditional GST e-invoice rules", "HIGH", "NOT_STARTED", 16, null);
+        addSeedTask(all, 4, "CONSTRUCTION", 35, "Contractor Measurement Book (MB) & Running Account (RA) billing workflow", "CRITICAL", "COMPLETED", 0, "Delivered contractor_ra_bills Retention/TDS math, QS certification -> Approval -> Paid FSM & UI.");
+        addSeedTask(all, 4, "LAND_ENGINEERING", 36, "Pluggable BIS NBC & Hyderabad GHMC/HMDA permit/NOC rules engine", "HIGH", "NOT_STARTED", 24, null);
+        addSeedTask(all, 4, "FINANCE", 37, "Double-entry financial accounting ledger, AP/AR, advances & project P&L", "HIGH", "NOT_STARTED", 26, null);
+        addSeedTask(all, 4, "CONSTRUCTION", 38, "Offline site-engineer mobile PWA, QR scan & Telugu/Hindi localization", "MEDIUM", "NOT_STARTED", 30, null);
+        addSeedTask(all, 6, "BOQ_SYNC", 41, "3D design version diff comparison (quantity/cost delta) & IFC/BIM export", "HIGH", "NOT_STARTED", 20, null);
+        addSeedTask(all, 8, "FINANCE", 33, "Bank technical valuation, legal verification, sanction letter & LTC/LTV", "HIGH", "NOT_STARTED", 26, null);
+        addSeedTask(all, 9, "QA_SECURITY", 35, "TOTP MFA for privileged roles (users.mfa_enabled) & expiring signed URLs", "CRITICAL", "NOT_STARTED", 26, null);
+        addSeedTask(all, 9, "ANALYTICS_COMM", 36, "B2B SaaS subscription plans, tenant billing & usage metering", "MEDIUM", "NOT_STARTED", 36, null);
+
         return all;
+    }
+
+    private static void addSeedTask(
+            List<TaskSeed> out,
+            int phaseNum,
+            String modCode,
+            int seq,
+            String title,
+            String priority,
+            String status,
+            int dueOffset,
+            String notes
+    ) {
+        out.add(new TaskSeed(
+                phaseNum, modCode, code(phaseNum, seq), title,
+                "Master Spec backlog requirement: " + title + ".",
+                priority, status, dueOffset,
+                "CRITICAL".equals(priority),
+                notes
+        ));
     }
 
     private static void addPhaseTasks(

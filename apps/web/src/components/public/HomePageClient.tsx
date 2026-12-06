@@ -3,6 +3,13 @@
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useQuery } from "@tanstack/react-query";
+import type {
+  BusinessProfileView,
+  CategoryView,
+  HomeDesignStyleView,
+  PropertyView
+} from "@tejas-nirman/contracts";
 import { motion } from "motion/react";
 import {
   ArrowRight,
@@ -30,6 +37,7 @@ import { MarketplaceFooter, MarketplaceHeader } from "@/components/public/Market
 import { HotCakeDealsShowcase, HotCakeTickerBar } from "@/components/public/HotCakeDealsShowcase";
 import { SmartImage } from "@/components/ui/SmartImage";
 import { EnquiryAndContactSection } from "@/components/EnquiryAndContactSection";
+import { apiRequest } from "@/lib/api-client";
 import { MEDIA_MANIFEST } from "@/lib/media-manifest";
 
 const FEATURED_STYLES = [
@@ -157,6 +165,72 @@ export function HomePageClient() {
   const [location, setLocation] = useState("Hyderabad");
   const [intent, setIntent] = useState("explore-homes");
   const [budget, setBudget] = useState("1.5cr");
+
+  const stylesQuery = useQuery({
+    queryKey: ["home", "styles"],
+    queryFn: async () => (await apiRequest<HomeDesignStyleView[]>("/marketplace/home-styles")).data
+  });
+  const propertiesQuery = useQuery({
+    queryKey: ["home", "properties"],
+    queryFn: async () => (await apiRequest<PropertyView[]>("/marketplace/properties")).data
+  });
+  const businessesQuery = useQuery({
+    queryKey: ["home", "businesses"],
+    queryFn: async () => (await apiRequest<BusinessProfileView[]>("/marketplace/businesses")).data
+  });
+  const categoriesQuery = useQuery({
+    queryKey: ["home", "categories"],
+    queryFn: async () => (await apiRequest<CategoryView[]>("/catalog/categories")).data
+  });
+
+  const liveStyles = useMemo(() => {
+    const items = stylesQuery.data ?? [];
+    if (items.length === 0) return FEATURED_STYLES;
+    return items.slice(0, 6).map((s) => ({
+      slug: s.slug,
+      name: s.name,
+      range: `₹${Math.round(s.indicativeCostMinInr / 100000)}L – ₹${Math.round(s.indicativeCostMaxInr / 100000)}L`,
+      specs: `${s.typicalPlotDimensions} · ${s.typicalBuiltupAreaSqft.toLocaleString("en-IN")} sq ft`,
+      image: s.heroImageUrl || MEDIA_MANIFEST.heroLuxuryResidence.src,
+      alt: s.name
+    }));
+  }, [stylesQuery.data]);
+
+  const liveProperties = useMemo(() => {
+    const items = propertiesQuery.data ?? [];
+    if (items.length === 0) return FEATURED_PROPERTIES;
+    return items.slice(0, 3).map((p) => ({
+      slug: p.slug,
+      title: p.title,
+      location: `${p.locality}, ${p.cityName}`,
+      price:
+        p.listingMode === "RENT" && p.monthlyRentInr
+          ? `₹${p.monthlyRentInr.toLocaleString("en-IN")}/mo`
+          : p.priceInr >= 10000000
+            ? `₹${(p.priceInr / 10000000).toFixed(2)} Cr`
+            : `₹${Math.round(p.priceInr / 100000)}L`,
+      type: `${p.propertyType.replace(/_/g, " ")} · ${p.listingMode}`,
+      area: `${p.areaSqft.toLocaleString("en-IN")} sq ft${p.bedrooms > 0 ? ` · ${p.bedrooms} BHK` : ""}`,
+      image: p.primaryImageUrl || MEDIA_MANIFEST.gatedCommunityVillas.src,
+      badge: p.demo ? "DEMO LISTING" : p.verificationStatus
+    }));
+  }, [propertiesQuery.data]);
+
+  const liveProfessionals = useMemo(() => {
+    const items = businessesQuery.data ?? [];
+    if (items.length === 0) return FEATURED_PROFESSIONALS;
+    return items.slice(0, 3).map((b) => ({
+      name: b.businessName,
+      category: b.categoryName,
+      city: b.cityName,
+      specialty: b.specialties || b.portfolioSummary || b.serviceAreasText,
+      badge: b.demo ? "DEMO PROFILE" : b.verificationStatus,
+      image: b.imageUrl || MEDIA_MANIFEST.boutiqueCommercialBay.src
+    }));
+  }, [businessesQuery.data]);
+
+  const liveCategoryCount = categoriesQuery.data?.length ?? 29;
+  const liveStyleCount = stylesQuery.data?.length ?? 20;
 
   // Interactive Cost Estimator state
   const [estSqft, setEstSqft] = useState(2200);
@@ -379,12 +453,12 @@ export function HomePageClient() {
                 {/* Floating Bottom Frosted Dock Strip */}
                 <div className="grid grid-cols-3 gap-2.5 pt-3 text-center">
                   <div className="rounded-2xl tn-glass-dock px-3 py-2.5">
-                    <div className="font-display text-sm font-bold text-[#5D7CE6]">20 Styles</div>
+                    <div className="font-display text-sm font-bold text-[#5D7CE6]">{liveStyleCount} Styles</div>
                     <div className="text-[11px] text-[#636E85]">Architectural Catalog</div>
                   </div>
                   <div className="rounded-2xl tn-glass-dock px-3 py-2.5">
-                    <div className="font-display text-sm font-bold text-[#1E2433]">Parametric 3D</div>
-                    <div className="text-[11px] text-[#636E85]">Live BOQ Takeoff</div>
+                    <div className="font-display text-sm font-bold text-[#1E2433]">{liveCategoryCount} Material Trades</div>
+                    <div className="text-[11px] text-[#636E85]">Parametric 3D + BOQ</div>
                   </div>
                   <div className="rounded-2xl tn-glass-dock px-3 py-2.5">
                     <div className="font-display text-sm font-bold text-[#5D7CE6]">B2B + B2C</div>
@@ -416,7 +490,7 @@ export function HomePageClient() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {FEATURED_STYLES.map((style) => (
+            {liveStyles.map((style) => (
               <Link
                 key={style.slug}
                 href={`/explore-homes?style=${style.slug}`}
@@ -473,7 +547,7 @@ export function HomePageClient() {
             </div>
 
             <div className="grid gap-6 md:grid-cols-3">
-              {FEATURED_PROPERTIES.map((prop) => (
+              {liveProperties.map((prop) => (
                 <div
                   key={prop.title}
                   className="rounded-3xl overflow-hidden tn-glass flex flex-col justify-between"
@@ -680,7 +754,7 @@ export function HomePageClient() {
                 </Link>
               </div>
               <div className="grid gap-5 md:grid-cols-3">
-                {FEATURED_PROFESSIONALS.map((pro) => (
+                {liveProfessionals.map((pro) => (
                   <div
                     key={pro.name}
                     className="rounded-3xl tn-glass-soft overflow-hidden flex flex-col justify-between transition hover:-translate-y-0.5 hover:border-[#7896F6]"

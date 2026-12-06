@@ -11,6 +11,7 @@ import {
   FileSpreadsheet,
   FolderKanban,
   GanttChartSquare,
+  HardHat,
   Inbox,
   Landmark,
   LayoutDashboard,
@@ -86,6 +87,7 @@ const BUYER_NAV_ITEMS = [
   { href: "/studio", label: "3D Design Studio", icon: Box, perm: "design:read" },
   { href: "/app/boq-calculator", label: "BOQ Calculator", icon: Ruler, perm: "procurement:read" },
   { href: "/app/projects", label: "Projects", icon: FolderKanban, perm: "project:read" },
+  { href: "/app/construction", label: "Site Execution & Billing", icon: HardHat, perm: "project:read" },
   { href: "/app/procurement/boqs", label: "BOQs", icon: FileSpreadsheet, perm: "procurement:read" },
   { href: "/app/procurement/rfqs", label: "RFQs & Quotes", icon: Scale, perm: "procurement:read" },
   { href: "/app/procurement/approvals", label: "Approvals", icon: ClipboardCheck, perm: "procurement:read" },
@@ -227,7 +229,8 @@ export function EnterpriseShell({
               );
             })}
 
-            {user.activeOrganization?.orgType === "SUPPLIER" && (
+            {user.activeOrganization?.orgType &&
+              ["SUPPLIER", "MANUFACTURER", "MATERIAL_DEALER", "DISTRIBUTOR"].includes(user.activeOrganization.orgType) && (
               <div className="pt-3 mt-3 border-t border-white/80 space-y-1">
                 <div className="px-3.5 pb-1 text-[11px] font-semibold uppercase tracking-wider text-[#4967D6]">
                   Supplier Portal
@@ -298,6 +301,17 @@ export function EnterpriseShell({
                 >
                   <Building2 className="h-4 w-4 shrink-0" />
                   <span>Business Verification Queue</span>
+                </Link>
+                <Link
+                  href="/admin/services"
+                  className={`flex items-center gap-3 rounded-xl px-3.5 py-2 text-sm font-medium transition-all ${
+                    pathname === "/admin/services"
+                      ? "bg-[#EDF2FD] text-[#4967D6]"
+                      : "text-[#636E85] hover:bg-white/75 hover:text-[#1E2433]"
+                  }`}
+                >
+                  <Ruler className="h-4 w-4 shrink-0" />
+                  <span>Services Catalogue Admin</span>
                 </Link>
               </div>
             )}

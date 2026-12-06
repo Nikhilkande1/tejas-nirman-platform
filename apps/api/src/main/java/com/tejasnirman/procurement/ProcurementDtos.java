@@ -103,6 +103,36 @@ public final class ProcurementDtos {
             OffsetDateTime respondedAt
     ) {}
 
+    public record AddBoqItemRequest(
+            @NotBlank @Size(max = 32) String sectionCode,
+            @NotBlank @Size(min = 2, max = 160) String sectionTitle,
+            @NotBlank @Size(max = 40) String itemCode,
+            @NotBlank @Size(min = 2, max = 300) String description,
+            @NotNull UUID categoryId,
+            @NotBlank String uomCode,
+            @NotNull @DecimalMin("0.0001") BigDecimal estimatedQty,
+            @NotNull @DecimalMin("0.00") @DecimalMax("50.00") BigDecimal wastagePercent,
+            @NotNull @DecimalMin("0.01") BigDecimal targetUnitRate
+    ) {}
+
+    public record QuantityLedgerRow(
+            UUID boqId,
+            String boqTitle,
+            String boqStatus,
+            UUID boqItemId,
+            String itemCode,
+            String description,
+            String uomCode,
+            BigDecimal estimatedQty,
+            BigDecimal approvedQty,
+            BigDecimal orderedQty,
+            BigDecimal deliveredQty,
+            BigDecimal consumedQty,
+            BigDecimal wastedQty,
+            BigDecimal remainingQty,
+            BigDecimal targetUnitRate
+    ) {}
+
     public record RfqView(
             UUID id,
             UUID projectId,

@@ -39,4 +39,37 @@ public class ProjectController {
         var created = projectService.createProject(user.userId(), user.email(), orgId, req, httpReq.getRemoteAddr());
         return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(created));
     }
+
+    @GetMapping("/{projectId}/members")
+    public ApiResponse<List<ProjectService.ProjectMemberView>> listMembers(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @PathVariable UUID orgId,
+            @PathVariable UUID projectId
+    ) {
+        return ApiResponse.ok(projectService.listProjectMembers(user.userId(), orgId, projectId));
+    }
+
+    @PostMapping("/{projectId}/members")
+    public ResponseEntity<ApiResponse<ProjectService.ProjectMemberView>> assignMember(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @PathVariable UUID orgId,
+            @PathVariable UUID projectId,
+            @Valid @RequestBody ProjectService.AssignProjectMemberRequest req,
+            HttpServletRequest httpReq
+    ) {
+        var created = projectService.assignProjectMember(user.userId(), user.email(), orgId, projectId, req, httpReq.getRemoteAddr());
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(created));
+    }
+
+    @DeleteMapping("/{projectId}/members/{memberId}")
+    public ApiResponse<Void> removeMember(
+            @AuthenticationPrincipal AuthenticatedUser user,
+            @PathVariable UUID orgId,
+            @PathVariable UUID projectId,
+            @PathVariable UUID memberId,
+            HttpServletRequest httpReq
+    ) {
+        projectService.removeProjectMember(user.userId(), user.email(), orgId, projectId, memberId, httpReq.getRemoteAddr());
+        return ApiResponse.ok(null);
+    }
 }

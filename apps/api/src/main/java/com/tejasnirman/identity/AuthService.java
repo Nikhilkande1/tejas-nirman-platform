@@ -188,6 +188,11 @@ public class AuthService {
 
         UserEntity user = userRepository.findById(session.getUserId())
                 .orElseThrow(() -> new DomainException(ErrorCode.AUTHENTICATION_REQUIRED, "User not found"));
+        if (!"ACTIVE".equals(user.getStatus())) {
+            sessionRepository.revokeAllActiveByUserId(user.getId(), now);
+            authCookieService.clearAuthCookies(response);
+            throw new DomainException(ErrorCode.AUTHENTICATION_REQUIRED, "Your account is currently suspended");
+        }
 
         String nextRefreshRaw = TokenHashUtil.generateOpaqueToken();
         session.setRefreshTokenHash(TokenHashUtil.sha256Hex(nextRefreshRaw));
